@@ -34,47 +34,38 @@ window.VEDZO = {
   INSTAGRAM: 'https://www.instagram.com/praved_ventures/',
 
   categories: [
-    { id: 'home',   name: 'Home & kitchen',  note: 'Mugs, jars, little helpers', color: '#7B5EA7' },
-    { id: 'snacks', name: 'Snacks & treats', note: 'Small-batch favourites',     color: '#C98A63' },
-    { id: 'care',   name: 'Self-care',       note: 'Soaps, oils, candles',       color: '#3D8B5A' },
-    { id: 'gifts',  name: 'Gifts',           note: 'Ready to send, wrapped',     color: '#0F3D47' }
+    { id: 'gifts',  name: 'Gifts',      note: 'Handmade resin statues and gift boxes' },
+    { id: 'decor',  name: 'Home décor', note: 'Showpieces and figurines' },
+    { id: 'spices', name: 'Spices',     note: 'Coming later' }
   ],
 
   // price and mrp are in rupees. mrp is optional (shows as a struck-out price).
-  // img is optional; without it the product shows a drawing (art: mug, jar, candle or gift).
+  // img is optional; without it the product shows a drawing (art: statue, gift, jar or mug).
   // sample: true marks a demo product: the shop shows a "preview" banner and won't take orders for it.
-  // Delete sample: true for real products.
+  // Delete sample: true for real products. inStock: false shows "Sold out".
   products: [
     {
-      id: 'morning-mug', sample: true,
-      name: 'Morning mug, matte purple', category: 'home', price: 349, mrp: 399,
-      img: '', art: 'mug', bg: '#EFE8F7',
-      desc: 'A sturdy ceramic mug with a soft matte finish, sized for a big morning coffee.',
-      details: ['Ceramic, 350 ml', 'Microwave and dishwasher safe', 'Packed in a gift-ready box'],
+      id: 'resin-statue', sample: true,
+      name: 'Handmade resin statue', category: 'gifts', price: 1499,
+      img: '', art: 'statue', bg: '#EFE8F7',
+      desc: 'A hand-poured epoxy resin statue, finished by hand. Every piece is one of a kind, so colours and patterns vary slightly.',
+      details: ['Handmade epoxy resin', 'About 20 cm tall', 'Gift-wrapped on request'],
       razorpay: ''
     },
     {
-      id: 'banana-chips', sample: true,
-      name: 'Banana chips, Kerala style', category: 'snacks', price: 199,
-      img: '', art: 'jar', bg: '#FBEBD3',
-      desc: 'Thin, crisp nendran banana chips fried in coconut oil, the way they are made at home in Kerala.',
-      details: ['250 g sealed jar', 'Fried in coconut oil', 'Best within 60 days'],
-      razorpay: ''
-    },
-    {
-      id: 'soy-candle', sample: true,
-      name: 'Soy candle, coconut and lime', category: 'care', price: 449,
-      img: '', art: 'candle', bg: '#E2F1E7',
-      desc: 'A clean-burning soy wax candle with a fresh coconut and lime scent.',
-      details: ['Soy wax, cotton wick', 'About 30 hours burn time', 'Reusable glass jar'],
+      id: 'resin-figurine', sample: true,
+      name: 'Resin figurine showpiece', category: 'decor', price: 899,
+      img: '', art: 'statue', bg: '#DCE7EA',
+      desc: 'A small resin figurine for a shelf, desk or entrance table.',
+      details: ['Handmade epoxy resin', 'About 12 cm tall', 'Wipe clean with a dry cloth'],
       razorpay: ''
     },
     {
       id: 'thank-you-box', sample: true,
-      name: 'Little thank-you gift box', category: 'gifts', price: 799,
-      img: '', art: 'gift', bg: '#DCE7EA',
-      desc: 'A small wrapped box of our favourites with a handwritten note, ready to send.',
-      details: ['Mug, chips and a mini candle', 'Handwritten note included', 'Ships wrapped'],
+      name: 'Thank-you gift box', category: 'gifts', price: 799,
+      img: '', art: 'gift', bg: '#FBEBD3',
+      desc: 'A wrapped gift box with a small resin keepsake and a handwritten note, ready to send.',
+      details: ['Resin keepsake inside', 'Handwritten note included', 'Ships wrapped'],
       razorpay: ''
     }
   ]

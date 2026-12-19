@@ -45,7 +45,7 @@ nav a:hover,nav a[aria-current]{background:var(--pur-l);color:var(--pur-d)}
 .preview{background:#FBEBD3;border-bottom:1px solid #f0d9b0;font-size:14px;text-align:center;padding:8px 16px}
 
 .view{display:none}.view.on{display:block}
-section{padding:56px 0}
+section{padding:56px 0;scroll-margin-top:60px}
 h1,h2,h3{line-height:1.1;margin:0 0 10px}
 h2{font:700 clamp(26px,4vw,38px)/1.1 Roboto,sans-serif}
 .sub{color:var(--mute);margin:0 0 26px}
@@ -200,7 +200,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
 
  <section id="shop"><div class="w">
   <h2>Shop Vedzo</h2>
-  <p class="sub">Small, well-chosen ranges, so you never scroll forever.</p>
+  <p class="sub">Handmade gifts and home décor, chosen with care.</p>
   <div class="cats" id="cats" role="group" aria-label="Filter by category"></div>
   <div class="grid" id="grid"></div>
  </div></section>
@@ -241,7 +241,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);paddin
  <p>We deliver across India through trusted courier partners. The delivery charge and expected date depend on your pincode, and we confirm both before you pay. Once your order ships, we send you the tracking details.</p>
 
  <h2 id="h-returns">Returns and refunds</h2>
- <p>If an item arrives damaged, wrong or missing, tell us within 48 hours of delivery with a photo of the parcel and the item, and we will replace it or refund you in full. Food items can't be returned once opened, for hygiene reasons. Refunds go back to the account you paid from within 5 to 7 working days of approval.</p>
+ <p>If an item arrives damaged, wrong or missing, tell us within 48 hours of delivery with a photo of the parcel and the item, and we will replace it or refund you in full. Handmade pieces vary slightly from the photos; that isn't a defect. Food items can't be returned once opened, for hygiene reasons. Refunds go back to the account you paid from within 5 to 7 working days of approval.</p>
  <p>You can cancel an order any time before it ships for a full refund.</p>
 
  <h2 id="h-privacy">Privacy</h2>
@@ -284,6 +284,7 @@ const ART={
  jar:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="14" width="40" height="14" rx="4" fill="#0F3D47"/><rect x="24" y="28" width="52" height="60" rx="12" fill="#E0A458"/><rect x="32" y="46" width="36" height="20" rx="4" fill="#F6F1E7"/></svg>',
  candle:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12c8 10 8 18 0 22c-8-4-8-12 0-22z" fill="#E0A458"/><rect x="47" y="34" width="6" height="8" fill="#0F3D47"/><rect x="28" y="42" width="44" height="46" rx="8" fill="#3D8B5A"/><rect x="28" y="42" width="44" height="8" rx="4" fill="#5EB480"/></svg>',
  gift:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="40" width="64" height="46" rx="6" fill="#0F3D47"/><rect x="14" y="28" width="72" height="16" rx="5" fill="#123E48"/><rect x="46" y="28" width="8" height="58" fill="#E0A458"/><path d="M50 28c-14-16-26-4-14 0zM50 28c14-16 26-4 14 0z" fill="#E0A458"/></svg>',
+ statue:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="26" y="80" width="48" height="10" rx="4" fill="#0F3D47"/><path d="M50 14c9 0 14 7 14 15s-5 13-9 15c10 4 15 14 15 36H30c0-22 5-32 15-36c-4-2-9-7-9-15s5-15 14-15z" fill="#7B5EA7"/><path d="M44 50c6 6 12 6 18 0" stroke="#A68BD8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="58" cy="26" r="4" fill="#E0A458"/></svg>',
  box:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="30" width="60" height="50" rx="6" fill="#7B5EA7"/><path d="M20 42h60" stroke="#A68BD8" stroke-width="6"/></svg>'};
 const pic=p=>`<div class="pic" style="background:${esc(p.bg||'#EFE8F7')}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:(ART[p.art]||ART.box)}</div>`;
 const priceHtml=p=>`${rs(p.price)}${p.mrp&&p.mrp>p.price?`<s>${rs(p.mrp)}</s>`:''}`;
@@ -408,11 +409,13 @@ function route(){
  const h=location.hash.replace(/^#\/?/,''),[a,b]=h.split('/');
  let v='home';
  if(a==='p')v='product';else if(a==='bag')v='bag';else if(a==='help')v='help';
- if(a&&!['p','bag','help'].includes(a)&&document.getElementById(a)){return}/* in-page anchor like #shop */
+ const anchor=a&&!['p','bag','help'].includes(a)&&document.getElementById(a);/* in-page anchor like #shop */
+ if(anchor&&document.querySelector('[data-view="home"].on'))return;
  document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
  document.querySelectorAll('[data-nav]').forEach(n=>{const on=(n.dataset.nav===v&&!(v==='help'&&b==='contact'))||(n.dataset.nav==='contact'&&v==='help'&&b==='contact');on?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')});
  document.title='Vedzo by PraVed · Picked for you. Delivered to you.';
  if(v==='home')renderHome();
+ if(anchor){anchor.scrollIntoView();return}
  if(v==='product')renderProduct(decodeURIComponent(b||''));
  if(v==='bag')renderBag();
  if(v==='help'&&b){const t=$('h-'+b);if(t){t.scrollIntoView();t.setAttribute('tabindex','-1');t.focus({preventScroll:true});return}}
