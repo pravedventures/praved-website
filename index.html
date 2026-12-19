@@ -194,6 +194,7 @@ footer .lr,footer .la,footer .le{filter:brightness(1.35)}
    <a href="#home" data-nav="home">Home</a>
    <a href="#about" data-nav="about">About</a>
    <a href="#ventures" data-nav="ventures">Ventures</a>
+   <a href="/vedzo/">Shop Vedzo</a>
    <a href="#contact" data-nav="contact" class="cta">Contact</a>
   </nav>
  </div>
@@ -208,7 +209,7 @@ footer .lr,footer .la,footer .le{filter:brightness(1.35)}
     <h1>One name. <em>Many worlds.</em></h1>
     <p class="lede">PraVed Ventures is a family-founded company from Bengaluru and Kerala. Under one name we run six everyday businesses: an online store, vending, a sports turf, rental homes, a cafe and a food truck.</p>
     <div class="row">
-     <a class="btn gold" href="#ventures">Meet Vedzo, launching first</a>
+     <a class="btn gold" href="/vedzo/">Shop Vedzo, our online store</a>
      <a class="btn ghost" href="#contact" data-int="pg">Get a Pick &amp; Go machine</a>
     </div>
    </div>
@@ -224,7 +225,7 @@ footer .lr,footer .la,footer .le{filter:brightness(1.35)}
     <a href="#ventures"><i class="lg lg-p" role="img" aria-label="Pick &amp; Go logo"></i><strong>Pick &amp; Go</strong><i>Vending</i></a>
     <a href="#ventures"><i class="lg lg-r" role="img" aria-label="Rally Turf logo"></i><strong>Rally Turf</strong><i>Sports turf</i></a>
     <a href="#ventures"><i class="lg lg-a" role="img" aria-label="A Nest logo"></i><strong>A Nest</strong><i>Rental homes</i></a>
-    <a href="#ventures"><i class="lg lg-vz" role="img" aria-label="Vedzo logo"></i><strong>Vedzo</strong><i>Online store</i></a>
+    <a href="/vedzo/"><i class="lg lg-vz" role="img" aria-label="Vedzo logo"></i><strong>Vedzo</strong><i>Online store</i></a>
     <a href="#ventures"><i class="lg lg-e" role="img" aria-label="The Eatery logo"></i><strong>The Eatery</strong><i>Cafe</i></a>
     <a href="#ventures"><i class="lg lg-d" role="img" aria-label="Diner on Wheels logo"></i><strong>Diner on Wheels</strong><i>Food truck</i></a>
    </div>
@@ -237,9 +238,9 @@ footer .lr,footer .la,footer .le{filter:brightness(1.35)}
    <div>
     <div class="kick">Launching first, online</div>
     <h2>Vedzo. Picked for you. Delivered to you.</h2>
-    <p>Our online store for hand-picked everyday favourites, ordered in a few taps and brought to your door. Coming soon on Vedzo's own website, Instagram, Amazon and Flipkart.</p>
+    <p>Our online store for hand-picked everyday favourites, ordered in a few taps and brought to your door. Take a first look at the Vedzo shop. Instagram, Amazon and Flipkart come later.</p>
    </div>
-   <a class="btn" href="https://www.instagram.com/praved_ventures/">Follow for launch news</a>
+   <a class="btn" href="/vedzo/">Shop Vedzo</a>
   </div>
  </div>
 
@@ -377,7 +378,7 @@ footer .lr,footer .la,footer .le{filter:brightness(1.35)}
   </div>
   <div>
    <h4>Explore</h4>
-   <ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#ventures">Ventures</a></li><li><a href="#contact">Contact</a></li></ul>
+   <ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#ventures">Ventures</a></li><li><a href="/vedzo/">Shop Vedzo</a></li><li><a href="#contact">Contact</a></li></ul>
   </div>
   <div>
    <h4>Reach us</h4>
@@ -411,7 +412,7 @@ document.getElementById('vlist').innerHTML=[V[3],V[0],V[1],V[2],V[4],V[5]].map(v
    <h3>${v.pre}<b style="color:var(--${v.k})">${v.l}</b>${v.post} <span style="font-size:.6em;color:var(--soft)">by PraVed</span></h3>
    ${v.tag?`<div class="tag">${v.tag}</div>`:''}
    <p>${v.d}</p>
-   ${v.cta?'<a class="btn teal" href="#contact" data-int="pg">Get a machine for your space</a>':''}
+   ${v.cta?'<a class="btn teal" href="#contact" data-int="pg">Get a machine for your space</a>':''}${v.vz?'<a class="btn teal" href="/vedzo/">Shop Vedzo</a>':''}
   </div>
  </article>`).join('');
 
