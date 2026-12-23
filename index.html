@@ -37,7 +37,7 @@ p{margin:0 0 1em;max-width:62ch}
 .band{padding-block:clamp(48px,7vw,96px);padding-inline:max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .center{text-align:center}.center p{margin-inline:auto}
-.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.6;color:var(--soft)}
+.lede{text-wrap:pretty;font-size:clamp(18px,1.7vw,21px);line-height:1.6;color:var(--soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:999px;font:700 17px Nunito,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
 .btn.dark{background:var(--teal);color:var(--bg)}
 .btn.white{background:var(--cream);color:var(--teal)}
@@ -131,17 +131,22 @@ a.card:hover{transform:translateY(-4px)}
 
 /* ventures page */
 .vlist{display:grid;gap:20px;margin-top:40px}
-.ven{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:clamp(18px,3vw,40px);border-radius:32px;padding:clamp(22px,3vw,36px);align-items:center}
-.ven .lg{width:100%}
-.ven h3{font-size:clamp(30px,3.4vw,42px);margin-bottom:4px}
-.ven .tag{font-family:var(--head);font-size:21px;font-weight:500;margin-bottom:10px}
-.ven p{color:#d6e1de}
-.ven .plan{margin:18px 0}
-.ven .plan h4{margin:0 0 8px;font:700 15px Nunito,sans-serif;color:var(--gold)}
-.ven .plan ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.ven .plan li{border:1px solid #4b7680;border-radius:999px;padding:4px 13px;font-size:15px;color:var(--cream)}
-.ven .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-@media(max-width:640px){.ven{grid-template-columns:minmax(0,1fr)}.ven .lg{max-width:140px}}
+.ven{border-radius:32px;padding:clamp(22px,3vw,40px)}
+.ven .head{display:flex;align-items:center;gap:clamp(16px,2.5vw,28px);margin-bottom:20px}
+.ven .lg{flex:none;width:clamp(96px,13vw,136px)}
+.ven h3{font-size:clamp(28px,3.4vw,42px);margin:0 0 4px}
+.ven h3 small{font-size:.5em;font-weight:500;color:#c9d6d4;white-space:nowrap}
+.ven .tag{font-family:var(--head);font-size:clamp(18px,2vw,21px);font-weight:500;line-height:1.3}
+.ven p{color:#d6e1de;margin:0;max-width:none}
+.ven .plan{margin-top:20px;padding-top:18px;border-top:1px solid #2b5964}
+.ven .plan h4{margin:0 0 10px;font:700 16px Nunito,sans-serif;color:var(--gold)}
+.ven .plan ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;margin:0;padding:0;list-style:none}
+.ven .plan li{position:relative;padding-left:18px;line-height:1.45;color:var(--cream)}
+.ven .plan li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--dot)}
+.ven .btn{margin-top:24px}
+.ven .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+@media(max-width:900px){.ven .plan ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ven .head{gap:14px}.ven .btn{width:100%;padding:0 14px}.ven .lg{width:88px}.ven .meta{gap:6px}.ven .pill{min-height:26px;padding:3px 9px;font-size:12px}.ven .plan ul{grid-template-columns:minmax(0,1fr)}.ven h3 small{display:block;margin-top:4px}}
 
 /* contact */
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -399,15 +404,15 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
 {
 const V=[
  {k:'p',pre:'',l:'P',post:'ick &amp; Go',kind:'Vending',tag:'Tap. Pick. Go.',st:'Coming next',where:'Bengaluru',
-  d:'Snack and drink vending machines and smart fridges placed in offices, co-working spaces, apartments and gyms. Pay with UPI, grab what you want, and get on with your day.',cta:1,
-  plan:['Vending machines','Smart fridges','Self-checkout mini stores','Self-service kiosks','Groceries and daily needs','Colleges, hospitals and transport hubs']},
+  d:'Snack and drink vending machines and smart fridges placed in offices, co-working spaces, apartments and gyms, and later in colleges, hospitals and transport hubs. Pay with UPI, grab what you want, and get on with your day.',cta:1,
+  plan:['Vending machines','Smart fridges','Self-checkout mini stores','Self-service kiosks','Snacks and drinks','Groceries and daily needs']},
  {k:'r',pre:'',l:'R',post:'ally Turf',kind:'Sports turf',tag:'Your game. Your ground.',st:'Coming later',where:'',
   d:'A turf for football, box cricket and more, booked by the hour. Bring your team, pick a slot and play.',
   plan:['Football','Box cricket','Badminton','Coaching','Tournaments','Memberships','Sports gear and team wear']},
  {k:'a',pre:'',l:'A',post:' Nest',kind:'Homes and stays',tag:'Built for belonging.',st:'Coming later',where:'',
   d:'Homes to rent, co-living, PG and hostel rooms, and short stays, all made to feel like home from the day you move in. A Nest only rents: it does not sell property.',
-  plan:['Houses and flats','Co-living','PG and hostels','Serviced apartments','Homestays and holiday homes','Shops and offices','Housekeeping and food for residents']},
- {k:'v',pre:'',l:'V',post:'edzo',kind:'Online store',tag:'Picked for you. Delivered to you.',st:'Open now',where:'Online',vz:1,
+  plan:['Houses and flats','Co-living','PG and hostels','Serviced apartments','Homestays and holiday homes','Shops and offices','Housekeeping and meals']},
+ {k:'v',pre:'',l:'V',post:'edzo',kind:'Online store',tag:'Picked for you. Delivered to you.',st:'Open now',where:'',vz:1,
   d:'The online store of PraVed for handmade gifts and décor. It opens with handmade resin statues and showpieces from Kerala, ordered in a few taps and delivered anywhere in India. Shop now on Vedzo\'s own website, with Instagram, Amazon and Flipkart to follow.',
   plan:['Gift hampers','Food and gourmet hampers','Personalised gifts','Candles and fragrances','Toys','Stationery','Festive and puja items','Eco-friendly party tableware','Gift packaging','Spices']},
  {k:'e',pre:'The ',l:'E',post:'atery',kind:'Cafe',tag:'Come hungry, leave happy.',st:'Coming later',where:'',
@@ -418,16 +423,18 @@ const V=[
   plan:['Hot meals','Snacks','Beverages','Apartments and campuses','Events and exhibitions','Festivals']}
 ];
 document.getElementById('vlist').innerHTML=[V[3],V[0],V[1],V[2],V[4],V[5]].map(v=>`
- <article class="ven c-${v.k}" id="v-${v.k}">
-  <i class="lg lg-${v.vz?'vz':v.k}" role="img" aria-label="${v.l}${v.post.replace('&amp;','and')} logo"></i>
-  <div>
+ <article class="ven c-${v.k}" id="v-${v.k}" style="--dot:var(--${v.k})">
+  <div class="head">
+   <i class="lg lg-${v.vz?'vz':v.k}" role="img" aria-label="${v.l}${v.post.replace('&amp;','and')} logo"></i>
+   <div>
    <div class="meta"><span class="pill ${v.st==='Open now'?'purple':v.st==='Coming next'?'next':''}">${v.st}</span>${v.where?`<span class="pill">${v.where}</span>`:''}<span class="pill">${v.kind}</span></div>
-   <h3>${v.pre}<span class="k-${v.k}">${v.l}</span>${v.post} <span style="font-size:.5em;font-weight:500;color:#c9d6d4">by PraVed</span></h3>
+   <h3>${v.pre}<span class="k-${v.k}">${v.l}</span>${v.post} <small>by PraVed</small></h3>
    <div class="tag">${v.tag}</div>
+   </div>
+  </div>
    <p>${v.d}</p>
    <div class="plan"><h4>${v.vz?'Planned for later, not on sale yet':'What we plan to offer'}</h4><ul>${v.plan.map(x=>`<li>${x}</li>`).join('')}</ul></div>
    ${v.cta?'<a class="btn gold" href="#contact" data-int="pg">Get a machine for your space</a>':''}${v.vz?'<a class="btn purple" href="https://vedzo.praved.co.in/">Shop Vedzo</a>':''}
-  </div>
  </article>`).join('');
 
 const views=['home','about','ventures','contact'];
