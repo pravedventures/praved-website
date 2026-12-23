@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the five venture pages (pick-and-go/, rally-turf/, a-nest/, the-eatery/, diner-on-wheels/).
 Edit the text below, then run:  python3 tools/build-ventures.py"""
-import html, os, sys
+import hashlib, html, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from art import svg
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -61,6 +61,15 @@ dict(slug='diner-on-wheels', k='d', name='Diner on Wheels', tag='Flavour that fi
   topics=['A stop at my apartment','A stop at my office or campus','An event or festival','A private booking','Something else'], ph='Area, date and number of people'),
 ]
 
+def version():
+    # Changes whenever the shared files change, so phones never mix an old saved copy with a new page
+    h = hashlib.md5()
+    for n in ('style.css', 'enquiry.js'):
+        with open(os.path.join(ROOT, 'assets', 'ventures', n), 'rb') as f: h.update(f.read())
+    return h.hexdigest()[:8]
+
+VER = version()
+
 def page(s):
     n, S = e(s['name']), s
     full = n + ' by PraVed'
@@ -81,11 +90,14 @@ def page(s):
 <meta property="og:title" content="{full} · {e(S['tag'])}">
 <meta property="og:description" content="{e(S['lede'])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="https://praved.co.in/og.png">
+<meta property="og:image" content="{url}share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/webp" href="{A}logo-{S['k']}.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{A}style.css">
+<link rel="stylesheet" href="{A}style.css?v={VER}">
 </head>
 <body style="--v:{S['v']};--hero:{S['hero']};--deep:{S['deep']};--tint:{S['tint']};--soft:{S['soft']};--on:{S['on']};--cta:{S['cta']};--on-cta:{S['oncta']}">
 <a class="skip" href="#main">Skip to content</a>
@@ -138,7 +150,7 @@ def page(s):
   <p class="err" role="alert"></p>
   <button class="btn" type="submit">Write the email</button>
   <p>This opens your email app with the message filled in. Nothing is sent until you press send.</p>
-  <div class="out" hidden aria-live="polite"><p>Your email is ready. If your email app did not open, <a class="again" href="mailto:info@praved.co.in">try again</a> or write to <a href="mailto:info@praved.co.in">info@praved.co.in</a>.</p></div>
+  <div class="out" hidden aria-live="polite"><p>Your message is ready. If your email app did not open, <a class="again" href="mailto:info@praved.co.in">try again</a>, or copy the message and send it to <a href="mailto:info@praved.co.in">info@praved.co.in</a>.</p><button class="btn ghost copy" type="button">Copy message</button></div>
  </form>
 </div></section>
 
@@ -156,7 +168,7 @@ def page(s):
  <div><h4>Reach us</h4><ul><li><a href="mailto:info@praved.co.in">info@praved.co.in</a></li><li><a href="https://www.instagram.com/praved_ventures/">Instagram</a></li><li><a href="https://www.youtube.com/@pravedventures">YouTube</a></li><li><a href="../">praved.co.in</a></li></ul></div>
  <div class="legal">© 2026 PraVed Ventures · {n} is a brand of PraVed Ventures. One name. Many worlds.</div>
 </div></footer>
-<script src="{A}enquiry.js"></script>
+<script src="{A}enquiry.js?v={VER}"></script>
 </body>
 </html>
 '''

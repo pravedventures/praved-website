@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PraVed Ventures</title>
+<title>PraVed Ventures · One name. Many worlds.</title>
 <meta name="description" content="PraVed Ventures: one name, many worlds. Vedzo handmade gifts online, Pick &amp; Go vending, Rally Turf, A Nest rentals and stays, The Eatery and Diner on Wheels, from Bengaluru and Kerala.">
 <link rel="canonical" href="https://praved.co.in/">
 <meta property="og:type" content="website">
@@ -49,7 +49,7 @@ p{margin:0 0 1em;max-width:62ch}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 :focus-visible{outline:3px solid var(--v);outline-offset:3px}
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:700;background:var(--cream);color:var(--ink)}
-.pill.purple{background:var(--v);color:#fff}.pill.dark{background:var(--teal);color:#fff}.pill.next{background:var(--p);color:var(--teal)}
+.pill.purple{background:var(--v);color:#fff}.pill.dark{background:var(--teal);color:#fff}.pill.next{background:#F0A08A;color:var(--teal)}
 
 /* header */
 header{position:sticky;top:0;z-index:5;background:rgba(15,61,71,.97);backdrop-filter:blur(8px);color:var(--cream);border-bottom:1px solid #245c68}
@@ -60,6 +60,11 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 nav a:hover{background:var(--teal2)}
 nav a[aria-current=page]{background:var(--teal2);box-shadow:inset 0 -3px 0 var(--gold)}
 nav a.shop{background:var(--v);color:#fff;margin-left:6px}
+
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--cream);color:var(--teal);padding:8px 12px;border-radius:8px}
+main:focus{outline:none}
+/* phones: logo and shop button on one row, the four links on the next */
+@media(max-width:640px){header .wrap{position:relative;padding-block:10px 6px;gap:6px}.mark img{height:40px}nav{flex-basis:100%;justify-content:space-between}nav a{padding:0 9px;font-size:15px}nav a.shop{position:absolute;right:max(4vw,16px);top:9px;padding:0 16px}}
 
 /* views */
 main>section[data-view]{display:none}
@@ -103,25 +108,23 @@ a.card:hover{transform:translateY(-4px)}
 .story{background:var(--gold);color:var(--teal);border-radius:40px;padding:clamp(28px,5vw,72px);display:flex;flex-wrap:wrap;gap:48px;align-items:center}
 .story>div{flex:1 1 420px}
 .story .kick{color:var(--teal);font-weight:700;margin:0 0 12px}
-.story h2 span{color:#fff}
 .story p{color:#163f48;font-size:19px;line-height:1.65}
 .steps{flex:1 1 340px;list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .steps li{display:flex;gap:16px;align-items:center;background:var(--teal);color:var(--cream);border-radius:20px;padding:18px 22px;font-size:18px}
 .steps b{font-family:var(--head);font-size:28px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none;justify-content:center}
-.chips li{background:var(--teal2);color:var(--cream);border-radius:999px;padding:9px 18px;font-weight:700}
 .hello{background:var(--teal);color:var(--cream)}.hello .lede{color:#d6e1de}
 
 /* about */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 @media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
 .eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-family:var(--head);font-size:clamp(32px,5vw,60px);font-weight:700;line-height:1.1;margin:8px 0 28px}
-.eq i{font-style:normal;color:var(--gold)}
+.eq i{font-style:normal;color:#A8682A}
 .eq .pv{background:var(--v);color:#fff;border-radius:18px;padding:0 .28em .06em}
 .legend{display:grid;gap:12px}
-.legend div{display:grid;grid-template-columns:60px minmax(0,1fr);gap:18px;align-items:center;background:var(--teal);color:var(--cream);border-radius:22px;padding:10px 20px 10px 10px}
+.legend a{text-decoration:none;display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--teal);color:var(--cream);border-radius:22px;padding:10px 20px 10px 10px}
 .legend b{font-family:var(--head);font-size:34px;line-height:60px;height:60px;text-align:center;border-radius:18px;color:#fff}
 .legend b.i-p,.legend b.i-d{color:var(--teal)}
+.legend i{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--teal);display:grid;place-items:center;font-weight:800}.legend a:hover{transform:translateY(-2px)}
 .legend strong{display:block;font-size:18px}
 .legend span{color:#c9d6d4}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
@@ -176,7 +179,7 @@ input,select,textarea{display:block;width:100%;margin-top:6px;font:16px Nunito,s
 input:focus,select:focus,textarea:focus{border-color:var(--v);outline:none}
 textarea{min-height:120px;resize:vertical}
 .hint{font-size:14px;color:var(--soft)}form .hint{color:#c9d6d4}
-.err{color:#ffab94;font-weight:700;min-height:1.4em;margin:4px 0 10px}
+.err{color:#ffab94;font-weight:700;margin:4px 0 14px}.err:empty{display:none}
 #out{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
 #out.on{display:block}
 #out pre{white-space:pre-wrap;font:14px/1.5 Nunito,sans-serif;background:var(--bg);border-radius:14px;padding:14px;margin:0 0 14px;border:1px solid var(--line)}
@@ -213,6 +216,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "PraVed Ventures Private Limited", "alternateName": "PraVed Ventures", "url": "https://praved.co.in/", "logo": "https://praved.co.in/og.png", "email": "info@praved.co.in", "slogan": "One name. Many worlds.", "address": {"@type": "PostalAddress", "streetAddress": "Door No. 1297/2, Ground Floor (Shop), Ward No. 29, Kizhuthally, Thazhe Chovva P.O., Elayavoor", "addressLocality": "Kannur", "addressRegion": "Kerala", "postalCode": "670018", "addressCountry": "IN"}, "sameAs": ["https://www.instagram.com/praved_ventures/", "https://www.youtube.com/@pravedventures"]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header>
  <div class="wrap">
@@ -227,7 +231,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
  </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <!-- HOME -->
 <section data-view="home">
  <div class="hero band" style="padding-top:clamp(24px,4vw,48px)">
@@ -238,7 +242,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
     <p class="lede">Pranav and Vedha's family of six everyday businesses, from Bengaluru and Kerala. A gift at your door, a snack at work, a game with friends, a home, a coffee and a meal on wheels.</p>
     <div class="row">
      <a class="btn gold" href="https://vedzo.praved.co.in/">Shop Vedzo</a>
-     <a class="btn ghost" href="pick-and-go/">Get a Pick &amp; Go machine</a>
+     <a class="btn ghost" href="pick-and-go/#ask">Get a Pick &amp; Go machine</a>
     </div>
    </div>
    <div class="orbit-box">
@@ -262,7 +266,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
     <div class="center"><h2>Six worlds, one family</h2><p class="lede">Every letter of PraVed is a venture. We open them one at a time, and Vedzo is open now.</p></div>
     <div class="cards">
      <a class="card c-v" href="https://vedzo.praved.co.in/"><div class="top"><span class="ico i-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2l2-8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span><span class="pill purple">Open now</span></div><h3><span class="k-v">V</span>edzo</h3><p>Picked for you. Delivered to you. Handmade gifts and décor, ordered in a few taps.</p><span class="go">Shop Vedzo <span aria-hidden="true">→</span></span></a>
-     <a class="card c-p" href="pick-and-go/"><div class="top"><span class="ico i-p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h5M8 9.5h5M8 13h5M16 6v7M8 17.5h8"/></svg></span><span class="pill" style="background:var(--p);color:var(--teal)">Next · Bengaluru</span></div><h3><span class="k-p">P</span>ick &amp; Go</h3><p>Tap. Pick. Go. Vending machines and smart fridges with UPI for offices, co-working spaces, apartments and gyms.</p><span class="go">Visit Pick &amp; Go <span aria-hidden="true">→</span></span></a>
+     <a class="card c-p" href="pick-and-go/"><div class="top"><span class="ico i-p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h5M8 9.5h5M8 13h5M16 6v7M8 17.5h8"/></svg></span><span class="pill next">Next · Bengaluru</span></div><h3><span class="k-p">P</span>ick &amp; Go</h3><p>Tap. Pick. Go. Vending machines and smart fridges with UPI for offices, co-working spaces, apartments and gyms.</p><span class="go">Visit Pick &amp; Go <span aria-hidden="true">→</span></span></a>
      <a class="card c-r" href="rally-turf/"><div class="top"><span class="ico i-r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 3-1.5 4.5h-5L8 10.5z"/></svg></span><span class="pill">Coming later</span></div><h3><span class="k-r">R</span>ally Turf</h3><p>Your game. Your ground. Football, box cricket and more, booked by the hour.</p><span class="go">Visit Rally Turf <span aria-hidden="true">→</span></span></a>
      <a class="card c-a" href="a-nest/"><div class="top"><span class="ico i-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="pill">Coming later</span></div><h3><span class="k-a">A</span> Nest</h3><p>Built for belonging. Homes, co-living, PG, short stays, shops and offices, all to rent.</p><span class="go">Visit A Nest <span aria-hidden="true">→</span></span></a>
      <a class="card c-e" href="the-eatery/"><div class="top"><span class="ico i-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span><span class="pill">Coming later</span></div><h3>The <span class="k-e">E</span>atery</h3><p>Come hungry, leave happy. A neighbourhood cafe for coffee, chai and food, with takeaway and catering.</p><span class="go">Visit The Eatery <span aria-hidden="true">→</span></span></a>
@@ -275,7 +279,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
    <div class="wrap story">
     <div>
      <p class="kick">Our story</p>
-     <h2>Pranav <span>+</span> Vedha <span>=</span> PraVed</h2>
+     <h2>Pranav + Vedha = PraVed</h2>
      <p style="margin:0">A family-founded company from Bengaluru and Kerala. We build simple, friendly services for the places where people work, live, play and eat.</p>
     </div>
     <ol class="steps">
@@ -290,12 +294,11 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
  <div class="band center hello">
   <div class="wrap">
    <h2>Say hello</h2>
-   <p class="lede">Vedzo orders, a Pick &amp; Go machine for your space, partnerships or suppliers. We'd love to hear from you.</p>
+   <p class="lede">A question, a partnership or an idea? We'd love to hear from you.</p>
    <div class="row" style="justify-content:center;margin-top:28px">
     <a class="btn gold" href="mailto:info@praved.co.in">info@praved.co.in</a>
     <a class="btn white" href="#contact">Send a message</a>
    </div>
-   <ul class="chips" style="margin-top:40px"><li>Office workers</li><li>Apartment residents</li><li>Gym-goers</li><li>Sports groups</li><li>Families</li><li>Tenants</li></ul>
   </div>
  </div>
 </section>
@@ -325,12 +328,12 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
     </div>
    </div>
    <div class="legend">
-    <div><b class="i-p">P</b><p style="margin:0"><strong>Pick &amp; Go by PraVed</strong><span>Vending machines and smart fridges</span></p></div>
-    <div><b class="i-r">R</b><p style="margin:0"><strong>Rally Turf by PraVed</strong><span>Turf for football, box cricket and more</span></p></div>
-    <div><b class="i-a">A</b><p style="margin:0"><strong>A Nest by PraVed</strong><span>Homes, stays, shops and offices to rent</span></p></div>
-    <div><b class="i-v">V</b><p style="margin:0"><strong>Vedzo by PraVed</strong><span>Online store for handmade gifts and décor</span></p></div>
-    <div><b class="i-e">E</b><p style="margin:0"><strong>The Eatery by PraVed</strong><span>Neighbourhood cafe</span></p></div>
-    <div><b class="i-d">D</b><p style="margin:0"><strong>Diner on Wheels by PraVed</strong><span>Food truck</span></p></div>
+    <a href="pick-and-go/"><b class="i-p">P</b><p style="margin:0"><strong>Pick &amp; Go by PraVed</strong><span>Vending machines and smart fridges</span></p><i aria-hidden="true">→</i></a>
+    <a href="rally-turf/"><b class="i-r">R</b><p style="margin:0"><strong>Rally Turf by PraVed</strong><span>Turf for football, box cricket and more</span></p><i aria-hidden="true">→</i></a>
+    <a href="a-nest/"><b class="i-a">A</b><p style="margin:0"><strong>A Nest by PraVed</strong><span>Homes, stays, shops and offices to rent</span></p><i aria-hidden="true">→</i></a>
+    <a href="https://vedzo.praved.co.in/"><b class="i-v">V</b><p style="margin:0"><strong>Vedzo by PraVed</strong><span>Online store for handmade gifts and décor</span></p><i aria-hidden="true">→</i></a>
+    <a href="the-eatery/"><b class="i-e">E</b><p style="margin:0"><strong>The Eatery by PraVed</strong><span>Neighbourhood cafe</span></p><i aria-hidden="true">→</i></a>
+    <a href="diner-on-wheels/"><b class="i-d">D</b><p style="margin:0"><strong>Diner on Wheels by PraVed</strong><span>Food truck</span></p><i aria-hidden="true">→</i></a>
    </div>
   </div>
  </div>
@@ -369,16 +372,17 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
       <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
       <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
      </div>
-     <label for="f-msg">Your message<textarea id="f-msg" name="msg" placeholder="Tell us what you're looking for"></textarea></label>
+     <label for="f-msg">Your message<textarea id="f-msg" name="msg" placeholder="Tell us a little more"></textarea></label>
      <p class="hint">Add a phone number or an email so we can reply.</p>
      <div class="err" id="err" role="alert"></div>
-     <button class="btn gold" type="submit">Prepare my message</button>
+     <button class="btn gold" type="submit">Write the email</button>
+     <p class="hint" style="margin:12px 0 0">This opens your email app with the message filled in. Nothing is sent until you press send.</p>
      <div id="out" aria-live="polite">
-      <p><strong>Your message is ready.</strong> Choose how to send it. Nothing is sent until you press send in your email app.</p>
+      <p><strong>Your message is ready.</strong> If your email app did not open, copy the text and send it to info@praved.co.in.</p>
       <pre id="msg"></pre>
       <div class="row">
        <a class="btn wa" id="go-wa" href="#" hidden>Send on WhatsApp</a>
-       <a class="btn gold" id="go-mail" href="mailto:info@praved.co.in">Send by email</a>
+       <a class="btn gold" id="go-mail" href="mailto:info@praved.co.in">Open email again</a>
        <button class="btn ghost" type="button" id="copy">Copy text</button>
       </div>
       <p class="hint" id="copied" style="margin-top:10px"></p>
@@ -454,17 +458,21 @@ document.getElementById('vlist').innerHTML=[V[3],V[0],V[1],V[2],V[4],V[5]].map(v
    ${v.url?`<a class="btn gold" href="${v.url}/">Visit ${v.pre}${v.l}${v.post}</a>`:''}${v.vz?'<a class="btn purple" href="https://vedzo.praved.co.in/">Shop Vedzo</a>':''}
  </article>`).join('');
 
-const views=['home','about','ventures','contact'];
-function route(){
+const views=['home','about','ventures','contact'],titles={home:'One name. Many worlds.',about:'Our story',ventures:'Our ventures',contact:'Contact'};
+function route(first){
  const h=location.hash.slice(1);
+ if(h==='main')return;
  const ven=h.startsWith('v-');
  const v=ven?'ventures':views.includes(h)?h:'home';
  document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=v==='home'?'PraVed Ventures · '+titles.home:titles[v]+' · PraVed Ventures';
  const t=ven&&document.getElementById(h);
- if(t)t.scrollIntoView();else window.scrollTo(0,0);
+ if(t)t.scrollIntoView();else if(first!==true)window.scrollTo(0,0);
 }
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);route(true);
+// A link to the page you are already on goes back to the top
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===(location.hash||'#home'))route()});
 
 const $=id=>document.getElementById(id);
 // Official phone/WhatsApp number: put it here as digits with country code, e.g. '919800000000'. Empty = hidden everywhere.
@@ -484,6 +492,7 @@ f.addEventListener('submit',e=>{
  const name=g('f-name'),phone=g('f-phone'),email=g('f-email');
  if(!name){$('err').textContent='Please add your name.';$('f-name').focus();return}
  if(!phone&&!email){$('err').textContent='Please add a phone number or an email.';$('f-phone').focus();return}
+ if(phone&&phone.replace(/\D/g,'').length<10){$('err').textContent='Please type the full phone number.';$('f-phone').focus();return}
  if(email&&!$('f-email').checkValidity()){$('err').textContent='That email address looks incomplete.';$('f-email').focus();return}
  $('err').textContent='';
  const about=g('f-int'),topic=about==='Something else'?'General enquiry':about;
@@ -499,6 +508,7 @@ f.addEventListener('submit',e=>{
  $('copied').textContent='';
  $('out').classList.add('on');
  $('out').scrollIntoView({behavior:'smooth',block:'nearest'});
+ if(!PHONE)location.href=$('go-mail').href;
 });
 $('f-int').addEventListener('change',()=>$('out').classList.remove('on'));
 $('copy').addEventListener('click',async()=>{
