@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Builds the five venture pages (pick-and-go/, rally-turf/, a-nest/, the-eatery/, diner-on-wheels/).
+Edit the text below, then run:  python3 tools/build-ventures.py"""
+import html, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from art import svg
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+e = html.escape
+
+SITES = [
+dict(slug='pick-and-go', k='p', name='Pick & Go', tag='Tap. Pick. Go.', status='Coming next, in Bengaluru',
+  v='#E07A5F', hero='#B04C34', deep='#5E2A1E', tint='#F6DDD2', soft='#FBE7DE', on='#fff', cta='#E0A458', oncta='#0F3D47',
+  h1='Tap. Pick. Go.<br>Snacks, sorted.', lede='Vending machines and smart fridges for offices, co-working spaces, apartments and gyms. Pay with UPI and get on with your day.',
+  btn='Get a machine', short='Get a machine', arches=['snacks','vending','fridge'],
+  trust=[('Pay by UPI','Scan, pay and pick'),('Snacks and drinks','Something for every break'),('Restocked by us','We fill and look after it'),('Bengaluru first','Tell us about your space')],
+  ot='What Pick & Go will bring', os='We start with one machine at a time. The rest follows as we grow.',
+  offers=[('vending','Vending machines','Snacks and cold drinks, ready whenever you are.'),('fridge','Smart fridges','Unlock with UPI, take what you want, pay for what you take.'),('snacks','Snacks and drinks','Chips, biscuits, chocolates, water, juices and more.'),('daily','Daily needs','Milk, bread, eggs and other basics for apartments.'),('ministore','Mini stores','A small self-checkout corner for big offices and communities.'),('kiosk','Self-service kiosks','Handy everyday items beyond food.')],
+  steps=[('Tell us','Share where the space is and how many people use it each day.'),('We plan it','We visit, agree the spot with you and choose the right machine.'),('Tap. Pick. Go.','We install it, fill it and keep it running.')],
+  at='Want a machine at your place?', asub='We are choosing our first locations in Bengaluru now.', al=['Offices and co-working spaces','Apartments and gated communities','Gyms and fitness centres','Later: colleges, hospitals and transport hubs'],
+  topics=['A machine for my office','A machine for my co-working space','A machine for my apartment','A machine for my gym','Supplying products or machines','Something else'], ph='Area, number of people each day, and anything else we should know'),
+dict(slug='rally-turf', k='r', name='Rally Turf', tag='Your game. Your ground.', status='Coming later',
+  v='#5EB480', hero='#2F7048', deep='#173F28', tint='#D5E8DA', soft='#E2F1E7', on='#fff', cta='#E0A458', oncta='#0F3D47',
+  h1='Your game.<br>Your ground.', lede='A floodlit turf for football, box cricket and more, booked by the hour. Bring your team, pick a slot and play.',
+  btn='Tell me when it opens', short='Keep me posted', arches=['cricket','football','trophy'],
+  trust=[('Book by the hour','Pick a slot that suits you'),('Play at night','Floodlights planned'),('All kinds of teams','Friends, offices and colleges'),('More than one game','Football, cricket and more')],
+  ot='What you will be able to play', os='Our plan for the ground, from the first kick-off to full tournaments.',
+  offers=[('football','Football','Quick, small-sided games with your friends.'),('cricket','Box cricket','Netted all round, so every shot stays in play.'),('badminton','Badminton','Indoor courts, planned for later.'),('coaching','Coaching','Football and cricket sessions for children.'),('trophy','Tournaments','Weekend cups and office leagues.'),('jersey','Team wear and gear','Jerseys, balls and kit for your team.')],
+  steps=[('Pick a slot','Choose the day and hour that works for your team.'),('Bring your team','Friends, colleagues or classmates. Everyone is welcome.'),('Play','Turn up, warm up and enjoy the game.')],
+  at='Want to play first?', asub='Tell us what you would like to play. It helps us plan the ground.', al=['Regular teams looking for a weekly slot','Offices planning a league or a team day','Coaches and academies','Landowners with a plot to lease or partner on'],
+  topics=['Playing regularly with my team','An office league or team event','Coaching','Land for a turf','Something else'], ph='What you play, how many of you, and your area'),
+dict(slug='a-nest', k='a', name='A Nest', tag='Built for belonging.', status='Coming later',
+  v='#6F93C9', hero='#3F6296', deep='#1F3556', tint='#D8E2F0', soft='#E5ECF6', on='#fff', cta='#E0A458', oncta='#0F3D47',
+  h1='Built for<br>belonging.', lede='Homes to rent, co-living, PG and short stays, all made to feel like home from the day you move in.',
+  btn='Tell me when it opens', short='Keep me posted', arches=['coliving','house','homestay'],
+  trust=[('Only for rent','We do not sell property'),('Long or short','Stay for years or a few nights'),('Looked after','Housekeeping and meals planned'),('For everyone','Students, professionals and families')],
+  ot='The kinds of stay we are planning', os='One name for every way of living, from a single bed to a whole house.',
+  offers=[('house','Houses and flats','A place of your own for you and your family.'),('coliving','Co-living','Your own room, shared spaces and good company.'),('pg','PG and hostels','Simple, comfortable rooms for students and working people.'),('serviced','Serviced apartments','Furnished and ready, for weeks or months.'),('homestay','Homestays and holiday homes','Short stays that feel like visiting family.'),('office','Shops and offices','Space to rent for your business.')],
+  steps=[('Tell us what you need','A room, a flat or a short stay, and when you need it.'),('See the place','Visit it, ask questions and check that it feels right.'),('Move in','Settle in and feel at home from day one.')],
+  at='Looking for a place?', asub='We are not taking bookings yet. Tell us what you need, so we can plan for it.', al=['Students and working professionals','Families looking for a home','Visitors on a short stay','Owners with a building to lease to us'],
+  topics=['A home or flat to rent','Co-living, PG or hostel','A short stay','A shop or office to rent','I have a building to lease','Something else'], ph='Where, when and for how many people'),
+dict(slug='the-eatery', k='e', name='The Eatery', tag='Come hungry, leave happy.', status='Coming later',
+  v='#C98A5E', hero='#7A4B30', deep='#42271A', tint='#EBD8C6', soft='#F4E6D8', on='#fff', cta='#E0A458', oncta='#0F3D47',
+  h1='Come hungry,<br>leave happy.', lede='A neighbourhood cafe for coffee, chai and good food. A friendly place to meet, work or just slow down.',
+  btn='Tell me when it opens', short='Keep me posted', arches=['bakes','coffee','meal'],
+  trust=[('Good food','Meals, snacks and bakes'),('Coffee and chai','Made fresh, all day'),('Eat in or take away','Delivery planned too'),('Room for everyone','Friends, family and laptops')],
+  ot='What we are cooking up', os='We are still working on the menu. Here is what we plan to serve.',
+  offers=[('coffee','Coffee and chai','Hot, cold and just the way you like it.'),('meal','Hearty meals','Proper main courses, made with care.'),('bakes','Bakes and snacks','Something sweet or savoury with your cup.'),('takeaway','Takeaway and delivery','The same food, at your desk or your door.'),('catering','Catering','Office lunches and family functions.'),('party','Parties and workshops','Birthdays and small get-togethers at the cafe.')],
+  steps=[('Drop in or order','Find a table, take away or order to your door.'),('Eat well','Fresh food and a good cup of coffee.'),('Leave happy','And come back soon.')],
+  at='Save a seat for later', asub='Tell us what you would love to see on the menu, or ask about food for an event.', al=['Regulars-to-be with a favourite dish','Offices that need lunch','Hosts planning a birthday or function','Suppliers and people with a good space'],
+  topics=['Tell me when it opens','A dish I would love to see','Catering for an event','Supplies or a space for the cafe','Something else'], ph='Your favourite dish, or the date and number of guests'),
+dict(slug='diner-on-wheels', k='d', name='Diner on Wheels', tag='Flavour that finds you.', status='Coming later, in Bengaluru',
+  v='#D4A017', hero='#E0AE2B', deep='#4A3705', tint='#F3E3B3', soft='#F9EFCF', on='#0F3D47', cta='#0F3D47', oncta='#F4EBDD',
+  h1='Flavour that<br>finds you.', lede='A food truck that brings hot, fresh food to apartments, campuses and events in Bengaluru.',
+  btn='Invite the truck', short='Invite the truck', arches=['chai','truck','roll'],
+  trust=[('We come to you','Apartments, offices and events'),('Cooked fresh','Made in the truck, served hot'),('Morning to evening','Breakfast, lunch and snacks'),('Pay by UPI','Quick and easy')],
+  ot='What rolls up with the truck', os='We are still working on the menu. This is the plan.',
+  offers=[('bowl','Hot meals','Filling food for lunch and dinner.'),('roll','Snacks and bites','Easy to eat, wherever you are standing.'),('chai','Chai, coffee and coolers','Something hot or cold with your food.'),('spots','Apartments and campuses','Regular stops, so you know when to find us.'),('event','Events and festivals','Food stalls and markets, with our own kitchen.'),('truck','Private bookings','The whole truck, just for your party.')],
+  steps=[('Invite us','Tell us the place, the day and how many people.'),('We roll up','We agree the time and spot, then park and start cooking.'),('Everyone eats','Hot food, a short queue and happy people.')],
+  at='Where should we stop first?', asub='Tell us about your place. It helps us plan our first stops in Bengaluru.', al=['Apartment communities','Offices, tech parks and campuses','Weekend markets, fests and exhibitions','Birthdays and private parties'],
+  topics=['A stop at my apartment','A stop at my office or campus','An event or festival','A private booking','Something else'], ph='Area, date and number of people'),
+]
+
+def page(s):
+    n, S = e(s['name']), s
+    full = n + ' by PraVed'
+    url = f"https://praved.co.in/{S['slug']}/"
+    A = '../assets/ventures/'
+    others = ''.join(f'<li><a href="../{o["slug"]}/">{e(o["name"])}</a></li>' for o in SITES if o is not s)
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{full} · {e(S['tag'])}</title>
+<meta name="description" content="{full}. {e(S['lede'])}">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="{S['hero']}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{full}">
+<meta property="og:title" content="{full} · {e(S['tag'])}">
+<meta property="og:description" content="{e(S['lede'])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="https://praved.co.in/og.png">
+<link rel="icon" type="image/webp" href="{A}logo-{S['k']}.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{A}style.css">
+</head>
+<body style="--v:{S['v']};--hero:{S['hero']};--deep:{S['deep']};--tint:{S['tint']};--soft:{S['soft']};--on:{S['on']};--cta:{S['cta']};--on-cta:{S['oncta']}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="fam-bar"><div class="w">
+ <a href="../"><img src="{A}praved-light.svg" alt="">A PraVed Ventures brand · Visit praved.co.in</a>
+ <span>{e(S['tag'])}</span>
+</div></div>
+<header><div class="w">
+ <a class="logo" href="#main" aria-label="{full}"><img src="{A}logo-{S['k']}.webp" alt="" width="320" height="320"><span class="wm"><b>{n}</b><small>BY PRAVED</small></span></a>
+ <nav aria-label="Main"><a href="#offer">What we plan</a><a href="#how">How it works</a><a href="#ask">Contact</a></nav>
+ <a class="btn cta-h" href="#ask">{e(S['short'])}</a>
+</div></header>
+
+<main id="main">
+<div class="hero"><div class="w">
+ <div class="txt">
+  <p class="pill">{e(S['status'])}</p>
+  <h1>{S['h1']}</h1>
+  <p>{e(S['lede'])}</p>
+  <div class="row"><a class="btn cta" href="#ask">{e(S['btn'])}</a><a class="btn ghost" href="#offer">See what we plan</a></div>
+ </div>
+ <div class="shelf">{''.join(f'<div{" class=mid" if i==1 else ""}>{svg(a)}</div>' for i,a in enumerate(S['arches']))}</div>
+</div></div>
+
+<div class="trust"><ul class="w">{''.join(f'<li><b>{e(a)}</b>{e(b)}</li>' for a,b in S['trust'])}</ul></div>
+
+<section id="offer"><div class="w">
+ <h2>{e(S['ot'])}</h2>
+ <p class="sub">{e(S['os'])}</p>
+ <div class="grid">{''.join(f'<div class="p"><div class="pic">{svg(a)}</div><div class="tx"><h3>{e(b)}</h3><p>{e(c)}</p></div></div>' for a,b,c in S['offers'])}</div>
+</div></section>
+
+<section class="how" id="how"><div class="w">
+ <h2>How {n} will work</h2>
+ <p class="sub">Three simple steps.</p>
+ <ol>{''.join(f'<li><em>{i+1}</em><b>{e(a)}</b><span>{e(b)}</span></li>' for i,(a,b) in enumerate(S['steps']))}</ol>
+</div></section>
+
+<section class="ask" id="ask"><div class="w">
+ <div>
+  <h2>{e(S['at'])}</h2>
+  <p class="sub">{e(S['asub'])}</p>
+  <ul>{''.join(f'<li>{e(x)}</li>' for x in S['al'])}</ul>
+ </div>
+ <form id="enq" data-brand="{n}" novalidate>
+  <label>I'm interested in<select name="topic">{''.join(f'<option>{e(x)}</option>' for x in S['topics'])}</select></label>
+  <label>Your name<input name="name" autocomplete="name"></label>
+  <label>Phone or email<input name="reach" autocomplete="email"></label>
+  <label>Tell us more (optional)<textarea name="msg" placeholder="{e(S['ph'])}"></textarea></label>
+  <p class="err" role="alert"></p>
+  <button class="btn" type="submit">Write the email</button>
+  <p>This opens your email app with the message filled in. Nothing is sent until you press send.</p>
+  <div class="out" hidden aria-live="polite"><p>Your email is ready. If your email app did not open, <a class="again" href="mailto:info@praved.co.in">try again</a> or write to <a href="mailto:info@praved.co.in">info@praved.co.in</a>.</p></div>
+ </form>
+</div></section>
+
+<section class="family"><div class="w">
+ <a href="../"><img src="{A}praved-dark.svg" alt="PraVed Ventures"></a>
+ <div><h3>{n} is the {S['k'].upper()} in PraVed</h3><p>{n} is one of six businesses from PraVed Ventures. Vedzo, our online gift shop, is open now.</p></div>
+ <a class="btn ghost" href="https://vedzo.praved.co.in/">Shop Vedzo</a>
+</div></section>
+</main>
+
+<footer><div class="w">
+ <div><img class="badge" src="{A}logo-{S['k']}.webp" alt="{full}" width="320" height="320"><p>{full}. {e(S['tag'])}</p></div>
+ <div><h4>{n}</h4><ul><li><a href="#offer">What we plan</a></li><li><a href="#how">How it works</a></li><li><a href="#ask">Contact</a></li></ul></div>
+ <div><h4>The PraVed family</h4><ul><li><a href="https://vedzo.praved.co.in/">Vedzo</a></li>{others}</ul></div>
+ <div><h4>Reach us</h4><ul><li><a href="mailto:info@praved.co.in">info@praved.co.in</a></li><li><a href="https://www.instagram.com/praved_ventures/">Instagram</a></li><li><a href="https://www.youtube.com/@pravedventures">YouTube</a></li><li><a href="../">praved.co.in</a></li></ul></div>
+ <div class="legal">© 2026 PraVed Ventures · {n} is a brand of PraVed Ventures. One name. Many worlds.</div>
+</div></footer>
+<script src="{A}enquiry.js"></script>
+</body>
+</html>
+'''
+
+for s in SITES:
+    d = os.path.join(ROOT, s['slug']); os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f: f.write(page(s))
+    print('built', s['slug'])
