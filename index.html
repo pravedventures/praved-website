@@ -160,8 +160,14 @@ label{display:block;font-weight:700;font-size:15px;margin-bottom:14px}
 .contact form{margin-top:0}.contact .direct{margin-top:0}
 .biz h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 4px}.biz p{margin:0 0 16px;color:var(--soft)}
 .biz ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.biz a{display:block;height:100%;background:var(--teal);color:var(--cream);border-radius:22px;padding:16px 8px;text-align:center;text-decoration:none}
+.biz a{height:100%;background:var(--teal);color:var(--cream);border-radius:22px;padding:16px 8px;text-align:center;text-decoration:none}
 .biz a:hover{transform:translateY(-2px)}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--gold);color:var(--teal);font-weight:800;font-size:15px;line-height:1.2;border-radius:999px;padding:10px 18px}
+.card .go{align-self:flex-start;margin-top:auto}
+.biz a{display:flex;flex-direction:column;align-items:center}.biz b{margin-bottom:2px}.biz .go{margin-top:auto;padding:8px 14px;font-size:14px}.biz small{margin-bottom:12px}
+.direct a:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+.direct .go{grid-column:2;grid-row:1/3;padding:8px 14px;font-size:14px}.direct .c-mail .go{background:var(--teal);color:var(--cream)}
+a:hover .go{text-decoration:underline}
 .biz .bl{display:block;width:72px;height:72px;margin:0 auto 10px;border-radius:50%;background-size:cover;background-position:center}
 .biz b{display:block;font-size:16px;line-height:1.25}.biz small{display:block;margin-top:2px;color:#c9d6d4;font-size:13px}
 @media(max-width:860px){.biz ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -255,12 +261,12 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
    <div class="wrap">
     <div class="center"><h2>Six worlds, one family</h2><p class="lede">Every letter of PraVed is a venture. We open them one at a time, and Vedzo is open now.</p></div>
     <div class="cards">
-     <a class="card c-v" href="https://vedzo.praved.co.in/"><div class="top"><span class="ico i-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2l2-8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span><span class="pill purple">Open now</span></div><h3><span class="k-v">V</span>edzo</h3><p>Picked for you. Delivered to you. Handmade gifts and décor, ordered in a few taps.</p></a>
-     <a class="card c-p" href="pick-and-go/"><div class="top"><span class="ico i-p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h5M8 9.5h5M8 13h5M16 6v7M8 17.5h8"/></svg></span><span class="pill" style="background:var(--p);color:var(--teal)">Next · Bengaluru</span></div><h3><span class="k-p">P</span>ick &amp; Go</h3><p>Tap. Pick. Go. Vending machines and smart fridges with UPI for offices, co-working spaces, apartments and gyms.</p></a>
-     <a class="card c-r" href="rally-turf/"><div class="top"><span class="ico i-r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 3-1.5 4.5h-5L8 10.5z"/></svg></span><span class="pill">Coming later</span></div><h3><span class="k-r">R</span>ally Turf</h3><p>Your game. Your ground. Football, box cricket and more, booked by the hour.</p></a>
-     <a class="card c-a" href="a-nest/"><div class="top"><span class="ico i-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="pill">Coming later</span></div><h3><span class="k-a">A</span> Nest</h3><p>Built for belonging. Homes, co-living, PG, short stays, shops and offices, all to rent.</p></a>
-     <a class="card c-e" href="the-eatery/"><div class="top"><span class="ico i-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span><span class="pill">Coming later</span></div><h3>The <span class="k-e">E</span>atery</h3><p>Come hungry, leave happy. A neighbourhood cafe for coffee, chai and food, with takeaway and catering.</p></a>
-     <a class="card c-d" href="diner-on-wheels/"><div class="top"><span class="ico i-d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span class="pill">Coming later</span></div><h3><span class="k-d">D</span>iner on Wheels</h3><p>Flavour that finds you. A food truck for apartments, campuses and events.</p></a>
+     <a class="card c-v" href="https://vedzo.praved.co.in/"><div class="top"><span class="ico i-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2l2-8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span><span class="pill purple">Open now</span></div><h3><span class="k-v">V</span>edzo</h3><p>Picked for you. Delivered to you. Handmade gifts and décor, ordered in a few taps.</p><span class="go">Shop Vedzo <span aria-hidden="true">→</span></span></a>
+     <a class="card c-p" href="pick-and-go/"><div class="top"><span class="ico i-p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h5M8 9.5h5M8 13h5M16 6v7M8 17.5h8"/></svg></span><span class="pill" style="background:var(--p);color:var(--teal)">Next · Bengaluru</span></div><h3><span class="k-p">P</span>ick &amp; Go</h3><p>Tap. Pick. Go. Vending machines and smart fridges with UPI for offices, co-working spaces, apartments and gyms.</p><span class="go">Visit Pick &amp; Go <span aria-hidden="true">→</span></span></a>
+     <a class="card c-r" href="rally-turf/"><div class="top"><span class="ico i-r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 3-1.5 4.5h-5L8 10.5z"/></svg></span><span class="pill">Coming later</span></div><h3><span class="k-r">R</span>ally Turf</h3><p>Your game. Your ground. Football, box cricket and more, booked by the hour.</p><span class="go">Visit Rally Turf <span aria-hidden="true">→</span></span></a>
+     <a class="card c-a" href="a-nest/"><div class="top"><span class="ico i-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="pill">Coming later</span></div><h3><span class="k-a">A</span> Nest</h3><p>Built for belonging. Homes, co-living, PG, short stays, shops and offices, all to rent.</p><span class="go">Visit A Nest <span aria-hidden="true">→</span></span></a>
+     <a class="card c-e" href="the-eatery/"><div class="top"><span class="ico i-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span><span class="pill">Coming later</span></div><h3>The <span class="k-e">E</span>atery</h3><p>Come hungry, leave happy. A neighbourhood cafe for coffee, chai and food, with takeaway and catering.</p><span class="go">Visit The Eatery <span aria-hidden="true">→</span></span></a>
+     <a class="card c-d" href="diner-on-wheels/"><div class="top"><span class="ico i-d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span class="pill">Coming later</span></div><h3><span class="k-d">D</span>iner on Wheels</h3><p>Flavour that finds you. A food truck for apartments, campuses and events.</p><span class="go">Visit Diner on Wheels <span aria-hidden="true">→</span></span></a>
     </div>
    </div>
   </div>
@@ -351,8 +357,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
    </div>
    <div class="biz" role="group" aria-labelledby="biz-h">
     <h2 id="biz-h">Asking about one of our businesses?</h2>
-    <p>Each one has its own page for questions.</p>
-    <ul><li><a href="https://vedzo.praved.co.in/"><span class="bl lg-vz" aria-hidden="true"></span><b>Vedzo</b><small>Gifts and orders</small></a></li><li><a href="pick-and-go/#ask"><span class="bl lg-p" aria-hidden="true"></span><b>Pick &amp; Go</b><small>Get a machine</small></a></li><li><a href="rally-turf/#ask"><span class="bl lg-r" aria-hidden="true"></span><b>Rally Turf</b><small>Play and events</small></a></li><li><a href="a-nest/#ask"><span class="bl lg-a" aria-hidden="true"></span><b>A Nest</b><small>Homes and stays</small></a></li><li><a href="the-eatery/#ask"><span class="bl lg-e" aria-hidden="true"></span><b>The Eatery</b><small>Food and catering</small></a></li><li><a href="diner-on-wheels/#ask"><span class="bl lg-d" aria-hidden="true"></span><b>Diner on Wheels</b><small>Book a stop</small></a></li></ul>
+    <p>Tap a business to open its own page.</p>
+    <ul><li><a href="https://vedzo.praved.co.in/"><span class="bl lg-vz" aria-hidden="true"></span><b>Vedzo</b><small>Gifts and orders</small><span class="go">Shop now <span aria-hidden="true">→</span></span></a></li><li><a href="pick-and-go/#ask"><span class="bl lg-p" aria-hidden="true"></span><b>Pick &amp; Go</b><small>Get a machine</small><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li><li><a href="rally-turf/#ask"><span class="bl lg-r" aria-hidden="true"></span><b>Rally Turf</b><small>Play and events</small><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li><li><a href="a-nest/#ask"><span class="bl lg-a" aria-hidden="true"></span><b>A Nest</b><small>Homes and stays</small><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li><li><a href="the-eatery/#ask"><span class="bl lg-e" aria-hidden="true"></span><b>The Eatery</b><small>Food and catering</small><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li><li><a href="diner-on-wheels/#ask"><span class="bl lg-d" aria-hidden="true"></span><b>Diner on Wheels</b><small>Book a stop</small><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li></ul>
    </div>
    <div>
     <form id="enq" novalidate>
@@ -381,9 +387,9 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
    </div>
    <aside class="direct">
     <a id="ph-card" href="#" hidden><small>Phone and WhatsApp</small><b class="ph-txt"></b></a>
-    <a class="c-mail" href="mailto:info@praved.co.in"><small>Email</small><b>info@praved.co.in</b></a>
-    <a href="https://www.instagram.com/praved_ventures/"><small>Instagram</small><b>@praved_ventures</b></a>
-    <a href="https://www.youtube.com/@pravedventures"><small>YouTube</small><b>@pravedventures</b></a>
+    <a class="c-mail" href="mailto:info@praved.co.in"><small>Email</small><b>info@praved.co.in</b><span class="go">Write <span aria-hidden="true">→</span></span></a>
+    <a href="https://www.instagram.com/praved_ventures/"><small>Instagram</small><b>@praved_ventures</b><span class="go">Open <span aria-hidden="true">→</span></span></a>
+    <a href="https://www.youtube.com/@pravedventures"><small>YouTube</small><b>@pravedventures</b><span class="go">Open <span aria-hidden="true">→</span></span></a>
     <div><small>Registered office</small><b>PraVed Ventures Private Limited</b><br>Door No. 1297/2, Ground Floor (Shop), Ward No. 29, Kizhuthally, Thazhe Chovva P.O., Elayavoor, Kannur, Kerala – 670018</div>
    </aside>
   </div>
