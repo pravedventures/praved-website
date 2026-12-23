@@ -17,7 +17,8 @@ dict(slug='pick-and-go', k='p', name='Pick & Go', tag='Tap. Pick. Go.', status='
   offers=[('vending','Vending machines','Snacks and cold drinks, ready whenever you are.'),('fridge','Smart fridges','Unlock with UPI, take what you want, pay for what you take.'),('snacks','Snacks and drinks','Chips, biscuits, chocolates, water, juices and more.'),('daily','Daily needs','Milk, bread, eggs and other basics for apartments.'),('ministore','Mini stores','A small self-checkout corner for big offices and communities.'),('kiosk','Self-service kiosks','Handy everyday items beyond food.')],
   steps=[('Tell us','Share where the space is and how many people use it each day.'),('We plan it','We visit, agree the spot with you and choose the right machine.'),('Tap. Pick. Go.','We install it, fill it and keep it running.')],
   at='Want a machine at your place?', asub='We are choosing our first locations in Bengaluru now.', al=['Offices and co-working spaces','Apartments and gated communities','Gyms and fitness centres','Later: colleges, hospitals and transport hubs'],
-  topics=['A machine for my office','A machine for my co-working space','A machine for my apartment','A machine for my gym','Supplying products or machines','Something else'], ph='Area, number of people each day, and anything else we should know'),
+  topics=['A machine for my office','A machine for my co-working space','A machine for my apartment','A machine for my gym','Supplying products or machines','Something else'], ph='Where the machine could go, opening hours, and what people like to snack on',
+  extra='<label>Area in Bengaluru (optional)<input name="Area" data-extra placeholder="For example, Whitefield"></label><label>People there each day<select name="People each day" data-extra><option>Not sure</option><option>Under 50</option><option>50 to 200</option><option>200 to 500</option><option>Over 500</option></select></label>'),
 dict(slug='rally-turf', k='r', name='Rally Turf', tag='Your game. Your ground.', status='Coming later',
   v='#5EB480', hero='#2F7048', deep='#173F28', tint='#D5E8DA', soft='#E2F1E7', on='#fff', cta='#E0A458', oncta='#0F3D47',
   h1='Your game.<br>Your ground.', lede='A floodlit turf for football, box cricket and more, booked by the hour. Bring your team, pick a slot and play.',
@@ -133,7 +134,7 @@ def page(s):
   <label>I'm interested in<select name="topic">{''.join(f'<option>{e(x)}</option>' for x in S['topics'])}</select></label>
   <label>Your name<input name="name" autocomplete="name"></label>
   <label>Phone or email<input name="reach" autocomplete="email"></label>
-  <label>Tell us more (optional)<textarea name="msg" placeholder="{e(S['ph'])}"></textarea></label>
+{S.get('extra','') and '  '+S['extra']+chr(10)}  <label>Tell us more (optional)<textarea name="msg" placeholder="{e(S['ph'])}"></textarea></label>
   <p class="err" role="alert"></p>
   <button class="btn" type="submit">Write the email</button>
   <p>This opens your email app with the message filled in. Nothing is sent until you press send.</p>
