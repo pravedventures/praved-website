@@ -156,8 +156,8 @@ def page(s):
 
 <section class="family"><div class="w">
  <a href="../"><img src="{A}praved-dark.svg" alt="PraVed Ventures"></a>
- <div><h3>{n} is the {S['k'].upper()} in PraVed</h3><p>{n} is one of six businesses from PraVed Ventures. Vedzo, our online gift shop, is open now.</p></div>
- <a class="btn ghost" href="https://vedzo.praved.co.in/">Shop Vedzo</a>
+ <div><h3>{n} is the {S['k'].upper()} in PraVed</h3><p>{n} is one of six businesses from PraVed Ventures. One name. Many worlds.</p></div>
+ <a class="btn ghost" href="../#ventures">See all six businesses</a>
 </div></section>
 </main>
 
