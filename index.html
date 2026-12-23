@@ -136,6 +136,10 @@ a.card:hover{transform:translateY(-4px)}
 .ven h3{font-size:clamp(30px,3.4vw,42px);margin-bottom:4px}
 .ven .tag{font-family:var(--head);font-size:21px;font-weight:500;margin-bottom:10px}
 .ven p{color:#d6e1de}
+.ven .plan{margin:18px 0}
+.ven .plan h4{margin:0 0 8px;font:700 15px Nunito,sans-serif;color:var(--gold)}
+.ven .plan ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ven .plan li{border:1px solid #4b7680;border-radius:999px;padding:4px 13px;font-size:15px;color:var(--cream)}
 .ven .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 @media(max-width:640px){.ven{grid-template-columns:minmax(0,1fr)}.ven .lg{max-width:140px}}
 
@@ -237,9 +241,9 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
     <div class="cards">
      <a class="card c-v" href="https://vedzo.praved.co.in/"><div class="top"><span class="ico i-v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2l2-8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span><span class="pill purple">Open now</span></div><h3><span class="k-v">V</span>edzo</h3><p>Picked for you. Delivered to you. Handmade gifts and décor, ordered in a few taps.</p></a>
      <a class="card c-p" href="#v-p"><div class="top"><span class="ico i-p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h5M8 9.5h5M8 13h5M16 6v7M8 17.5h8"/></svg></span><span class="pill" style="background:var(--p);color:var(--teal)">Next · Bengaluru</span></div><h3><span class="k-p">P</span>ick &amp; Go</h3><p>Tap. Pick. Go. Vending machines and smart fridges with UPI for offices, co-working spaces, apartments and gyms.</p></a>
-     <a class="card c-r" href="#v-r"><div class="top"><span class="ico i-r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 3-1.5 4.5h-5L8 10.5z"/></svg></span><span class="pill">Coming later</span></div><h3><span class="k-r">R</span>ally Turf</h3><p>Your game. Your ground. Football and box cricket, booked by the hour.</p></a>
-     <a class="card c-a" href="#v-a"><div class="top"><span class="ico i-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="pill">Coming later</span></div><h3><span class="k-a">A</span> Nest</h3><p>Built for belonging. Rental homes, co-living, PG and short stays, made to feel like home.</p></a>
-     <a class="card c-e" href="#v-e"><div class="top"><span class="ico i-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span><span class="pill">Coming later</span></div><h3>The <span class="k-e">E</span>atery</h3><p>Come hungry, leave happy. A neighbourhood cafe for coffee, chai and food.</p></a>
+     <a class="card c-r" href="#v-r"><div class="top"><span class="ico i-r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 3-1.5 4.5h-5L8 10.5z"/></svg></span><span class="pill">Coming later</span></div><h3><span class="k-r">R</span>ally Turf</h3><p>Your game. Your ground. Football, box cricket and more, booked by the hour.</p></a>
+     <a class="card c-a" href="#v-a"><div class="top"><span class="ico i-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="pill">Coming later</span></div><h3><span class="k-a">A</span> Nest</h3><p>Built for belonging. Homes, co-living, PG, short stays, shops and offices, all to rent.</p></a>
+     <a class="card c-e" href="#v-e"><div class="top"><span class="ico i-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span><span class="pill">Coming later</span></div><h3>The <span class="k-e">E</span>atery</h3><p>Come hungry, leave happy. A neighbourhood cafe for coffee, chai and food, with takeaway and catering.</p></a>
      <a class="card c-d" href="#v-d"><div class="top"><span class="ico i-d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span class="pill">Coming later</span></div><h3><span class="k-d">D</span>iner on Wheels</h3><p>Flavour that finds you. A food truck for apartments, campuses and events.</p></a>
     </div>
    </div>
@@ -300,8 +304,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
    </div>
    <div class="legend">
     <div><b class="i-p">P</b><p style="margin:0"><strong>Pick &amp; Go by PraVed</strong><span>Vending machines and smart fridges</span></p></div>
-    <div><b class="i-r">R</b><p style="margin:0"><strong>Rally Turf by PraVed</strong><span>Football and box cricket turf</span></p></div>
-    <div><b class="i-a">A</b><p style="margin:0"><strong>A Nest by PraVed</strong><span>Rental homes, co-living, PG and short stays</span></p></div>
+    <div><b class="i-r">R</b><p style="margin:0"><strong>Rally Turf by PraVed</strong><span>Turf for football, box cricket and more</span></p></div>
+    <div><b class="i-a">A</b><p style="margin:0"><strong>A Nest by PraVed</strong><span>Homes, stays, shops and offices to rent</span></p></div>
     <div><b class="i-v">V</b><p style="margin:0"><strong>Vedzo by PraVed</strong><span>Online store for handmade gifts and décor</span></p></div>
     <div><b class="i-e">E</b><p style="margin:0"><strong>The Eatery by PraVed</strong><span>Neighbourhood cafe</span></p></div>
     <div><b class="i-d">D</b><p style="margin:0"><strong>Diner on Wheels by PraVed</strong><span>Food truck</span></p></div>
@@ -395,17 +399,23 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
 {
 const V=[
  {k:'p',pre:'',l:'P',post:'ick &amp; Go',kind:'Vending',tag:'Tap. Pick. Go.',st:'Coming next',where:'Bengaluru',
-  d:'Snack and drink vending machines and smart fridges placed in offices, co-working spaces, apartments and gyms. Pay with UPI, grab what you want, and get on with your day.',cta:1},
+  d:'Snack and drink vending machines and smart fridges placed in offices, co-working spaces, apartments and gyms. Pay with UPI, grab what you want, and get on with your day.',cta:1,
+  plan:['Vending machines','Smart fridges','Self-checkout mini stores','Self-service kiosks','Groceries and daily needs','Colleges, hospitals and transport hubs']},
  {k:'r',pre:'',l:'R',post:'ally Turf',kind:'Sports turf',tag:'Your game. Your ground.',st:'Coming later',where:'',
-  d:'A turf for football and box cricket, booked by the hour. Bring your team, pick a slot and play.'},
+  d:'A turf for football, box cricket and more, booked by the hour. Bring your team, pick a slot and play.',
+  plan:['Football','Box cricket','Badminton','Coaching','Tournaments','Memberships','Sports gear and team wear']},
  {k:'a',pre:'',l:'A',post:' Nest',kind:'Homes and stays',tag:'Built for belonging.',st:'Coming later',where:'',
-  d:'Homes to rent, co-living, PG and hostel rooms, and short stays, all made to feel like home from the day you move in. Shops and offices to rent are part of the plan too.'},
+  d:'Homes to rent, co-living, PG and hostel rooms, and short stays, all made to feel like home from the day you move in. A Nest only rents: it does not sell property.',
+  plan:['Houses and flats','Co-living','PG and hostels','Serviced apartments','Homestays and holiday homes','Shops and offices','Housekeeping and food for residents']},
  {k:'v',pre:'',l:'V',post:'edzo',kind:'Online store',tag:'Picked for you. Delivered to you.',st:'Open now',where:'Online',vz:1,
-  d:'The online store of PraVed for handmade gifts and décor. It opens with handmade resin statues and showpieces from Kerala, ordered in a few taps and delivered anywhere in India. Shop now on Vedzo\'s own website, with Instagram, Amazon and Flipkart to follow.'},
+  d:'The online store of PraVed for handmade gifts and décor. It opens with handmade resin statues and showpieces from Kerala, ordered in a few taps and delivered anywhere in India. Shop now on Vedzo\'s own website, with Instagram, Amazon and Flipkart to follow.',
+  plan:['Gift hampers','Food and gourmet hampers','Personalised gifts','Candles and fragrances','Toys','Stationery','Festive and puja items','Eco-friendly party tableware','Gift packaging','Spices']},
  {k:'e',pre:'The ',l:'E',post:'atery',kind:'Cafe',tag:'Come hungry, leave happy.',st:'Coming later',where:'',
-  d:'A neighbourhood cafe for coffee, chai and food. A friendly place to meet, work or just slow down.'},
+  d:'A neighbourhood cafe for coffee, chai and food. A friendly place to meet, work or just slow down.',
+  plan:['Cafe and coffee','Bakes and snacks','Takeaway','Online delivery','Catering','Parties and workshops','Packaged foods']},
  {k:'d',pre:'',l:'D',post:'iner on Wheels',kind:'Food truck',tag:'Flavour that finds you.',st:'Coming later',where:'Bengaluru',
-  d:'A food truck that comes to apartment complexes, corporate campuses and events, bringing good food to where you are.'}
+  d:'A food truck that comes to apartment complexes, corporate campuses and events, bringing good food to where you are.',
+  plan:['Hot meals','Snacks','Beverages','Apartments and campuses','Events and exhibitions','Festivals']}
 ];
 document.getElementById('vlist').innerHTML=[V[3],V[0],V[1],V[2],V[4],V[5]].map(v=>`
  <article class="ven c-${v.k}" id="v-${v.k}">
@@ -415,6 +425,7 @@ document.getElementById('vlist').innerHTML=[V[3],V[0],V[1],V[2],V[4],V[5]].map(v
    <h3>${v.pre}<span class="k-${v.k}">${v.l}</span>${v.post} <span style="font-size:.5em;font-weight:500;color:#c9d6d4">by PraVed</span></h3>
    <div class="tag">${v.tag}</div>
    <p>${v.d}</p>
+   <div class="plan"><h4>${v.vz?'Planned for later, not on sale yet':'What we plan to offer'}</h4><ul>${v.plan.map(x=>`<li>${x}</li>`).join('')}</ul></div>
    ${v.cta?'<a class="btn gold" href="#contact" data-int="pg">Get a machine for your space</a>':''}${v.vz?'<a class="btn purple" href="https://vedzo.praved.co.in/">Shop Vedzo</a>':''}
   </div>
  </article>`).join('');
