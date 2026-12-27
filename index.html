@@ -175,6 +175,10 @@ main>section[data-view].on{display:block}
 .pan li{border:1.5px solid currentColor;border-radius:99px;padding:4px 12px;font-size:15px}
 .pan .btn{background:var(--cream);color:var(--teal)}
 @media(max-width:700px){.pk{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pk button{border-radius:20px;padding:12px 4px;font-size:14px}.pk .lg{width:78px}.pan{border-radius:26px;margin-top:14px}.pan .in{grid-template-columns:minmax(0,1fr);gap:0}.pan svg{max-width:290px;margin:0 auto}.pan .btn{width:100%}}
+.vt{padding-top:clamp(24px,3vw,40px)}
+/* laptop: logos down the side, the chosen business beside them */
+@media(min-width:1101px){.vx{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 0;align-items:stretch}.vx .vh{display:block}.vl{display:flex;flex-direction:column;padding-top:0}.vh h1{font-size:44px;margin:0 0 6px}.vh .lede{display:none}.pk-hint{margin:0 0 14px}.vl{height:100%}.pk{grid-template-columns:1fr;gap:8px;flex:1;scroll-margin-top:240px}.pk button{flex-direction:row;border-radius:18px 0 0 18px;padding:7px 14px;gap:14px;font-size:18px;text-align:left;justify-content:flex-start}.pk .lg{width:58px;flex:none}#pans{display:grid;min-height:624px}.pan h2{font-size:46px}.pan li{font-size:14.5px;padding:4px 11px}.pan ul{gap:7px}.pan{border-radius:0 32px 32px 32px;height:100%}.pan .in{height:100%;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:14px;padding-right:30px;box-sizing:border-box;padding-top:30px}.pan .tx{padding-bottom:26px}.pan[hidden]{display:none}}
+@media(min-width:901px) and (max-width:1100px){.vl .vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}.vh h1{font-size:clamp(44px,5.2vw,72px);margin:0;white-space:nowrap}.vh .lede{margin:0;max-width:none;font-size:18px;border-left:4px solid var(--gold);padding-left:24px}.pk-hint{margin:20px 0 10px}}.pan .in{padding-top:30px}.pan .tx{padding-bottom:26px}
 
 /* contact */
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -315,12 +319,13 @@ footer{padding:24px 0 22px;border-top:10px solid #2F7048}.f1{display:flex;align-
 
 <!-- VENTURES -->
 <section data-view="ventures">
- <div class="band">
-  <div class="wrap">
-   <h1>Our ventures</h1>
-   <p class="lede">Six businesses under one name, all part of PraVed Ventures. Vedzo, our online store, is open now. Pick &amp; Go vending follows in Bengaluru, and the others come after.</p>
-   <p class="pk-hint">Tap a logo to see each business.</p>
-   <div class="pk" id="pk" role="tablist" aria-label="Our six businesses"></div>
+ <div class="band vt">
+  <div class="wrap vx">
+   <div class="vl">
+    <div class="vh"><h1>Our ventures</h1><p class="lede">Six businesses under one name, all part of PraVed Ventures. Vedzo, our online store, is open now. Pick &amp; Go vending follows in Bengaluru, and the others come after.</p></div>
+    <p class="pk-hint">Tap a logo to see each business.</p>
+    <div class="pk" id="pk" role="tablist" aria-label="Our six businesses"></div>
+   </div>
    <div id="pans"></div>
   </div>
  </div>
@@ -440,7 +445,7 @@ pick(V[0].k);
 tabs.forEach((b,i)=>{
  b.addEventListener('click',()=>pick(b.dataset.k));
  b.addEventListener('keydown',e=>{
-  const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+  const n={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:tabs.length-1}[e.key];
   if(n===undefined)return;
   e.preventDefault();const t=tabs[(n+tabs.length)%tabs.length];pick(t.dataset.k);t.focus();
  });
