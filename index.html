@@ -91,7 +91,7 @@ main>section[data-view].on{display:block}
 .c-p{border-color:var(--p)}.c-r{border-color:#5EB480}.c-a{border-color:#6F95CE}.c-v{border-color:#9B7FD0}.c-e{border-color:#C08A63}.c-d{border-color:var(--d)}
 .i-p{background:var(--p)}.i-r{background:var(--r)}.i-a{background:var(--a)}.i-v{background:var(--v)}.i-e{background:var(--e)}.i-d{background:var(--d)}.i-d svg{stroke:var(--teal)}
 
-/* the street comes alive: on the home page street and the Ventures page, and not for visitors who ask for less motion */
+/* the street comes alive: on the home page street, the Ventures page and the footer, and not for visitors who ask for less motion */
 .fx{opacity:0}
 @media(prefers-reduced-motion:no-preference){
 .mv [class^=m-]{animation:5s linear infinite}
@@ -228,7 +228,7 @@ footer svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;str
 .sc{display:flex;flex-wrap:wrap;gap:10px}.sc a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border-radius:99px;background:#1B505C;color:var(--cream);font-weight:700}.sc a:hover{background:var(--gold);color:var(--teal)}
 footer{padding:24px 0 22px;border-top:10px solid #2F7048}.f1{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px 32px}.fl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 24px;border-top:1px solid #245c68;margin-top:22px;padding-top:14px;font-size:var(--t2)}
 @media(max-width:700px){.f1{flex-direction:column;align-items:flex-start}.fn{gap:0 22px}}
-.fs{background:var(--cream)}.fs .fw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,3vw,60px);align-items:end}
+.fs{background:var(--cream)}.fs .fw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,3vw,60px);align-items:end}.fs svg{overflow:visible}
 .fs svg{display:block;width:100%;max-width:150px;margin:0 auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -365,7 +365,7 @@ footer{padding:24px 0 22px;border-top:10px solid #2F7048}.f1{display:flex;align-
 </section>
 </main>
 
-<div class="fs" id="fs" aria-hidden="true"><div class="fw"></div></div>
+<div class="fs" id="fs" aria-hidden="true"><div class="fw mv"></div></div>
 <footer>
  <div class="fw">
   <div class="f1">
