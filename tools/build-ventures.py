@@ -16,9 +16,9 @@ assert len(SHOPS) == 6
 MOVE = HOME[HOME.index('/* the street comes alive'):HOME.index('/* end of the street */')].split('\n', 1)[1].replace('.mv ', '.live ')
 with open(os.path.join(ROOT, 'assets/ventures/moving.css'), 'w', encoding='utf-8') as f:
     f.write('/* Written by tools/build-ventures.py from the street on the home page. Do not edit here. */\n' + MOVE.strip() + '\n')
-# All six standing still, for the top of the footer
+# All six in one picture, moving, for the top of the footer. The extra space above is for the chimney smoke. The Vedzo shop uses a copy (img/street.svg).
 with open(os.path.join(ROOT, 'assets/ventures/street.svg'), 'w', encoding='utf-8') as f:
-    f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1644 134"><style>.fx{opacity:0}</style>' + ''.join(f'<g transform="translate({i*284+12} -46)">{x}</g>' for i, x in enumerate(SHOPS.values())) + '</svg>\n')
+    f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -44 1644 178"><style>' + MOVE.strip().replace('.live ', '') + '</style>' + ''.join(f'<g transform="translate({i*284+12} -46)">{x}</g>' for i, x in enumerate(SHOPS.values())) + '</svg>\n')
 ICONS = {'m': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>', 'i': '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/>', 'y': '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.3 9.3l4.6 2.7-4.6 2.7z" fill="currentColor"/>'}
 def icon(k): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>'
 
@@ -177,7 +177,7 @@ def page(s):
 </div></section>
 </main>
 
-<div class="ground"><div class="w"><img src="{A}street.svg?v={VER}" alt="" width="1644" height="134"></div></div>
+<div class="ground"><div class="w"><img src="{A}street.svg?v={VER}" alt="" width="1644" height="178"></div></div>
 <footer><div class="w">
  <div class="f1">
   <a class="logo" href="#main" aria-label="{full}"><img src="{A}logo-{S['k']}.webp" alt="" width="320" height="320"><span class="wm"><b>{n}</b><small>BY PRAVED</small></span></a>
