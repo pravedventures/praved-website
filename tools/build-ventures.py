@@ -7,11 +7,26 @@ from art import svg
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
 
+# The six moving shops are drawn once, on the home page street (index.html). Read them, and their movement, from there.
+import re
+HOME = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+STREET = HOME[HOME.index('<div class="street">'):HOME.index('<!-- ABOUT -->')]
+SHOPS = dict(zip('praved', (re.sub(r'<path d="M100 [^"]*" stroke="#0F3D47" stroke-width="7"/>', '', x, count=1).replace('M18 180V70M182 180V70', 'M18 176V70M182 176V70') for x in re.findall(r'<svg viewBox="-12 -84 224 272" aria-hidden="true">(.*?)</svg>', STREET, re.S))))
+assert len(SHOPS) == 6
+MOVE = HOME[HOME.index('/* the street comes alive'):HOME.index('/* story card */')].split('\n', 1)[1].replace('.street ', '.live ')
+with open(os.path.join(ROOT, 'assets/ventures/moving.css'), 'w', encoding='utf-8') as f:
+    f.write('/* Written by tools/build-ventures.py from the street on the home page. Do not edit here. */\n' + MOVE.strip() + '\n')
+# All six standing still, for the top of the footer
+with open(os.path.join(ROOT, 'assets/ventures/street.svg'), 'w', encoding='utf-8') as f:
+    f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1644 134"><style>.fx{opacity:0}</style>' + ''.join(f'<g transform="translate({i*284+12} -46)">{x}</g>' for i, x in enumerate(SHOPS.values())) + '</svg>\n')
+ICONS = {'m': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>', 'i': '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/>', 'y': '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.3 9.3l4.6 2.7-4.6 2.7z" fill="currentColor"/>'}
+def icon(k): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>'
+
 SITES = [
 dict(slug='pick-and-go', k='p', name='Pick & Go', tag='Tap. Pick. Go.', status='Coming next, in Bengaluru',
   v='#E07A5F', hero='#B04C34', deep='#5E2A1E', tint='#F6DDD2', soft='#FBE7DE', on='#fff', cta='#E0A458', oncta='#0F3D47',
   h1='Tap. Pick. Go.<br>Snacks, sorted.', lede='Vending machines and smart fridges for offices, co-working spaces, apartments and gyms. Pay with UPI and get on with your day.',
-  btn='Get a machine', short='Get a machine', arches=['snacks','vending','fridge'],
+  btn='Get a machine', short='Get a machine',
   trust=[('Pay by UPI','Scan, pay and pick'),('Snacks and drinks','Something for every break'),('Restocked by us','We fill and look after it'),('Bengaluru first','Tell us about your space')],
   ot='What Pick & Go will bring', os='We start with one machine at a time. The rest follows as we grow.',
   offers=[('vending','Vending machines','Snacks and cold drinks, ready whenever you are.'),('fridge','Smart fridges','Unlock with UPI, take what you want, pay for what you take.'),('snacks','Snacks and drinks','Chips, biscuits, chocolates, water, juices and more.'),('daily','Daily needs','Milk, bread, eggs and other basics for apartments.'),('ministore','Mini stores','A small self-checkout corner for big offices and communities.'),('kiosk','Self-service kiosks','Handy everyday items beyond food.')],
@@ -22,7 +37,7 @@ dict(slug='pick-and-go', k='p', name='Pick & Go', tag='Tap. Pick. Go.', status='
 dict(slug='rally-turf', k='r', name='Rally Turf', tag='Your game. Your ground.', status='Coming later',
   v='#5EB480', hero='#2F7048', deep='#173F28', tint='#D5E8DA', soft='#E2F1E7', on='#fff', cta='#E0A458', oncta='#0F3D47',
   h1='Your game.<br>Your ground.', lede='A floodlit turf for football, box cricket and more, booked by the hour. Bring your team, pick a slot and play.',
-  btn='Tell me when it opens', short='Keep me posted', arches=['cricket','football','trophy'],
+  btn='Tell me when it opens', short='Keep me posted',
   trust=[('Book by the hour','Pick a slot that suits you'),('Play at night','Floodlights planned'),('All kinds of teams','Friends, offices and colleges'),('More than one game','Football, cricket and more')],
   ot='What you will be able to play', os='Our plan for the ground, from the first kick-off to full tournaments.',
   offers=[('football','Football','Quick, small-sided games with your friends.'),('cricket','Box cricket','Netted all round, so every shot stays in play.'),('badminton','Badminton','Indoor courts, planned for later.'),('coaching','Coaching','Football and cricket sessions for children.'),('trophy','Tournaments','Weekend cups and office leagues.'),('jersey','Team wear and gear','Jerseys, balls and kit for your team.')],
@@ -32,7 +47,7 @@ dict(slug='rally-turf', k='r', name='Rally Turf', tag='Your game. Your ground.',
 dict(slug='a-nest', k='a', name='A Nest', tag='Built for belonging.', status='Coming later',
   v='#6F93C9', hero='#3F6296', deep='#1F3556', tint='#D8E2F0', soft='#E5ECF6', on='#fff', cta='#E0A458', oncta='#0F3D47',
   h1='Built for<br>belonging.', lede='Homes to rent, co-living, PG and short stays, all made to feel like home from the day you move in.',
-  btn='Tell me when it opens', short='Keep me posted', arches=['coliving','house','homestay'],
+  btn='Tell me when it opens', short='Keep me posted',
   trust=[('Only for rent','We do not sell property'),('Long or short','Stay for years or a few nights'),('Looked after','Housekeeping and meals planned'),('For everyone','Students, professionals and families')],
   ot='The kinds of stay we are planning', os='One name for every way of living, from a single bed to a whole house.',
   offers=[('house','Houses and flats','A place of your own for you and your family.'),('coliving','Co-living','Your own room, shared spaces and good company.'),('pg','PG and hostels','Simple, comfortable rooms for students and working people.'),('serviced','Serviced apartments','Furnished and ready, for weeks or months.'),('homestay','Homestays and holiday homes','Short stays that feel like visiting family.'),('office','Shops and offices','Space to rent for your business.')],
@@ -42,7 +57,7 @@ dict(slug='a-nest', k='a', name='A Nest', tag='Built for belonging.', status='Co
 dict(slug='the-eatery', k='e', name='The Eatery', tag='Come hungry, leave happy.', status='Coming later',
   v='#C98A5E', hero='#7A4B30', deep='#42271A', tint='#EBD8C6', soft='#F4E6D8', on='#fff', cta='#E0A458', oncta='#0F3D47',
   h1='Come hungry,<br>leave happy.', lede='A neighbourhood cafe for coffee, chai and good food. A friendly place to meet, work or just slow down.',
-  btn='Tell me when it opens', short='Keep me posted', arches=['bakes','coffee','meal'],
+  btn='Tell me when it opens', short='Keep me posted',
   trust=[('Good food','Meals, snacks and bakes'),('Coffee and chai','Made fresh, all day'),('Eat in or take away','Delivery planned too'),('Room for everyone','Friends, family and laptops')],
   ot='What we are cooking up', os='We are still working on the menu. Here is what we plan to serve.',
   offers=[('coffee','Coffee and chai','Hot, cold and just the way you like it.'),('meal','Hearty meals','Proper main courses, made with care.'),('bakes','Bakes and snacks','Something sweet or savoury with your cup.'),('takeaway','Takeaway and delivery','The same food, at your desk or your door.'),('catering','Catering','Office lunches and family functions.'),('party','Parties and workshops','Birthdays and small get-togethers at the cafe.')],
@@ -52,7 +67,7 @@ dict(slug='the-eatery', k='e', name='The Eatery', tag='Come hungry, leave happy.
 dict(slug='diner-on-wheels', k='d', name='Diner on Wheels', tag='Flavour that finds you.', status='Coming later, in Bengaluru',
   v='#D4A017', hero='#E0AE2B', deep='#4A3705', tint='#F3E3B3', soft='#F9EFCF', on='#0F3D47', cta='#0F3D47', oncta='#F4EBDD',
   h1='Flavour that<br>finds you.', lede='A food truck that brings hot, fresh food to apartments, campuses and events in Bengaluru.',
-  btn='Invite the truck', short='Invite the truck', arches=['chai','truck','roll'],
+  btn='Invite the truck', short='Invite the truck',
   trust=[('We come to you','Apartments, offices and events'),('Cooked fresh','Made in the truck, served hot'),('Morning to evening','Breakfast, lunch and snacks'),('Pay by UPI','Quick and easy')],
   ot='What rolls up with the truck', os='We are still working on the menu. This is the plan.',
   offers=[('bowl','Hot meals','Filling food for lunch and dinner.'),('roll','Snacks and bites','Easy to eat, wherever you are standing.'),('chai','Chai, coffee and coolers','Something hot or cold with your food.'),('spots','Apartments and campuses','Regular stops, so you know when to find us.'),('event','Events and festivals','Food stalls and markets, with our own kitchen.'),('truck','Private bookings','The whole truck, just for your party.')],
@@ -64,7 +79,7 @@ dict(slug='diner-on-wheels', k='d', name='Diner on Wheels', tag='Flavour that fi
 def version():
     # Changes whenever the shared files change, so phones never mix an old saved copy with a new page
     h = hashlib.md5()
-    for n in ('style.css', 'enquiry.js'):
+    for n in ('style.css', 'moving.css', 'street.svg', 'enquiry.js'):
         with open(os.path.join(ROOT, 'assets', 'ventures', n), 'rb') as f: h.update(f.read())
     return h.hexdigest()[:8]
 
@@ -76,9 +91,6 @@ def page(s):
     url = f"https://praved.co.in/{S['slug']}/"
     A = '../assets/ventures/'
     # Always in the order of the letters in PraVed
-    family = {o['k']: ('../' + o['slug'] + '/', o['name']) for o in SITES if o is not s}
-    family['v'] = ('https://vedzo.praved.co.in/', 'Vedzo')
-    others = ''.join(f'<li><a href="{family[k][0]}">{e(family[k][1])}</a></li>' for k in 'praved' if k in family)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -101,6 +113,7 @@ def page(s):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{A}style.css?v={VER}">
+<link rel="stylesheet" href="{A}moving.css?v={VER}">
 </head>
 <body style="--v:{S['v']};--hero:{S['hero']};--deep:{S['deep']};--tint:{S['tint']};--soft:{S['soft']};--on:{S['on']};--cta:{S['cta']};--on-cta:{S['oncta']}">
 <a class="skip" href="#main">Skip to content</a>
@@ -122,7 +135,7 @@ def page(s):
   <p>{e(S['lede'])}</p>
   <div class="row"><a class="btn cta" href="#ask">{e(S['btn'])}</a><a class="btn ghost" href="#offer">See what we plan</a></div>
  </div>
- <div class="shelf">{''.join(f'<div{" class=mid" if i==1 else ""}>{svg(a)}</div>' for i,a in enumerate(S['arches']))}</div>
+ <div class="live"><svg viewBox="-40 40 280 140" aria-hidden="true">{SHOPS[S['k']]}</svg></div>
 </div></div>
 
 <div class="trust"><ul class="w">{''.join(f'<li><b>{e(a)}</b>{e(b)}</li>' for a,b in S['trust'])}</ul></div>
@@ -164,12 +177,14 @@ def page(s):
 </div></section>
 </main>
 
+<div class="ground"><div class="w"><img src="{A}street.svg?v={VER}" alt="" width="1644" height="134"></div></div>
 <footer><div class="w">
- <div><img class="badge" src="{A}logo-{S['k']}.webp" alt="{full}" width="320" height="320"><p>{full}. {e(S['tag'])}</p></div>
- <div><h4>{n}</h4><ul><li><a href="#offer">What we plan</a></li><li><a href="#how">How it works</a></li><li><a href="#ask">Contact</a></li></ul></div>
- <div><h4>The PraVed family</h4><ul>{others}</ul></div>
- <div><h4>Reach us</h4><ul><li><a href="mailto:info@praved.co.in">info@praved.co.in</a></li><li><a href="https://www.instagram.com/praved_ventures/">Instagram</a></li><li><a href="https://www.youtube.com/@pravedventures">YouTube</a></li><li><a href="../">praved.co.in</a></li></ul></div>
- <div class="legal">© 2026 PraVed Ventures · {n} is a brand of PraVed Ventures. One name. Many worlds.</div>
+ <div class="f1">
+  <a class="logo" href="#main" aria-label="{full}"><img src="{A}logo-{S['k']}.webp" alt="" width="320" height="320"><span class="wm"><b>{n}</b><small>BY PRAVED</small></span></a>
+  <ul class="fn"><li><a href="#offer">What we plan</a></li><li><a href="#how">How it works</a></li><li><a href="#ask">Contact</a></li></ul>
+  <ul class="sc"><li><a href="mailto:info@praved.co.in">{icon('m')}info@praved.co.in</a></li><li><a href="https://www.instagram.com/praved_ventures/">{icon('i')}Instagram</a></li><li><a href="https://www.youtube.com/@pravedventures">{icon('y')}YouTube</a></li></ul>
+ </div>
+ <div class="fl"><span>© 2026 PraVed Ventures · {n} is a brand of PraVed Ventures.</span><span>One name. Many worlds.</span></div>
 </div></footer>
 <script src="{A}enquiry.js?v={VER}"></script>
 </body>
