@@ -99,23 +99,20 @@ main>section[data-view].on{display:block}
 .steps b{font-family:var(--head);font-size:28px}
 .hello{background:var(--teal);color:var(--cream)}.hello .lede{color:#d6e1de}
 
-/* about */
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
-.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-family:var(--head);font-size:clamp(32px,5vw,60px);font-weight:700;line-height:1.1;margin:8px 0 28px}
-.eq i{font-style:normal;color:#A8682A}
-.eq .pv{background:var(--v);color:#fff;border-radius:18px;padding:0 .28em .06em}
-.legend{display:grid;gap:12px}
-.legend a{text-decoration:none;display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--teal);color:var(--cream);border-radius:22px;padding:10px 20px 10px 10px}
-.legend b{font-family:var(--head);font-size:34px;line-height:60px;height:60px;text-align:center;border-radius:18px;color:#fff}
-.legend b.i-p,.legend b.i-d{color:var(--teal)}
-.legend i{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--teal);display:grid;place-items:center;font-weight:800}.legend a:hover{transform:translateY(-2px)}
-.legend strong{display:block;font-size:18px}
-.legend span{color:#c9d6d4}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
-.facts div{background:var(--teal);color:var(--cream);border-radius:22px;padding:20px}
-.facts b{display:block;font-family:var(--head);font-size:38px;color:var(--gold)}
-@media(max-width:640px){.facts{grid-template-columns:minmax(0,1fr)}}
+/* about: a note from the founders, with a card for each of them */
+.pg{width:min(1240px,100% - 2*max(4vw,16px));margin:0 auto;padding-block:clamp(48px,7vw,96px)}
+.pg .btn{background:var(--teal);color:var(--cream)}.pg .lede{margin-top:16px}.pg h1{margin:0}.pg h2{margin:0}.pg p{line-height:1.6}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.per{border-radius:30px;padding:clamp(22px,3vw,38px);background:var(--b);color:var(--on)}
+.per .syl{font:600 clamp(52px,7vw,92px)/1 var(--head)}.per .syl small{font-size:1em;opacity:.45;font-weight:600}
+.per h3{font-size:clamp(22px,2.4vw,30px);margin:18px 0 0}.per .ro{font-weight:800}.per p{margin:10px 0 0;font-size:18px;color:inherit}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}.pg .btn{width:100%}}
+.nt{background:var(--teal)}.nt .pg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(26px,4vw,64px);align-items:center}
+.ltr{background:#FBF3E3;border-radius:14px;padding:clamp(26px,4vw,60px);border-top:14px solid var(--gold)}
+.ltr h1{font-size:clamp(34px,4.4vw,56px)}.ltr p{font-size:19px;margin:18px 0 0}.ltr .sg{font:600 clamp(26px,2.8vw,36px) var(--head);margin-top:28px}.ltr .sg+span{font-weight:800}
+.nt .rg{width:min(100%,400px);margin:0 auto}
+.ft{display:flex;flex-direction:column;gap:28px;align-items:flex-start}.ft .duo{width:100%}
+@media(max-width:800px){.nt .pg{grid-template-columns:minmax(0,1fr)}.nt .rg{width:min(70%,260px);order:-1}}
 
 
 /* ventures: tap a logo and that business opens below in its own colour */
@@ -262,38 +259,17 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
 
 <!-- ABOUT -->
 <section data-view="about">
- <div class="band">
-  <div class="wrap two">
-   <div>
-    <h1>The PraVed story</h1>
-    <div class="eq"><span>Pranav</span><i>+</i><span>Vedha</span><i>=</i><span class="pv">PraVed</span></div>
-    <p class="lede">PraVed Ventures Private Limited is a family-founded company started by Pranav C and Vedha Kumari V. Under one name we are building six consumer businesses, each one built around a part of everyday life: a quick snack, a game with friends, a place to call home, a good cup of coffee, a handmade gift delivered to your door and a meal that comes to you.</p>
-    <p style="color:var(--soft)">We are based in Bengaluru. We are launching one venture at a time. Vedzo, our online store, is open now, and Pick &amp; Go vending comes next.</p>
-   </div>
-   <i class="lg lg-v" role="img" aria-label="PraVed Ventures logo: six ventures in one ring" style="width:min(100%,440px);margin-inline:auto"></i>
-  </div>
- </div>
- <div class="band" style="padding-top:0">
-  <div class="wrap two">
-   <div>
-    <h2>Six letters, one family of businesses</h2>
-    <p class="lede">Our name holds our plan. Each letter of PRAVED is one venture, and PraVed Ventures is the parent company that brings them together.</p>
-    <div class="facts">
-     <div><b>6</b>consumer businesses</div>
-     <div><b>1st</b>to open: Vedzo, online now</div>
-     <div><b>1</b>name behind them all</div>
-    </div>
-   </div>
-   <div class="legend">
-    <a href="pick-and-go/"><b class="i-p">P</b><p style="margin:0"><strong>Pick &amp; Go by PraVed</strong><span>Vending machines and smart fridges</span></p><i aria-hidden="true">→</i></a>
-    <a href="rally-turf/"><b class="i-r">R</b><p style="margin:0"><strong>Rally Turf by PraVed</strong><span>Turf for football, box cricket and more</span></p><i aria-hidden="true">→</i></a>
-    <a href="a-nest/"><b class="i-a">A</b><p style="margin:0"><strong>A Nest by PraVed</strong><span>Homes, stays, shops and offices to rent</span></p><i aria-hidden="true">→</i></a>
-    <a href="https://vedzo.praved.co.in/"><b class="i-v">V</b><p style="margin:0"><strong>Vedzo by PraVed</strong><span>Online store for handmade gifts and décor</span></p><i aria-hidden="true">→</i></a>
-    <a href="the-eatery/"><b class="i-e">E</b><p style="margin:0"><strong>The Eatery by PraVed</strong><span>Neighbourhood cafe</span></p><i aria-hidden="true">→</i></a>
-    <a href="diner-on-wheels/"><b class="i-d">D</b><p style="margin:0"><strong>Diner on Wheels by PraVed</strong><span>Food truck</span></p><i aria-hidden="true">→</i></a>
-   </div>
-  </div>
- </div>
+ <div class="nt"><div class="pg"><div class="ltr"><h1>Hello from the two of us</h1>
+   <p>PraVed is our two names joined together: Pra from Pranav, and Ved from Vedha.</p>
+   <p>We are building a family of six businesses, one for each letter of PRAVED. Each one is part of everyday life: a quick snack, a game with friends, a place to stay, a handmade gift, a good cup of coffee and a meal that comes to you.</p>
+   <p>We are opening them one at a time. Vedzo, our online store, is open now. Pick &amp; Go vending in Bengaluru comes next.</p>
+   <p>Thank you for being here at the start.</p><div class="sg">Pranav &amp; Vedha</div><span>PraVed Ventures Private Limited</span></div><i class="lg lg-v rg" role="img" aria-label="PraVed Ventures logo"></i></div></div>
+
+ <div class="pg ft"><h2>The people behind PraVed</h2><div class="duo">
+   <div class="per" style="--b:#E0A458;--on:#0F3D47"><div class="syl" aria-hidden="true">Pra<small>nav</small></div><h3>Pranav C</h3><div class="ro">Founder</div>
+   <p>Engineer with more than 10 years in software companies.</p></div>
+   <div class="per" style="--b:#7B5EA7;--on:#fff"><div class="syl" aria-hidden="true">Ved<small>ha</small></div><h3>Vedha Kumari V</h3><div class="ro">Co-Founder</div>
+   <p>Commerce graduate with 10 years in CA firms and treasury.</p></div></div><a class="btn" href="#ventures">See our six businesses <span aria-hidden="true">→</span></a></div>
 </section>
 
 <!-- VENTURES -->
