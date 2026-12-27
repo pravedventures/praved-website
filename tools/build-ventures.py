@@ -23,7 +23,7 @@ ICONS = {'m': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l
 def icon(k): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>'
 
 SITES = [
-dict(slug='pick-and-go', k='p', name='Pick & Go', tag='Tap. Pick. Go.', status='Coming next, in Bengaluru',
+dict(slug='pick-and-go', mail='pickandgo@praved.co.in', k='p', name='Pick & Go', tag='Tap. Pick. Go.', status='Coming next, in Bengaluru',
   v='#E07A5F', hero='#B04C34', deep='#5E2A1E', tint='#F6DDD2', soft='#FBE7DE', on='#fff', cta='#E0A458', oncta='#0F3D47',
   h1='Tap. Pick. Go.<br>Snacks, sorted.', lede='Vending machines and smart fridges for offices, co-working spaces, apartments and gyms. Pay with UPI and get on with your day.',
   btn='Get a machine', short='Get a machine',
@@ -34,7 +34,7 @@ dict(slug='pick-and-go', k='p', name='Pick & Go', tag='Tap. Pick. Go.', status='
   at='Want a machine at your place?', asub='We are choosing our first locations in Bengaluru now.',
   topics=['A machine for my office','A machine for my co-working space','A machine for my apartment','A machine for my gym','Supplying products or machines','Something else'], ph='Where the machine could go, opening hours, and what people like to snack on',
   extra='<label class="h">Area in Bengaluru (optional)<input name="Area" data-extra placeholder="For example, Whitefield"></label><label class="h">People there each day<select name="People each day" data-extra><option>Not sure</option><option>Under 50</option><option>50 to 200</option><option>200 to 500</option><option>Over 500</option></select></label>'),
-dict(slug='rally-turf', k='r', name='Rally Turf', tag='Your game. Your ground.', status='Coming later',
+dict(slug='rally-turf', mail='rallyturf@praved.co.in', k='r', name='Rally Turf', tag='Your game. Your ground.', status='Coming later',
   v='#5EB480', hero='#2F7048', deep='#173F28', tint='#D5E8DA', soft='#E2F1E7', on='#fff', cta='#E0A458', oncta='#0F3D47',
   h1='Your game.<br>Your ground.', lede='A floodlit turf for football, box cricket and more, booked by the hour. Bring your team, pick a slot and play.',
   btn='Tell me when it opens', short='Keep me posted',
@@ -44,7 +44,7 @@ dict(slug='rally-turf', k='r', name='Rally Turf', tag='Your game. Your ground.',
   steps=[('Pick a slot','Choose the day and hour that works for your team.'),('Bring your team','Friends, colleagues or classmates. Everyone is welcome.'),('Play','Turn up, warm up and enjoy the game.')],
   at='Want to play first?', asub='Tell us what you would like to play. It helps us plan the ground.',
   topics=['Playing regularly with my team','An office league or team event','Coaching','Land for a turf','Something else'], ph='What you play, how many of you, and your area'),
-dict(slug='a-nest', k='a', name='A Nest', tag='Built for belonging.', status='Coming later',
+dict(slug='a-nest', mail='anest@praved.co.in', k='a', name='A Nest', tag='Built for belonging.', status='Coming later',
   v='#6F93C9', hero='#3F6296', deep='#1F3556', tint='#D8E2F0', soft='#E5ECF6', on='#fff', cta='#E0A458', oncta='#0F3D47',
   h1='Built for<br>belonging.', lede='Homes to rent, co-living, PG and short stays, all made to feel like home from the day you move in.',
   btn='Tell me when it opens', short='Keep me posted',
@@ -54,7 +54,7 @@ dict(slug='a-nest', k='a', name='A Nest', tag='Built for belonging.', status='Co
   steps=[('Tell us what you need','A room, a flat or a short stay, and when you need it.'),('See the place','Visit it, ask questions and check that it feels right.'),('Move in','Settle in and feel at home from day one.')],
   at='Looking for a place?', asub='We are not taking bookings yet. Tell us what you need, so we can plan for it.',
   topics=['A home or flat to rent','Co-living, PG or hostel','A short stay','A shop or office to rent','I have a building to lease','Something else'], ph='Where, when and for how many people'),
-dict(slug='the-eatery', k='e', name='The Eatery', tag='Come hungry, leave happy.', status='Coming later',
+dict(slug='the-eatery', mail='eatery@praved.co.in', k='e', name='The Eatery', tag='Come hungry, leave happy.', status='Coming later',
   v='#C98A5E', hero='#7A4B30', deep='#42271A', tint='#EBD8C6', soft='#F4E6D8', on='#fff', cta='#E0A458', oncta='#0F3D47',
   h1='Come hungry,<br>leave happy.', lede='A neighbourhood cafe for coffee, chai and good food. A friendly place to meet, work or just slow down.',
   btn='Tell me when it opens', short='Keep me posted',
@@ -64,7 +64,7 @@ dict(slug='the-eatery', k='e', name='The Eatery', tag='Come hungry, leave happy.
   steps=[('Drop in or order','Find a table, take away or order to your door.'),('Eat well','Fresh food and a good cup of coffee.'),('Leave happy','And come back soon.')],
   at='Save a seat for later', asub='Tell us what you would love to see on the menu, or ask about food for an event.',
   topics=['Tell me when it opens','A dish I would love to see','Catering for an event','Supplies or a space for the cafe','Something else'], ph='Your favourite dish, or the date and number of guests'),
-dict(slug='diner-on-wheels', k='d', name='Diner on Wheels', tag='Flavour that finds you.', status='Coming later, in Bengaluru',
+dict(slug='diner-on-wheels', mail='diner@praved.co.in', k='d', name='Diner on Wheels', tag='Flavour that finds you.', status='Coming later, in Bengaluru',
   v='#D4A017', hero='#E0AE2B', deep='#4A3705', tint='#F3E3B3', soft='#F9EFCF', on='#0F3D47', cta='#0F3D47', oncta='#F4EBDD',
   h1='Flavour that<br>finds you.', lede='A food truck that brings hot, fresh food to apartments, campuses and events in Bengaluru.',
   btn='Invite the truck', short='Invite the truck',
@@ -154,7 +154,7 @@ def page(s):
 
 <section class="ask" id="ask"><div class="w">
 <div class="card">
- <form id="enq" data-brand="{n}" novalidate>
+ <form id="enq" data-brand="{n}" data-mail="{S['mail']}" novalidate>
   <div><h2>{e(S['at'])}</h2><p class="sub">{e(S['asub'])}</p></div>
   <label>I'm interested in<select name="topic">{''.join(f'<option>{e(x)}</option>' for x in S['topics'])}</select></label>
   <label class="h">Your name<input name="name" autocomplete="name"></label>
@@ -162,11 +162,11 @@ def page(s):
 {S.get('extra','') and '  '+S['extra']+chr(10)}  <label>Tell us more (optional)<textarea name="msg" placeholder="{e(S['ph'])}"></textarea></label>
   <p class="err" role="alert"></p>
   <div class="sd"><button class="btn" type="submit">Write the email</button><p>Your email app opens with the message filled in, and you press send.</p></div>
-  <div class="out" hidden aria-live="polite"><p>Your message is ready. If your email app did not open, <a class="again" href="mailto:info@praved.co.in">try again</a>, or copy the message and send it to <a href="mailto:info@praved.co.in">info@praved.co.in</a>.</p><button class="btn ghost copy" type="button">Copy message</button></div>
+  <div class="out" hidden aria-live="polite"><p>Your message is ready. If your email app did not open, <a class="again" href="mailto:{S['mail']}">try again</a>, or copy the message and send it to <a href="mailto:{S['mail']}">{S['mail']}</a>.</p><button class="btn ghost copy" type="button">Copy message</button></div>
  </form>
  <div class="to">
   <div class="st" aria-hidden="true"><img src="{A}logo-{S['k']}.webp" alt="" width="320" height="320"></div>
-  <div class="ad"><b>{n}</b><span>by PraVed Ventures</span><a href="mailto:info@praved.co.in">info@praved.co.in <span aria-hidden="true">→</span></a></div>
+  <div class="ad"><b>{n}</b><span>by PraVed Ventures</span><a href="mailto:{S['mail']}">{S['mail']} <span aria-hidden="true">→</span></a></div>
   <div class="live"><svg viewBox="-40 40 280 140" aria-hidden="true">{SHOPS[S['k']]}</svg></div>
  </div>
 </div></div></section>
@@ -183,7 +183,7 @@ def page(s):
  <div class="f1">
   <a class="logo" href="#main" aria-label="{full}"><img src="{A}logo-{S['k']}.webp" alt="" width="320" height="320"><span class="wm"><b>{n}</b><small>BY PRAVED</small></span></a>
   <ul class="fn"><li><a href="#offer">What we plan</a></li><li><a href="#how">How it works</a></li><li><a href="#ask">Contact</a></li></ul>
-  <ul class="sc"><li><a href="mailto:info@praved.co.in">{icon('m')}info@praved.co.in</a></li><li><a href="https://www.instagram.com/praved_ventures/">{icon('i')}Instagram</a></li><li><a href="https://www.youtube.com/@pravedventures">{icon('y')}YouTube</a></li></ul>
+  <ul class="sc"><li><a href="mailto:{S['mail']}">{icon('m')}{S['mail']}</a></li><li><a href="https://www.instagram.com/praved_ventures/">{icon('i')}Instagram</a></li><li><a href="https://www.youtube.com/@pravedventures">{icon('y')}YouTube</a></li></ul>
  </div>
  <div class="fl"><span>© 2026 PraVed Ventures</span><span>{e(S['tag'])}</span></div>
 </div></footer>
