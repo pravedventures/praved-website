@@ -13,7 +13,7 @@ HOME = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 STREET = HOME[HOME.index('<div class="street mv">'):HOME.index('<!-- ABOUT -->')]
 SHOPS = dict(zip('praved', (re.sub(r'<path d="M100 [^"]*" stroke="#0F3D47" stroke-width="7"/>', '', x, count=1).replace('M18 180V70M182 180V70', 'M18 176V70M182 176V70') for x in re.findall(r'<svg viewBox="-12 -84 224 272" aria-hidden="true">(.*?)</svg>', STREET, re.S))))
 assert len(SHOPS) == 6
-MOVE = HOME[HOME.index('/* the street comes alive'):HOME.index('/* story card */')].split('\n', 1)[1].replace('.mv ', '.live ')
+MOVE = HOME[HOME.index('/* the street comes alive'):HOME.index('/* end of the street */')].split('\n', 1)[1].replace('.mv ', '.live ')
 with open(os.path.join(ROOT, 'assets/ventures/moving.css'), 'w', encoding='utf-8') as f:
     f.write('/* Written by tools/build-ventures.py from the street on the home page. Do not edit here. */\n' + MOVE.strip() + '\n')
 # All six standing still, for the top of the footer
