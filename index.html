@@ -86,10 +86,8 @@ main>section[data-view].on{display:block}
 /* white sheet */
 .hero{background:var(--teal);color:var(--cream)}.hero .lede{color:#d6e1de}
 .sheet{background:var(--cream)}
-.ven{background:var(--teal);color:var(--cream);border-top:8px solid}.ven p{color:#d6e1de}
 .c-p{border-color:var(--p)}.c-r{border-color:#5EB480}.c-a{border-color:#6F95CE}.c-v{border-color:#9B7FD0}.c-e{border-color:#C08A63}.c-d{border-color:var(--d)}
 .i-p{background:var(--p)}.i-r{background:var(--r)}.i-a{background:var(--a)}.i-v{background:var(--v)}.i-e{background:var(--e)}.i-d{background:var(--d)}.i-d svg{stroke:var(--teal)}
-.k-p{color:#F0A792}.k-r{color:#7FCB9B}.k-a{color:#9DB8E3}.k-v{color:#C9B6EA}.k-e{color:#E0B08C}.k-d{color:#E9C45A}
 
 /* story card */
 .story{background:var(--gold);color:var(--teal);border-radius:40px;padding:clamp(28px,5vw,72px);display:flex;flex-wrap:wrap;gap:48px;align-items:center}
@@ -119,24 +117,25 @@ main>section[data-view].on{display:block}
 .facts b{display:block;font-family:var(--head);font-size:38px;color:var(--gold)}
 @media(max-width:640px){.facts{grid-template-columns:minmax(0,1fr)}}
 
-/* ventures page */
-.vlist{display:grid;gap:20px;margin-top:40px}
-.ven{border-radius:32px;padding:clamp(22px,3vw,40px)}
-.ven .head{display:flex;align-items:center;gap:clamp(16px,2.5vw,28px);margin-bottom:20px}
-.ven .lg{flex:none;width:clamp(96px,13vw,136px)}
-.ven h3{font-size:clamp(28px,3.4vw,42px);margin:0 0 4px}
-.ven h3 small{font-size:.5em;font-weight:500;color:#c9d6d4;white-space:nowrap}
-.ven .tag{font-family:var(--head);font-size:clamp(18px,2vw,21px);font-weight:500;line-height:1.3}
-.ven p{color:#d6e1de;margin:0;max-width:none}
-.ven .plan{margin-top:20px;padding-top:18px;border-top:1px solid #2b5964}
-.ven .plan h4{margin:0 0 10px;font:700 16px Nunito,sans-serif;color:var(--gold)}
-.ven .plan ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;margin:0;padding:0;list-style:none}
-.ven .plan li{position:relative;padding-left:18px;line-height:1.45;color:var(--cream)}
-.ven .plan li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--dot)}
-.ven .btn{margin-top:24px}
-.ven .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-@media(max-width:900px){.ven .plan ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.ven .head{gap:14px}.ven .btn{width:100%;padding:0 14px}.ven .lg{width:88px}.ven .meta{gap:6px}.ven .pill{min-height:26px;padding:3px 9px;font-size:12px}.ven .plan ul{grid-template-columns:minmax(0,1fr)}.ven h3 small{display:block;margin-top:4px}}
+
+/* ventures: one card per business, with its shop from the street on a panel in its own colour */
+.vlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,28px);margin-top:36px}
+.ven{display:flex;flex-direction:column;background:#FBF6EC;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.ven .pic{background:var(--b);display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);align-items:end;gap:12px;padding:16px 12px 0 22px;border-bottom:8px solid #2F7048}
+.ven .pic .lg{align-self:center;width:min(100%,128px);background-color:var(--teal);box-shadow:0 0 0 3px var(--cream);margin-bottom:18px}
+.ven .pic svg{display:block;width:100%;max-width:320px;justify-self:end;background:radial-gradient(circle farthest-side at 50% 100%,#FBE8C6 99.6%,transparent)}
+.ven .tx{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:22px 24px 24px}
+.ven .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ven .pill{background:#EADFCB}.ven .pill.purple{background:var(--v)}.ven .pill.next{background:#F0A08A}
+.ven h3{font-size:clamp(28px,3vw,36px);margin:0}
+.ven .tag{font-weight:800;margin:2px 0 10px}
+.ven p{margin:0 0 14px;color:var(--soft)}
+.ven details{width:100%;margin:0 0 18px;border-top:1px solid var(--line);padding-top:12px}
+.ven summary{cursor:pointer;font-weight:800;min-height:32px}
+.ven details ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ven details li{background:#EADFCB;border-radius:999px;padding:5px 13px;font-size:15px}
+.ven .btn{margin-top:auto;background:var(--b);color:var(--on)}
+@media(max-width:760px){.vlist{grid-template-columns:minmax(0,1fr)}.ven .btn{width:100%}}
 
 /* contact */
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -380,16 +379,16 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
 {
 const V=[
  {k:'p',url:'pick-and-go',pre:'',l:'P',post:'ick &amp; Go',kind:'Vending',tag:'Tap. Pick. Go.',st:'Coming next',where:'Bengaluru',
-  d:'Snack and drink vending machines and smart fridges placed in offices, co-working spaces, apartments and gyms, and later in colleges, hospitals and transport hubs. Pay with UPI, grab what you want, and get on with your day.',
+  d:'Vending machines and smart fridges for offices, co-working spaces, apartments and gyms. Pay with UPI and get on with your day.',
   plan:['Vending machines','Smart fridges','Self-checkout mini stores','Self-service kiosks','Snacks and drinks','Groceries and daily needs']},
  {k:'r',url:'rally-turf',pre:'',l:'R',post:'ally Turf',kind:'Sports turf',tag:'Your game. Your ground.',st:'Coming later',where:'',
   d:'A turf for football, box cricket and more, booked by the hour. Bring your team, pick a slot and play.',
   plan:['Football','Box cricket','Badminton','Coaching','Tournaments','Memberships','Sports gear and team wear']},
  {k:'a',url:'a-nest',pre:'',l:'A',post:' Nest',kind:'Homes and stays',tag:'Built for belonging.',st:'Coming later',where:'',
-  d:'Homes to rent, co-living, PG and hostel rooms, and short stays, all made to feel like home from the day you move in. A Nest only rents: it does not sell property.',
+  d:'Homes to rent, co-living, PG and hostel rooms, and short stays. A Nest only rents. It does not sell property.',
   plan:['Houses and flats','Co-living','PG and hostels','Serviced apartments','Homestays and holiday homes','Shops and offices','Housekeeping and meals']},
  {k:'v',pre:'',l:'V',post:'edzo',kind:'Online store',tag:'Picked for you. Delivered to you.',st:'Open now',where:'',vz:1,
-  d:'The online store of PraVed for handmade gifts and décor. It opens with handmade resin statues and showpieces from Kerala, ordered in a few taps and delivered anywhere in India. Shop now on Vedzo\'s own website, with Instagram, Amazon and Flipkart to follow.',
+  d:'Our online store for handmade gifts and décor. It starts with resin statues and showpieces from Kerala, delivered anywhere in India.',
   plan:['Gift hampers','Food and gourmet hampers','Personalised gifts','Candles and fragrances','Toys','Stationery','Festive and puja items','Eco-friendly party tableware','Gift packaging','Spices']},
  {k:'e',url:'the-eatery',pre:'The ',l:'E',post:'atery',kind:'Cafe',tag:'Come hungry, leave happy.',st:'Coming later',where:'',
   d:'A neighbourhood cafe for coffee, chai and food. A friendly place to meet, work or just slow down.',
@@ -398,19 +397,20 @@ const V=[
   d:'A food truck that comes to apartment complexes, corporate campuses and events, bringing good food to where you are.',
   plan:['Hot meals','Snacks','Beverages','Apartments and campuses','Events and exhibitions','Festivals']}
 ];
-document.getElementById('vlist').innerHTML=V.map(v=>`
- <article class="ven c-${v.k}" id="v-${v.k}" style="--dot:var(--${v.k})">
-  <div class="head">
-   <i class="lg lg-${v.vz?'vz':v.k}" role="img" aria-label="${v.l}${v.post.replace('&amp;','and')} logo"></i>
-   <div>
+const brand={p:'#B04C34',r:'#2F7048',a:'#3F6296',v:'#7B5EA7',e:'#7A4B30',d:'#E0AE2B'};
+// The shop drawings come from the street on the home page, without their sign poles
+const shops=[...document.querySelectorAll('.street svg')].map(x=>{const c=x.cloneNode(true);c.firstElementChild.remove();c.setAttribute('viewBox','-40 40 280 140');return c.outerHTML});
+document.getElementById('vlist').innerHTML=V.map((v,i)=>`
+ <article class="ven" id="v-${v.k}" style="--b:${brand[v.k]};--on:${v.k==='d'?'var(--teal)':'#fff'}">
+  <div class="pic"><i class="lg lg-${v.vz?'vz':v.k}" aria-hidden="true"></i>${shops[i]}</div>
+  <div class="tx">
    <div class="meta"><span class="pill ${v.st==='Open now'?'purple':v.st==='Coming next'?'next':''}">${v.st}</span>${v.where?`<span class="pill">${v.where}</span>`:''}<span class="pill">${v.kind}</span></div>
-   <h3>${v.pre}<span class="k-${v.k}">${v.l}</span>${v.post} <small>by PraVed</small></h3>
+   <h3>${v.pre}${v.l}${v.post}</h3>
    <div class="tag">${v.tag}</div>
-   </div>
-  </div>
    <p>${v.d}</p>
-   <div class="plan"><h4>${v.vz?'Planned for later, not on sale yet':'What we plan to offer'}</h4><ul>${v.plan.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-   ${v.url?`<a class="btn gold" href="${v.url}/">Visit ${v.pre}${v.l}${v.post}</a>`:''}${v.vz?'<a class="btn purple" href="https://vedzo.praved.co.in/">Shop Vedzo</a>':''}
+   <details><summary>${v.vz?'What we plan to add later':'What we plan to offer'}</summary><ul>${v.plan.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+   <a class="btn" href="${v.vz?'https://vedzo.praved.co.in/':v.url+'/'}">${v.vz?'Shop Vedzo':'Visit '+v.pre+v.l+v.post} <span aria-hidden="true">→</span></a>
+  </div>
  </article>`).join('');
 
 const views=['home','about','ventures','contact'],titles={home:'One name. Many worlds.',about:'Our story',ventures:'Our ventures',contact:'Contact'};
