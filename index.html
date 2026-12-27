@@ -107,12 +107,12 @@ main>section[data-view].on{display:block}
 .per .syl{font:600 clamp(52px,7vw,92px)/1 var(--head)}.per .syl small{font-size:1em;opacity:.45;font-weight:600}
 .per h3{font-size:clamp(22px,2.4vw,30px);margin:18px 0 0}.per .ro{font-weight:800}.per p{margin:10px 0 0;font-size:18px;color:inherit}
 @media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}.pg .btn{width:100%}}
-.nt{background:var(--teal)}.nt .pg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(26px,4vw,64px);align-items:center}
-.ltr{background:#FBF3E3;border-radius:14px;padding:clamp(26px,4vw,60px);border-top:14px solid var(--gold)}
-.ltr h1{font-size:clamp(34px,4.4vw,56px)}.ltr p{font-size:19px;margin:18px 0 0}.ltr .sg{font:600 clamp(26px,2.8vw,36px) var(--head);margin-top:28px}.ltr .sg+span{font-weight:800}
-.nt .rg{width:min(100%,400px);margin:0 auto}
+.nt{background:var(--teal)}.nt .pg{padding-block:clamp(32px,4vw,56px)}
+.ltr{max-width:980px;margin:0 auto;background:#FBF3E3;border-radius:14px;padding:clamp(26px,4vw,60px);border-top:14px solid var(--gold)}
+.ltr h1{text-wrap:balance;font-size:clamp(34px,4.4vw,56px)}.ltr p{font-size:19px;margin:18px 0 0}.ltr .sg{font:600 clamp(26px,2.8vw,36px) var(--head);margin-top:28px}.ltr .sg+span{font-weight:800}
+.ltr .rg{float:right;border-radius:50%;box-sizing:border-box;width:clamp(200px,24vw,300px);margin:0 0 20px 36px;border:16px solid var(--teal);background-color:var(--teal);background-origin:content-box;box-shadow:0 0 0 5px var(--gold)}
 .ft{display:flex;flex-direction:column;gap:28px;align-items:flex-start}.ft .duo{width:100%}
-@media(max-width:800px){.nt .pg{grid-template-columns:minmax(0,1fr)}.nt .rg{width:min(70%,260px);order:-1}}
+@media(max-width:800px){.ltr .rg{float:none;width:170px;margin:0 auto 26px}}
 
 
 /* ventures: tap a logo and that business opens below in its own colour */
@@ -259,11 +259,11 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
 
 <!-- ABOUT -->
 <section data-view="about">
- <div class="nt"><div class="pg"><div class="ltr"><h1>Hello from the two of us</h1>
+ <div class="nt"><div class="pg"><div class="ltr"><i class="lg lg-v rg" role="img" aria-label="PraVed Ventures logo"></i><h1>Hello from the two of us</h1>
    <p>PraVed is our two names joined together: Pra from Pranav, and Ved from Vedha.</p>
    <p>We are building a family of six businesses, one for each letter of PRAVED. Each one is part of everyday life: a quick snack, a game with friends, a place to stay, a handmade gift, a good cup of coffee and a meal that comes to you.</p>
    <p>We are opening them one at a time. Vedzo, our online store, is open now. Pick &amp; Go vending in Bengaluru comes next.</p>
-   <p>Thank you for being here at the start.</p><div class="sg">Pranav &amp; Vedha</div><span>PraVed Ventures Private Limited</span></div><i class="lg lg-v rg" role="img" aria-label="PraVed Ventures logo"></i></div></div>
+   <p>Thank you for being here at the start.</p><div class="sg">Pranav &amp; Vedha</div><span>PraVed Ventures Private Limited</span></div></div></div>
 
  <div class="pg ft"><h2>The people behind PraVed</h2><div class="duo">
    <div class="per" style="--b:#E0A458;--on:#0F3D47"><div class="syl" aria-hidden="true">Pra<small>nav</small></div><h3>Pranav C</h3><div class="ro">Founder</div>
