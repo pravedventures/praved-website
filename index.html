@@ -89,36 +89,36 @@ main>section[data-view].on{display:block}
 .c-p{border-color:var(--p)}.c-r{border-color:#5EB480}.c-a{border-color:#6F95CE}.c-v{border-color:#9B7FD0}.c-e{border-color:#C08A63}.c-d{border-color:var(--d)}
 .i-p{background:var(--p)}.i-r{background:var(--r)}.i-a{background:var(--a)}.i-v{background:var(--v)}.i-e{background:var(--e)}.i-d{background:var(--d)}.i-d svg{stroke:var(--teal)}
 
-/* the street comes alive: only on the home page, and not for visitors who ask for less motion */
+/* the street comes alive: on the home page street and the Ventures page, and not for visitors who ask for less motion */
 .fx{opacity:0}
 @media(prefers-reduced-motion:no-preference){
-.street [class^=m-]{animation:5s linear infinite}
-.street .m-drop{animation-name:drop}
+.mv [class^=m-]{animation:5s linear infinite}
+.mv .m-drop{animation-name:drop}
 @keyframes drop{0%,14%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.5,0,.9,.6)}34%{transform:translateY(108px)}38%{transform:translateY(102px)}42%,72%{transform:translateY(108px);opacity:1}78%{transform:translateY(108px);opacity:0}79%{transform:none;opacity:0}88%,100%{transform:none;opacity:1}}
-.street .m-bx{animation-name:bx}.street .m-by{animation-name:by}.street .m-br{animation-name:br;transform-box:fill-box;transform-origin:50% 50%}
+.mv .m-bx{animation-name:bx}.mv .m-by{animation-name:by}.mv .m-br{animation-name:br;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes bx{0%,16%{transform:translateX(-82px)}40%,82%{transform:translateX(14px);opacity:1}88%{transform:translateX(14px);opacity:0}89%{transform:translateX(-82px);opacity:0}95%,100%{transform:translateX(-82px)}}
 @keyframes by{0%,16%{transform:none;animation-timing-function:ease-out}32%{transform:translateY(-34px);animation-timing-function:ease-in}40%{transform:translateY(-25px);animation-timing-function:ease-in}50%{transform:none;animation-timing-function:ease-out}55%{transform:translateY(-7px);animation-timing-function:ease-in}60%,100%{transform:none}}
 @keyframes br{0%,16%{transform:rotate(0)}40%{transform:rotate(420deg) scale(.86)}60%,88%{transform:rotate(480deg) scale(.86)}89%,100%{transform:rotate(360deg)}}
-.street .m-net{animation-name:net;transform-box:fill-box;transform-origin:50% 0}
+.mv .m-net{animation-name:net;transform-box:fill-box;transform-origin:50% 0}
 @keyframes net{0%,39%,62%,100%{transform:none}43%{transform:scale(1.05,1.1) skewX(5deg)}49%{transform:scale(.98,.97) skewX(-3deg)}55%{transform:scale(1.02,1.03)}}
-.street .m-smoke{opacity:1;animation:none}.street .m-smoke circle{animation:smoke 5s linear infinite;transform-box:fill-box;transform-origin:50% 50%}.street .m-smoke circle:nth-child(2){animation-delay:-1.67s}.street .m-smoke circle:nth-child(3){animation-delay:-3.33s}
+.mv .m-smoke{opacity:1;animation:none}.mv .m-smoke circle{animation:smoke 5s linear infinite;transform-box:fill-box;transform-origin:50% 50%}.mv .m-smoke circle:nth-child(2){animation-delay:-1.67s}.mv .m-smoke circle:nth-child(3){animation-delay:-3.33s}
 @keyframes smoke{0%{transform:scale(.5);opacity:0}12%{opacity:.95}100%{transform:translate(38px,-52px) scale(2.3);opacity:0}}
-.street .m-lamp{animation-name:lamp}
+.mv .m-lamp{animation-name:lamp}
 @keyframes lamp{0%,20%,90%,100%{opacity:0}28%,82%{opacity:1}}
-.street .m-cart{animation-name:cart}.street .m-gift{animation-name:gift}
+.mv .m-cart{animation-name:cart}.mv .m-gift{animation-name:gift}
 @keyframes cart{0%{transform:translateX(-50px);opacity:0;animation-timing-function:ease-out}6%{opacity:1}24%,56%{transform:none;opacity:1;animation-timing-function:ease-in}80%{transform:translateX(88px);opacity:1}86%,100%{transform:translateX(104px);opacity:0}}
 @keyframes gift{0%,28%{transform:translateY(-34px) scale(1);opacity:0;animation-timing-function:ease-out}34%{transform:translateY(-44px);opacity:1;animation-timing-function:ease-in}46%{transform:translateY(2px)}50%{transform:translateY(-4px)}54%,100%{transform:none;opacity:1}}
-.street .m-steam{animation:steam 2.5s ease-in-out infinite;stroke-dasharray:16 9}
+.mv .m-steam{animation:steam 2.5s ease-in-out infinite;stroke-dasharray:16 9}
 @keyframes steam{from{stroke-dashoffset:25;opacity:.75}50%{opacity:1}to{stroke-dashoffset:0;opacity:.75}}
-.street .m-heart{animation-name:heart}
+.mv .m-heart{animation-name:heart}
 @keyframes heart{0%,20%{transform:none;opacity:0}30%{opacity:1;transform:translate(-3px,-14px)}50%{transform:translate(4px,-34px)}70%{transform:translate(-3px,-52px);opacity:1}82%,100%{transform:translate(2px,-64px);opacity:0}}
-.street .m-truck{animation-name:truck;animation-timing-function:ease-in-out}
+.mv .m-truck{animation-name:truck;animation-timing-function:ease-in-out}
 @keyframes truck{0%,100%{transform:translate(-9px,0)}10%{transform:translate(-6px,-2px)}20%{transform:translate(-2px,0)}30%{transform:translate(3px,-2px)}40%{transform:translate(7px,0)}50%{transform:translate(9px,-2px)}60%{transform:translate(7px,0)}70%{transform:translate(3px,-2px)}80%{transform:translate(-2px,0)}90%{transform:translate(-6px,-2px)}}
-.street .m-wheel{animation:wheel 1s linear infinite;transform-box:fill-box;transform-origin:50% 50%}.street .m-wheel .fx{opacity:1}
+.mv .m-wheel{animation:wheel 1s linear infinite;transform-box:fill-box;transform-origin:50% 50%}.mv .m-wheel .fx{opacity:1}
 @keyframes wheel{to{transform:rotate(360deg)}}
-.street .m-road{opacity:.9;animation:road .625s linear infinite}
+.mv .m-road{opacity:.9;animation:road .625s linear infinite}
 @keyframes road{to{stroke-dashoffset:32}}
-.street .m-puff{opacity:1;animation:none}.street .m-puff circle{animation:puff 1.25s linear infinite;transform-box:fill-box;transform-origin:50% 50%}.street .m-puff circle:nth-child(2){animation-delay:-.625s}
+.mv .m-puff{opacity:1;animation:none}.mv .m-puff circle{animation:puff 1.25s linear infinite;transform-box:fill-box;transform-origin:50% 50%}.mv .m-puff circle:nth-child(2){animation-delay:-.625s}
 @keyframes puff{from{transform:scale(.5);opacity:.9}to{transform:translate(-22px,-12px) scale(1.7);opacity:0}}
 }
 
@@ -162,23 +162,26 @@ main>section[data-view].on{display:block}
 .pk .lg{width:min(100%,104px);background-color:var(--teal);box-shadow:0 0 0 3px var(--cream)}
 .pk button[aria-selected=true]{background:var(--b);color:var(--on)}
 .pan{background:var(--b);color:var(--on);border-radius:0 0 32px 32px;overflow:hidden}
-.pan .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:end;padding:clamp(24px,3.4vw,44px) clamp(20px,3.4vw,44px) 0;border-bottom:10px solid #2F7048}
-.pan svg{display:block;width:100%;background:radial-gradient(circle farthest-side at 50% 100%,#FBE8C6 99.6%,transparent)}
-.pan .tx{align-self:center;padding-bottom:clamp(24px,3.4vw,40px)}
-.pan .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pan .in{height:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.34fr);grid-template-rows:auto 1fr;gap:0 24px;padding:clamp(22px,2.6vw,32px) clamp(20px,3vw,40px) 0;border-bottom:10px solid #2F7048}
+.pan .tp{grid-column:1/-1}
+@media(min-width:701px){#p-v .in{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
+@media(min-width:1240px){.pan .hd{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:16px}.pan .hd .meta{margin:0;flex-wrap:nowrap;white-space:nowrap}.pan h2{white-space:nowrap}.pan .in{padding-top:28px}}
+.pan svg{pointer-events:none;align-self:end;display:block;width:100%;overflow:visible;background:radial-gradient(circle farthest-side at 50% 100%,#FBE8C6 99.6%,transparent)}
+.pan .tx{padding-bottom:26px}
+.pan .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.pan .pill{font-size:16px}
 .pan .pill.purple{background:var(--teal);color:var(--cream)}
-.pan h2{font-size:clamp(34px,4.4vw,56px);margin:0}
-.pan .tag{font-weight:800;font-size:19px;margin-bottom:12px}
-.pan p{font-size:18px;margin:0 0 16px;color:inherit}
-.pan h3{font:800 16px Nunito,sans-serif;margin:0 0 8px}
-.pan ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0}
-.pan li{border:1.5px solid currentColor;border-radius:99px;padding:4px 12px;font-size:15px}
-.pan .btn{background:var(--cream);color:var(--teal)}
-@media(max-width:700px){.pk{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pk button{border-radius:20px;padding:12px 4px;font-size:14px}.pk .lg{width:78px}.pan{border-radius:26px;margin-top:14px}.pan .in{grid-template-columns:minmax(0,1fr);gap:0}.pan svg{max-width:290px;margin:0 auto}.pan .btn{width:100%}}
-.vt{padding-top:clamp(24px,3vw,40px)}
+.pan h2{font-size:clamp(40px,4.6vw,66px);line-height:1.05;margin:0}
+.pan .tag{font-weight:800;font-size:clamp(20px,1.8vw,26px);margin:4px 0 8px}
+.pan p{font-size:clamp(19px,1.6vw,23px);line-height:1.5;margin:0 0 18px;color:inherit;text-wrap:pretty}
+.pan h3{font:800 18px Nunito,sans-serif;margin:0 0 10px}
+.pan ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px;padding:0}
+.pan li{border:1.5px solid currentColor;border-radius:99px;padding:3px 12px;font-size:16.5px}
+.pan .btn{background:var(--cream);color:var(--teal);font-size:18px}
+@media(max-width:700px){.pk{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pk button{border-radius:20px;padding:12px 4px;font-size:14px}.pk .lg{width:78px}.pan{border-radius:26px;margin-top:14px}.pan .in{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.pan .btn{width:100%}.pan svg{margin-top:16px}}
+.vt{padding-top:clamp(24px,3vw,36px)}
 /* laptop: logos down the side, the chosen business beside them */
-@media(min-width:1101px){.vx{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 0;align-items:stretch}.vx .vh{display:block}.vl{display:flex;flex-direction:column;padding-top:0}.vh h1{font-size:44px;margin:0 0 6px}.vh .lede{display:none}.pk-hint{margin:0 0 14px}.vl{height:100%}.pk{grid-template-columns:1fr;gap:8px;flex:1;scroll-margin-top:240px}.pk button{flex-direction:row;border-radius:18px 0 0 18px;padding:7px 14px;gap:14px;font-size:18px;text-align:left;justify-content:flex-start}.pk .lg{width:58px;flex:none}#pans{display:grid;min-height:624px}.pan h2{font-size:46px}.pan li{font-size:14.5px;padding:4px 11px}.pan ul{gap:7px}.pan{border-radius:0 32px 32px 32px;height:100%}.pan .in{height:100%;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:14px;padding-right:30px;box-sizing:border-box;padding-top:30px}.pan .tx{padding-bottom:26px}.pan[hidden]{display:none}}
-@media(min-width:901px) and (max-width:1100px){.vl .vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}.vh h1{font-size:clamp(44px,5.2vw,72px);margin:0;white-space:nowrap}.vh .lede{margin:0;max-width:none;font-size:18px;border-left:4px solid var(--gold);padding-left:24px}.pk-hint{margin:20px 0 10px}}.pan .in{padding-top:30px}.pan .tx{padding-bottom:26px}
+@media(min-width:1101px){.vx{display:grid;grid-template-columns:304px minmax(0,1fr);align-items:stretch}.vl{display:flex;flex-direction:column;height:100%}.vh h1{font-size:46px;margin:0 0 4px}.vh .lede{display:none}.pk-hint{margin:0 0 12px;font-size:18px}.pk{grid-template-columns:1fr;gap:8px;flex:1;scroll-margin-top:240px}.pk button{flex-direction:row;border-radius:18px 0 0 18px;padding:7px 12px;gap:14px;font-size:21px;text-align:left;justify-content:flex-start}.pk .lg{width:66px;flex:none}#pans{display:grid;min-height:630px}.pan{border-radius:0 32px 32px 32px}.pan[hidden]{display:none}}
+@media(min-width:901px) and (max-width:1100px){.vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}.vh h1{font-size:clamp(44px,5.2vw,72px);margin:0;white-space:nowrap}.vh .lede{margin:0;max-width:none;font-size:18px;border-left:4px solid var(--gold);padding-left:24px}.pk-hint{margin:20px 0 10px}}
 
 /* contact */
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -264,7 +267,7 @@ footer{padding:24px 0 22px;border-top:10px solid #2F7048}.f1{display:flex;align-
 <!-- HOME -->
 <section data-view="home">
  <div class="hb"><div class="t"><h1>One name.<br>Many worlds.</h1><p class="lede">Pranav and Vedha's family of six everyday businesses, from Bengaluru and Kerala.</p><div class="row"><a class="btn gold" href="#ventures">Our ventures</a><a class="btn ghost" href="https://vedzo.praved.co.in/">Shop Vedzo</a></div></div>
-  <div class="road"><div class="street">
+  <div class="road"><div class="street mv">
    <a href="pick-and-go/"><i class="lg lg-p"></i><svg viewBox="-12 -84 224 272" aria-hidden="true"><path d="M100 56V20" stroke="#0F3D47" stroke-width="7"/><rect x="22" y="56" width="156" height="124" rx="6" fill="#E9A48F"/><rect x="16" y="52" width="168" height="14" rx="4" fill="#E07A5F"/><g transform="translate(8 46) scale(0.74)"><rect x="48" y="22" width="104" height="158" rx="12" fill="#E07A5F"/><rect x="58" y="34" width="62" height="112" rx="6" fill="#0F3D47"/><rect x="58" y="69" width="62" height="4" rx="0" fill="#F4EBDD"/><rect x="58" y="105" width="62" height="4" rx="0" fill="#F4EBDD"/><rect x="58" y="141" width="62" height="4" rx="0" fill="#F4EBDD"/><rect x="62" y="44" width="17" height="24" rx="2" fill="#E0A458"/><circle cx="70.5" cy="56" r="5" fill="#F4EBDD"/><rect x="81" y="44" width="17" height="24" rx="2" fill="#3D8B5A"/><circle cx="89.5" cy="56" r="5" fill="#F4EBDD"/><rect x="68" y="77" width="6" height="6" rx="1" fill="#0F3D47"/><rect x="65" y="82" width="12" height="23" rx="4" fill="#4A6FA5"/><rect x="86" y="77" width="6" height="6" rx="1" fill="#0F3D47"/><rect x="83" y="82" width="12" height="23" rx="4" fill="#E0A458"/><rect x="104" y="77" width="6" height="6" rx="1" fill="#0F3D47"/><rect x="101" y="82" width="12" height="23" rx="4" fill="#3D8B5A"/><rect x="64" y="121" width="13" height="20" rx="3" fill="#D4A017"/><rect x="65" y="126" width="11" height="5" rx="0" fill="#FFFDF7"/><rect x="83" y="121" width="13" height="20" rx="3" fill="#E07A5F"/><rect x="84" y="126" width="11" height="5" rx="0" fill="#FFFDF7"/><rect x="102" y="121" width="13" height="20" rx="3" fill="#4A6FA5"/><rect x="103" y="126" width="11" height="5" rx="0" fill="#FFFDF7"/><rect x="127" y="40" width="18" height="26" rx="3" fill="#F4EBDD"/><rect x="130" y="44" width="12" height="12" rx="1" fill="#0F3D47"/><rect x="127" y="74" width="18" height="6" rx="2" fill="#E0A458"/><rect x="127" y="84" width="18" height="6" rx="2" fill="#F4EBDD"/><rect x="62" y="154" width="56" height="14" rx="5" fill="#0F3D47"/><g class="m-drop"><rect x="100" y="44" width="17" height="24" rx="2" fill="#7B5EA7"/><circle cx="108.5" cy="56" r="5" fill="#F4EBDD"/></g></g><g transform="translate(72 46) scale(0.74)"><rect x="56" y="18" width="88" height="162" rx="12" fill="#0F3D47"/><rect x="64" y="40" width="72" height="120" rx="6" fill="#CFE3EA"/><rect x="64" y="77" width="72" height="3" rx="0" fill="#FFFDF7"/><rect x="64" y="115" width="72" height="3" rx="0" fill="#FFFDF7"/><rect x="64" y="153" width="72" height="3" rx="0" fill="#FFFDF7"/><rect x="73" y="49" width="6" height="6" rx="1" fill="#0F3D47"/><rect x="70" y="54" width="12" height="23" rx="4" fill="#E07A5F"/><rect x="90" y="49" width="6" height="6" rx="1" fill="#0F3D47"/><rect x="87" y="54" width="12" height="23" rx="4" fill="#E0A458"/><rect x="107" y="49" width="6" height="6" rx="1" fill="#0F3D47"/><rect x="104" y="54" width="12" height="23" rx="4" fill="#3D8B5A"/><rect x="123" y="49" width="6" height="6" rx="1" fill="#0F3D47"/><rect x="120" y="54" width="12" height="23" rx="4" fill="#4A6FA5"/><rect x="70" y="97" width="18" height="18" rx="4" fill="#3D8B5A"/><rect x="92" y="93" width="16" height="22" rx="3" fill="#FFFDF7"/><rect x="92" y="99" width="16" height="7" rx="0" fill="#4A6FA5"/><rect x="113" y="97" width="18" height="18" rx="4" fill="#E0A458"/><rect x="70" y="133" width="13" height="20" rx="3" fill="#7B5EA7"/><rect x="71" y="138" width="11" height="5" rx="0" fill="#FFFDF7"/><rect x="87" y="133" width="13" height="20" rx="3" fill="#E07A5F"/><rect x="88" y="138" width="11" height="5" rx="0" fill="#FFFDF7"/><rect x="104" y="133" width="13" height="20" rx="3" fill="#D4A017"/><rect x="105" y="138" width="11" height="5" rx="0" fill="#FFFDF7"/><rect x="120" y="133" width="13" height="20" rx="3" fill="#3D8B5A"/><rect x="121" y="138" width="11" height="5" rx="0" fill="#FFFDF7"/><rect x="128" y="82" width="5" height="42" rx="2" fill="#0F3D47"/><rect x="70" y="24" width="44" height="9" rx="4" fill="#E07A5F"/><circle cx="131" cy="29" r="4" fill="#3D8B5A"/></g></svg><b>Pick &amp; Go</b><small>Vending <span aria-hidden="true">→</span></small></a>
    <a href="rally-turf/"><i class="lg lg-r"></i><svg viewBox="-12 -84 224 272" aria-hidden="true"><path d="M100 96V20" stroke="#0F3D47" stroke-width="7"/><path d="M18 180V70M182 180V70" fill="none" stroke="#0F3D47" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="56" width="30" height="16" rx="3" fill="#E0A458"/><rect x="166" y="56" width="30" height="16" rx="3" fill="#E0A458"/><rect x="0" y="150" width="200" height="30" rx="4" fill="#3D8B5A"/><rect x="0" y="162" width="200" height="4" rx="0" fill="#F4EBDD88"/><path d="M54 152V96h92v56" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path class="m-net" d="M70 98v52M86 98v52M102 98v52M118 98v52M132 98v52M56 112h88M56 128h88M56 142h88" fill="none" stroke="#ffffff99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g class="m-bx"><g class="m-by"><g class="m-br"><g transform="translate(66 106) scale(0.38)"><circle cx="100" cy="112" r="64" fill="#FFFDF7"/><path d="M100 86l25 18-10 29H85L75 104z" fill="#0F3D47"/><path d="M100 48l18 8-18 14-18-14zM38 100l12-4 6 20-14 18zM162 100l-12-4-6 20 14 18zM70 168l8-18h0l-20-8-4 10zM130 168l-8-18 20-8 4 10z" fill="#0F3D47"/><path d="M100 70v16M56 100l19 4M144 100l-19 4M78 150l7-17M122 150l-7-17" fill="none" stroke="#0F3D47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="112" r="64" fill="none" stroke="#0F3D47" stroke-width="4"/></g></g></g></g></svg><b>Rally Turf</b><small>Sports turf <span aria-hidden="true">→</span></small></a>
    <a href="a-nest/"><i class="lg lg-a"></i><svg viewBox="-12 -84 224 272" aria-hidden="true"><path d="M100 56V20" stroke="#0F3D47" stroke-width="7"/><g class="m-smoke fx" fill="#A9BDC2"><circle cx="133" cy="58" r="6"/><circle cx="133" cy="58" r="6"/><circle cx="133" cy="58" r="6"/></g><g transform="translate(16 28.8) scale(.84)"><path d="M20 98L100 30l80 68-10 10-70-58-70 58z" fill="#4A6FA5"/><path d="M42 98l58-48 58 48v82H42z" fill="#FFFDF7"/><rect x="132" y="40" width="16" height="34" rx="2" fill="#4A6FA5"/><path d="M86 180v-46a14 14 0 0 1 28 0v46z" fill="#0F3D47"/><circle cx="108" cy="150" r="2.5" fill="#E0A458"/><rect x="54" y="108" width="24" height="26" rx="3" fill="#CFE3EA"/><rect x="122" y="108" width="24" height="26" rx="3" fill="#CFE3EA"/><g class="m-lamp fx" fill="#FFD36B"><rect x="54" y="108" width="24" height="26" rx="3"/><rect x="122" y="108" width="24" height="26" rx="3"/></g><path d="M66 108v26M54 121h24M134 108v26M122 121h24" fill="none" stroke="#4A6FA5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="170" r="12" fill="#3D8B5A"/><circle cx="152" cy="170" r="12" fill="#3D8B5A"/></g></svg><b>A Nest</b><small>Homes and stays <span aria-hidden="true">→</span></small></a>
@@ -326,7 +329,7 @@ footer{padding:24px 0 22px;border-top:10px solid #2F7048}.f1{display:flex;align-
     <p class="pk-hint">Tap a logo to see each business.</p>
     <div class="pk" id="pk" role="tablist" aria-label="Our six businesses"></div>
    </div>
-   <div id="pans"></div>
+   <div id="pans" class="mv"></div>
   </div>
  </div>
 </section>
@@ -426,16 +429,19 @@ const nameOf=v=>v.pre+v.l+v.post,colours=v=>`--b:${brand[v.k]};--on:${v.k==='d'?
 document.getElementById('pk').innerHTML=V.map(v=>`<button type="button" role="tab" id="t-${v.k}" data-k="${v.k}" aria-controls="p-${v.k}" style="${colours(v)}"><i class="lg lg-${v.vz?'vz':v.k}" aria-hidden="true"></i>${nameOf(v)}</button>`).join('');
 document.getElementById('pans').innerHTML=V.map((v,i)=>`
  <article class="pan" role="tabpanel" id="p-${v.k}" aria-labelledby="t-${v.k}" style="${colours(v)}" hidden><div class="in">
-  <div class="tx">
+  <div class="tp">
+   <div class="hd">
    <div class="meta"><span class="pill ${v.st==='Open now'?'purple':v.st==='Coming next'?'next':''}">${v.st}</span>${v.where?`<span class="pill">${v.where}</span>`:''}<span class="pill">${v.kind}</span></div>
-   <h2>${nameOf(v)}</h2>
+   <h2>${nameOf(v)}</h2></div>
    <div class="tag">${v.tag}</div>
    <p>${v.d}</p>
+  </div>
+  <div class="tx">
    <h3>${v.vz?'What we plan to add later':'What we plan to offer'}</h3>
    <ul>${v.plan.map(x=>`<li>${x}</li>`).join('')}</ul>
    <a class="btn" href="${v.vz?'https://vedzo.praved.co.in/':v.url+'/'}">${v.vz?'Shop Vedzo':'Visit '+nameOf(v)} <span aria-hidden="true">→</span></a>
   </div>
-  ${shops[i]}
+  ${shops[i].replace('-40 40 280 140','-34 46 268 134').replace('M18 180V70M182 180V70','M18 176V70M182 176V70')}
  </div></article>`).join('');
 const tabs=[...document.querySelectorAll('#pk button')];
 function pick(k){
