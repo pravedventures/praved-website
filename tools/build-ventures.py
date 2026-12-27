@@ -75,7 +75,10 @@ def page(s):
     full = n + ' by PraVed'
     url = f"https://praved.co.in/{S['slug']}/"
     A = '../assets/ventures/'
-    others = ''.join(f'<li><a href="../{o["slug"]}/">{e(o["name"])}</a></li>' for o in SITES if o is not s)
+    # Always in the order of the letters in PraVed
+    family = {o['k']: ('../' + o['slug'] + '/', o['name']) for o in SITES if o is not s}
+    family['v'] = ('https://vedzo.praved.co.in/', 'Vedzo')
+    others = ''.join(f'<li><a href="{family[k][0]}">{e(family[k][1])}</a></li>' for k in 'praved' if k in family)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -164,7 +167,7 @@ def page(s):
 <footer><div class="w">
  <div><img class="badge" src="{A}logo-{S['k']}.webp" alt="{full}" width="320" height="320"><p>{full}. {e(S['tag'])}</p></div>
  <div><h4>{n}</h4><ul><li><a href="#offer">What we plan</a></li><li><a href="#how">How it works</a></li><li><a href="#ask">Contact</a></li></ul></div>
- <div><h4>The PraVed family</h4><ul><li><a href="https://vedzo.praved.co.in/">Vedzo</a></li>{others}</ul></div>
+ <div><h4>The PraVed family</h4><ul>{others}</ul></div>
  <div><h4>Reach us</h4><ul><li><a href="mailto:info@praved.co.in">info@praved.co.in</a></li><li><a href="https://www.instagram.com/praved_ventures/">Instagram</a></li><li><a href="https://www.youtube.com/@pravedventures">YouTube</a></li><li><a href="../">praved.co.in</a></li></ul></div>
  <div class="legal">© 2026 PraVed Ventures · {n} is a brand of PraVed Ventures. One name. Many worlds.</div>
 </div></footer>
