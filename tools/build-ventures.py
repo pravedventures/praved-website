@@ -31,9 +31,9 @@ dict(slug='pick-and-go', k='p', name='Pick & Go', tag='Tap. Pick. Go.', status='
   ot='What Pick & Go will bring', os='We start with one machine at a time. The rest follows as we grow.',
   offers=[('vending','Vending machines','Snacks and cold drinks, ready whenever you are.'),('fridge','Smart fridges','Unlock with UPI, take what you want, pay for what you take.'),('snacks','Snacks and drinks','Chips, biscuits, chocolates, water, juices and more.'),('daily','Daily needs','Milk, bread, eggs and other basics for apartments.'),('ministore','Mini stores','A small self-checkout corner for big offices and communities.'),('kiosk','Self-service kiosks','Handy everyday items beyond food.')],
   steps=[('Tell us','Share where the space is and how many people use it each day.'),('We plan it','We visit, agree the spot with you and choose the right machine.'),('Tap. Pick. Go.','We install it, fill it and keep it running.')],
-  at='Want a machine at your place?', asub='We are choosing our first locations in Bengaluru now.', al=['Offices and co-working spaces','Apartments and gated communities','Gyms and fitness centres','Later: colleges, hospitals and transport hubs'],
+  at='Want a machine at your place?', asub='We are choosing our first locations in Bengaluru now.',
   topics=['A machine for my office','A machine for my co-working space','A machine for my apartment','A machine for my gym','Supplying products or machines','Something else'], ph='Where the machine could go, opening hours, and what people like to snack on',
-  extra='<label>Area in Bengaluru (optional)<input name="Area" data-extra placeholder="For example, Whitefield"></label><label>People there each day<select name="People each day" data-extra><option>Not sure</option><option>Under 50</option><option>50 to 200</option><option>200 to 500</option><option>Over 500</option></select></label>'),
+  extra='<label class="h">Area in Bengaluru (optional)<input name="Area" data-extra placeholder="For example, Whitefield"></label><label class="h">People there each day<select name="People each day" data-extra><option>Not sure</option><option>Under 50</option><option>50 to 200</option><option>200 to 500</option><option>Over 500</option></select></label>'),
 dict(slug='rally-turf', k='r', name='Rally Turf', tag='Your game. Your ground.', status='Coming later',
   v='#5EB480', hero='#2F7048', deep='#173F28', tint='#D5E8DA', soft='#E2F1E7', on='#fff', cta='#E0A458', oncta='#0F3D47',
   h1='Your game.<br>Your ground.', lede='A floodlit turf for football, box cricket and more, booked by the hour. Bring your team, pick a slot and play.',
@@ -42,7 +42,7 @@ dict(slug='rally-turf', k='r', name='Rally Turf', tag='Your game. Your ground.',
   ot='What you will be able to play', os='Our plan for the ground, from the first kick-off to full tournaments.',
   offers=[('football','Football','Quick, small-sided games with your friends.'),('cricket','Box cricket','Netted all round, so every shot stays in play.'),('badminton','Badminton','Indoor courts, planned for later.'),('coaching','Coaching','Football and cricket sessions for children.'),('trophy','Tournaments','Weekend cups and office leagues.'),('jersey','Team wear and gear','Jerseys, balls and kit for your team.')],
   steps=[('Pick a slot','Choose the day and hour that works for your team.'),('Bring your team','Friends, colleagues or classmates. Everyone is welcome.'),('Play','Turn up, warm up and enjoy the game.')],
-  at='Want to play first?', asub='Tell us what you would like to play. It helps us plan the ground.', al=['Regular teams looking for a weekly slot','Offices planning a league or a team day','Coaches and academies','Landowners with a plot to lease or partner on'],
+  at='Want to play first?', asub='Tell us what you would like to play. It helps us plan the ground.',
   topics=['Playing regularly with my team','An office league or team event','Coaching','Land for a turf','Something else'], ph='What you play, how many of you, and your area'),
 dict(slug='a-nest', k='a', name='A Nest', tag='Built for belonging.', status='Coming later',
   v='#6F93C9', hero='#3F6296', deep='#1F3556', tint='#D8E2F0', soft='#E5ECF6', on='#fff', cta='#E0A458', oncta='#0F3D47',
@@ -52,7 +52,7 @@ dict(slug='a-nest', k='a', name='A Nest', tag='Built for belonging.', status='Co
   ot='The kinds of stay we are planning', os='One name for every way of living, from a single bed to a whole house.',
   offers=[('house','Houses and flats','A place of your own for you and your family.'),('coliving','Co-living','Your own room, shared spaces and good company.'),('pg','PG and hostels','Simple, comfortable rooms for students and working people.'),('serviced','Serviced apartments','Furnished and ready, for weeks or months.'),('homestay','Homestays and holiday homes','Short stays that feel like visiting family.'),('office','Shops and offices','Space to rent for your business.')],
   steps=[('Tell us what you need','A room, a flat or a short stay, and when you need it.'),('See the place','Visit it, ask questions and check that it feels right.'),('Move in','Settle in and feel at home from day one.')],
-  at='Looking for a place?', asub='We are not taking bookings yet. Tell us what you need, so we can plan for it.', al=['Students and working professionals','Families looking for a home','Visitors on a short stay','Owners with a building to lease to us'],
+  at='Looking for a place?', asub='We are not taking bookings yet. Tell us what you need, so we can plan for it.',
   topics=['A home or flat to rent','Co-living, PG or hostel','A short stay','A shop or office to rent','I have a building to lease','Something else'], ph='Where, when and for how many people'),
 dict(slug='the-eatery', k='e', name='The Eatery', tag='Come hungry, leave happy.', status='Coming later',
   v='#C98A5E', hero='#7A4B30', deep='#42271A', tint='#EBD8C6', soft='#F4E6D8', on='#fff', cta='#E0A458', oncta='#0F3D47',
@@ -62,7 +62,7 @@ dict(slug='the-eatery', k='e', name='The Eatery', tag='Come hungry, leave happy.
   ot='What we are cooking up', os='We are still working on the menu. Here is what we plan to serve.',
   offers=[('coffee','Coffee and chai','Hot, cold and just the way you like it.'),('meal','Hearty meals','Proper main courses, made with care.'),('bakes','Bakes and snacks','Something sweet or savoury with your cup.'),('takeaway','Takeaway and delivery','The same food, at your desk or your door.'),('catering','Catering','Office lunches and family functions.'),('party','Parties and workshops','Birthdays and small get-togethers at the cafe.')],
   steps=[('Drop in or order','Find a table, take away or order to your door.'),('Eat well','Fresh food and a good cup of coffee.'),('Leave happy','And come back soon.')],
-  at='Save a seat for later', asub='Tell us what you would love to see on the menu, or ask about food for an event.', al=['Regulars-to-be with a favourite dish','Offices that need lunch','Hosts planning a birthday or function','Suppliers and people with a good space'],
+  at='Save a seat for later', asub='Tell us what you would love to see on the menu, or ask about food for an event.',
   topics=['Tell me when it opens','A dish I would love to see','Catering for an event','Supplies or a space for the cafe','Something else'], ph='Your favourite dish, or the date and number of guests'),
 dict(slug='diner-on-wheels', k='d', name='Diner on Wheels', tag='Flavour that finds you.', status='Coming later, in Bengaluru',
   v='#D4A017', hero='#E0AE2B', deep='#4A3705', tint='#F3E3B3', soft='#F9EFCF', on='#0F3D47', cta='#0F3D47', oncta='#F4EBDD',
@@ -72,7 +72,7 @@ dict(slug='diner-on-wheels', k='d', name='Diner on Wheels', tag='Flavour that fi
   ot='What rolls up with the truck', os='We are still working on the menu. This is the plan.',
   offers=[('bowl','Hot meals','Filling food for lunch and dinner.'),('roll','Snacks and bites','Easy to eat, wherever you are standing.'),('chai','Chai, coffee and coolers','Something hot or cold with your food.'),('spots','Apartments and campuses','Regular stops, so you know when to find us.'),('event','Events and festivals','Food stalls and markets, with our own kitchen.'),('truck','Private bookings','The whole truck, just for your party.')],
   steps=[('Invite us','Tell us the place, the day and how many people.'),('We roll up','We agree the time and spot, then park and start cooking.'),('Everyone eats','Hot food, a short queue and happy people.')],
-  at='Where should we stop first?', asub='Tell us about your place. It helps us plan our first stops in Bengaluru.', al=['Apartment communities','Offices, tech parks and campuses','Weekend markets, fests and exhibitions','Birthdays and private parties'],
+  at='Where should we stop first?', asub='Tell us about your place. It helps us plan our first stops in Bengaluru.',
   topics=['A stop at my apartment','A stop at my office or campus','An event or festival','A private booking','Something else'], ph='Area, date and number of people'),
 ]
 
@@ -153,22 +153,23 @@ def page(s):
 </div></section>
 
 <section class="ask" id="ask"><div class="w">
- <div>
-  <h2>{e(S['at'])}</h2>
-  <p class="sub">{e(S['asub'])}</p>
-  <ul>{''.join(f'<li>{e(x)}</li>' for x in S['al'])}</ul>
- </div>
+<div class="card">
  <form id="enq" data-brand="{n}" novalidate>
+  <div><h2>{e(S['at'])}</h2><p class="sub">{e(S['asub'])}</p></div>
   <label>I'm interested in<select name="topic">{''.join(f'<option>{e(x)}</option>' for x in S['topics'])}</select></label>
-  <label>Your name<input name="name" autocomplete="name"></label>
-  <label>Phone or email<input name="reach" autocomplete="email"></label>
+  <label class="h">Your name<input name="name" autocomplete="name"></label>
+  <label class="h">Phone or email<input name="reach" autocomplete="email"></label>
 {S.get('extra','') and '  '+S['extra']+chr(10)}  <label>Tell us more (optional)<textarea name="msg" placeholder="{e(S['ph'])}"></textarea></label>
   <p class="err" role="alert"></p>
-  <button class="btn" type="submit">Write the email</button>
-  <p>This opens your email app with the message filled in. Nothing is sent until you press send.</p>
+  <div class="sd"><button class="btn" type="submit">Write the email</button><p>Your email app opens with the message filled in, and you press send.</p></div>
   <div class="out" hidden aria-live="polite"><p>Your message is ready. If your email app did not open, <a class="again" href="mailto:info@praved.co.in">try again</a>, or copy the message and send it to <a href="mailto:info@praved.co.in">info@praved.co.in</a>.</p><button class="btn ghost copy" type="button">Copy message</button></div>
  </form>
-</div></section>
+ <div class="to">
+  <div class="st" aria-hidden="true"><img src="{A}logo-{S['k']}.webp" alt="" width="320" height="320"></div>
+  <div class="ad"><b>{n}</b><span>by PraVed Ventures</span><a href="mailto:info@praved.co.in">info@praved.co.in <span aria-hidden="true">→</span></a></div>
+  <div class="live"><svg viewBox="-40 40 280 140" aria-hidden="true">{SHOPS[S['k']]}</svg></div>
+ </div>
+</div></div></section>
 
 <section class="family"><div class="w">
  <a href="../"><img src="{A}praved-dark.svg" alt="PraVed Ventures"></a>
