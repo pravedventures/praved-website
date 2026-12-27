@@ -85,7 +85,6 @@ main>section[data-view].on{display:block}
 
 /* white sheet */
 .hero{background:var(--teal);color:var(--cream)}.hero .lede{color:#d6e1de}
-.sheet{background:var(--cream)}
 .c-p{border-color:var(--p)}.c-r{border-color:#5EB480}.c-a{border-color:#6F95CE}.c-v{border-color:#9B7FD0}.c-e{border-color:#C08A63}.c-d{border-color:var(--d)}
 .i-p{background:var(--p)}.i-r{background:var(--r)}.i-a{background:var(--a)}.i-v{background:var(--v)}.i-e{background:var(--e)}.i-d{background:var(--d)}.i-d svg{stroke:var(--teal)}
 
@@ -122,16 +121,9 @@ main>section[data-view].on{display:block}
 @keyframes puff{from{transform:scale(.5);opacity:.9}to{transform:translate(-22px,-12px) scale(1.7);opacity:0}}
 }
 
-/* story card */
-.story{background:var(--gold);color:var(--teal);border-radius:40px;padding:clamp(28px,5vw,72px);display:flex;flex-wrap:wrap;gap:48px;align-items:center}
-.story>div{flex:1 1 420px}
-.story .kick{color:var(--teal);font-weight:700;margin:0 0 12px}
-.story p{color:#163f48;font-size:19px;line-height:1.65}
-.steps{flex:1 1 340px;list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.steps li{display:flex;gap:16px;align-items:center;background:var(--teal);color:var(--cream);border-radius:20px;padding:18px 22px;font-size:18px}
-.steps b{font-family:var(--head);font-size:28px}
+/* end of the street */
 /* say hello: each card opens the contact form with its topic already chosen */
-.hi{padding:0 max(4vw,16px) clamp(48px,6vw,84px);background:var(--cream)}.hi h2{margin:0}.hi .lede{margin:10px 0 26px}
+.hi{padding:clamp(40px,5vw,64px) max(4vw,16px) clamp(48px,6vw,84px);background:var(--cream)}.hi h2{margin:0}.hi .lede{margin:10px 0 26px}
 .rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
 .rs a{background:var(--b);color:var(--on);text-decoration:none;border-radius:28px;padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;align-items:flex-start}
 .rs h3{font-size:clamp(24px,2.5vw,32px);margin:0 0 8px}.rs p{margin:0 0 22px;color:inherit;font-size:18px}
@@ -274,23 +266,6 @@ footer{padding:24px 0 22px;border-top:10px solid #2F7048}.f1{display:flex;align-
    <a href="https://vedzo.praved.co.in/"><i class="lg lg-vz"></i><svg viewBox="-12 -84 224 272" aria-hidden="true"><path d="M100 72V20" stroke="#0F3D47" stroke-width="7"/><rect x="22" y="56" width="156" height="124" rx="6" fill="#B9A2DC"/><rect x="34" y="98" width="88" height="58" rx="4" fill="#FBEBD3"/><rect x="134" y="100" width="34" height="80" rx="4" fill="#0F3D47"/><circle cx="141" cy="142" r="2.6" fill="#E0A458"/><g transform="translate(38 98) scale(0.34)"><rect x="34" y="92" width="132" height="88" rx="8" fill="#7B5EA7"/><rect x="26" y="72" width="148" height="30" rx="8" fill="#9B7FD0"/><rect x="88" y="72" width="24" height="108" rx="0" fill="#E0A458"/><path d="M100 72C60 20 22 52 100 72z" fill="#E0A458"/><path d="M100 72C140 20 178 52 100 72z" fill="#E0A458"/><path d="M100 72C76 44 54 54 100 72z" fill="#B97F38"/><path d="M100 72C124 44 146 54 100 72z" fill="#B97F38"/><circle cx="100" cy="70" r="10" fill="#F4EBDD"/></g><g transform="translate(78 108) scale(0.26)"><rect x="34" y="92" width="132" height="88" rx="8" fill="#7B5EA7"/><rect x="26" y="72" width="148" height="30" rx="8" fill="#9B7FD0"/><rect x="88" y="72" width="24" height="108" rx="0" fill="#E0A458"/><path d="M100 72C60 20 22 52 100 72z" fill="#E0A458"/><path d="M100 72C140 20 178 52 100 72z" fill="#E0A458"/><path d="M100 72C76 44 54 54 100 72z" fill="#B97F38"/><path d="M100 72C124 44 146 54 100 72z" fill="#B97F38"/><circle cx="100" cy="70" r="10" fill="#F4EBDD"/></g><path d="M16 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#7B5EA7"/><path d="M37 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#F4EBDD"/><path d="M58 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#7B5EA7"/><path d="M79 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#F4EBDD"/><path d="M100 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#7B5EA7"/><path d="M121 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#F4EBDD"/><path d="M142 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#7B5EA7"/><path d="M163 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#F4EBDD"/><rect x="16" y="58" width="168" height="14" rx="4" fill="#7B5EA7"/><g class="m-cart fx"><g class="m-gift"><g transform="translate(2 -8)"><rect x="67" y="141" width="26" height="19" rx="3" fill="#E07A5F"/><path d="M80 141v19" stroke="#F4EBDD" stroke-width="5"/><path d="M80 141c-12-12-15 0 0 0c12-12 15 0 0 0" fill="#F4EBDD" stroke="#F4EBDD" stroke-width="2"/></g></g><path d="M50 142h9l6 26h32l6-20H61" fill="none" stroke="#0F3D47" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M61 149h42l-6 18H66z" fill="#E0A458" stroke="#0F3D47" stroke-width="3" stroke-linejoin="round"/><circle cx="71" cy="175" r="5" fill="#0F3D47"/><circle cx="92" cy="175" r="5" fill="#0F3D47"/></g></svg><b>Vedzo</b><small>Gifts online <span aria-hidden="true">→</span></small></a>
    <a href="the-eatery/"><i class="lg lg-e"></i><svg viewBox="-12 -84 224 272" aria-hidden="true"><path d="M100 72V20" stroke="#0F3D47" stroke-width="7"/><rect x="22" y="56" width="156" height="124" rx="6" fill="#C99B78"/><rect x="34" y="98" width="88" height="58" rx="4" fill="#FBEBD3"/><rect x="134" y="100" width="34" height="80" rx="4" fill="#0F3D47"/><circle cx="141" cy="142" r="2.6" fill="#E0A458"/><g transform="translate(44 92) scale(0.36)"><ellipse cx="94" cy="172" rx="76" ry="9" fill="#C9A17F"/><ellipse cx="94" cy="168" rx="62" ry="7" fill="#FFFDF7"/><path d="M44 88h100v34c0 30-22 46-50 46s-50-16-50-46z" fill="#8C5A3C"/><ellipse cx="94" cy="88" rx="50" ry="12" fill="#F4EBDD"/><ellipse cx="94" cy="89" rx="42" ry="8" fill="#5A3421"/><path d="M94 95c-14-7-10-13-4-12 2 0 4 2 4 3 0-1 2-3 4-3 6-1 10 5-4 12z" fill="#F4EBDD"/><path d="M144 98q30-4 26 20t-34 22" fill="none" stroke="#8C5A3C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path class="m-steam" d="M74 66q-8-12 0-22t0-20M96 66q-8-12 0-22t0-20M118 66q-8-12 0-22t0-20" fill="none" stroke="#C9A17F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M16 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#8C5A3C"/><path d="M37 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#F4EBDD"/><path d="M58 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#8C5A3C"/><path d="M79 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#F4EBDD"/><path d="M100 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#8C5A3C"/><path d="M121 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#F4EBDD"/><path d="M142 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#8C5A3C"/><path d="M163 70h21v16a10.5 10.5 0 0 1-21 0z" fill="#F4EBDD"/><rect x="16" y="58" width="168" height="14" rx="4" fill="#8C5A3C"/><rect x="176" y="150" width="24" height="6" rx="2" fill="#8C5A3C"/><rect x="186" y="154" width="4" height="26" rx="1" fill="#8C5A3C"/><g class="m-heart fx"><path d="M78 118c-16-9-12-19-5-18 3 0 5 3 5 5 0-2 2-5 5-5 7-1 11 9-5 18z" fill="#E07A5F" stroke="#FFFDF7" stroke-width="2"/></g></svg><b>The Eatery</b><small>Cafe <span aria-hidden="true">→</span></small></a>
    <a href="diner-on-wheels/"><i class="lg lg-d"></i><svg viewBox="-12 -84 224 272" aria-hidden="true"><path d="M100 72V20" stroke="#0F3D47" stroke-width="7"/><g class="m-truck"><rect x="12" y="62" width="122" height="96" rx="10" fill="#D4A017"/><path d="M134 84h28q8 0 12 8l14 28v38h-54z" fill="#0F3D47"/><path d="M144 94h17l12 26h-29z" fill="#CFE3EA"/><rect x="26" y="82" width="82" height="38" rx="4" fill="#0F3D47"/><rect x="22" y="118" width="90" height="7" rx="2" fill="#FFFDF7"/><path d="M20.0 66h13.7v14a6.85 6.85 0 0 1-13.7 0z" fill="#E07A5F"/><path d="M33.7 66h13.7v14a6.85 6.85 0 0 1-13.7 0z" fill="#F4EBDD"/><path d="M47.4 66h13.7v14a6.85 6.85 0 0 1-13.7 0z" fill="#E07A5F"/><path d="M61.1 66h13.7v14a6.85 6.85 0 0 1-13.7 0z" fill="#F4EBDD"/><path d="M74.8 66h13.7v14a6.85 6.85 0 0 1-13.7 0z" fill="#E07A5F"/><path d="M88.5 66h13.7v14a6.85 6.85 0 0 1-13.7 0z" fill="#F4EBDD"/><path d="M102.2 66h13.7v14a6.85 6.85 0 0 1-13.7 0z" fill="#E07A5F"/><circle cx="50" cy="106" r="8" fill="#C98A5E"/><rect x="40" y="112" width="20" height="8" rx="3" fill="#FFFDF7"/><rect x="41" y="92" width="18" height="8" rx="4" fill="#FFFDF7"/><rect x="80" y="100" width="13" height="20" rx="3" fill="#E07A5F"/><rect x="81" y="105" width="11" height="5" rx="0" fill="#FFFDF7"/><rect x="94" y="100" width="13" height="20" rx="3" fill="#3D8B5A"/><rect x="95" y="105" width="11" height="5" rx="0" fill="#FFFDF7"/><rect x="8" y="152" width="182" height="9" rx="4" fill="#0F3D47"/><g class="m-wheel"><circle cx="48" cy="162" r="18" fill="#22333a"/><circle cx="48" cy="162" r="8" fill="#F4EBDD"/><path class="fx" d="M35 162h26M48 149v26" stroke="#F4EBDD" stroke-width="3"/></g><g class="m-wheel"><circle cx="152" cy="162" r="18" fill="#22333a"/><circle cx="152" cy="162" r="8" fill="#F4EBDD"/><path class="fx" d="M139 162h26M152 149v26" stroke="#F4EBDD" stroke-width="3"/></g><rect x="182" y="134" width="8" height="10" rx="2" fill="#E0A458"/><rect x="44" y="50" width="26" height="13" rx="3" fill="#0F3D47"/></g><g class="m-puff fx" fill="#FFFDF7"><circle cx="4" cy="154" r="5"/><circle cx="4" cy="154" r="5"/></g><path class="m-road fx" d="M-12 184H212" stroke="#F4EBDD" stroke-width="3" stroke-dasharray="16 16"/></svg><b>Diner on Wheels</b><small>Food truck <span aria-hidden="true">→</span></small></a></div></div></div>
-
- <div class="sheet">
-  <div class="band">
-   <div class="wrap story">
-    <div>
-     <p class="kick">Our story</p>
-     <h2>Pranav + Vedha = PraVed</h2>
-     <p style="margin:0">A family-founded company from Bengaluru and Kerala. We build simple, friendly services for the places where people work, live, play and eat.</p>
-    </div>
-    <ol class="steps">
-     <li><b style="color:#C9B6EA">1</b>Vedzo is open now, online</li>
-     <li><b style="color:#F0A792">2</b>Pick &amp; Go comes next in Bengaluru</li>
-     <li><b style="color:#E9C45A">3</b>Our other four worlds come after</li>
-    </ol>
-   </div>
-  </div>
- </div>
 
  <div class="hi">
   <div class="wrap">
