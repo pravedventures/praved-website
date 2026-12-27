@@ -166,15 +166,13 @@ main>section[data-view].on{display:block}
 .pan{background:var(--b);color:var(--on);border-radius:0 0 32px 32px;overflow:hidden}
 .pan .in{height:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.34fr);grid-template-rows:auto 1fr;gap:0 24px;padding:clamp(22px,2.6vw,32px) clamp(20px,3vw,40px) 0;border-bottom:10px solid #2F7048}
 .pan .tp{grid-column:1/-1}
-@media(min-width:701px){#p-v .in{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
 @media(min-width:1240px){.pan .hd{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:16px}.pan .hd .meta{margin:0;flex-wrap:nowrap;white-space:nowrap}.pan h2{white-space:nowrap}.pan .in{padding-top:28px}}
-.pan svg{pointer-events:none;align-self:end;display:block;width:100%;overflow:visible;background:radial-gradient(circle farthest-side at 50% 100%,#FBE8C6 99.6%,transparent)}
+.pan svg{pointer-events:none;align-self:end;display:block;width:100%;overflow:visible;background:radial-gradient(ellipse farthest-side at 50% 100%,#FBE8C6 99.6%,transparent)}
 .pan .tx{padding-bottom:26px}
 .pan .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.pan .pill{font-size:var(--t2)}
 .pan .pill.purple{background:var(--teal);color:var(--cream)}
-.pan h2{font-size:clamp(40px,4.6vw,66px);line-height:1.05;margin:0}
-.pan .tag{font-weight:800;font-size:clamp(20px,1.8vw,26px);margin:4px 0 8px}
-.pan p{font-size:clamp(20px,1.7vw,24px);line-height:1.5;margin:0 0 18px;color:inherit;text-wrap:pretty}
+.pan h2{font-size:clamp(28px,3vw,42px);line-height:1.12;margin:0}
+.pan p{font-size:clamp(19px,1.5vw,21px);line-height:1.5;margin:10px 0 18px;color:inherit;text-wrap:pretty}
 .pan h3{font:800 var(--t6) Nunito,sans-serif;margin:0 0 10px}
 .pan ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px;padding:0}
 .pan li{border:1.5px solid currentColor;border-radius:99px;padding:3px 12px;font-size:17px}
@@ -183,6 +181,16 @@ main>section[data-view].on{display:block}
 .vt{padding-top:clamp(24px,3vw,36px)}
 /* laptop: logos down the side, the chosen business beside them */
 @media(min-width:1101px){.vx{display:grid;grid-template-columns:312px minmax(0,1fr);align-items:stretch}.vl{display:flex;flex-direction:column;height:100%}.vh h1{font-size:46px;margin:0 0 4px}.vh .lede{display:none}.pk-hint{margin:0 0 12px;font-size:19px;white-space:nowrap}.pk{grid-template-columns:1fr;gap:8px;flex:1;scroll-margin-top:240px}.pk button{flex-direction:row;border-radius:18px 0 0 18px;padding:7px 12px;gap:14px;font-size:var(--t8);text-align:left;justify-content:flex-start}.pk .lg{width:66px;flex:none}#pans{display:grid;min-height:630px}.pan{border-radius:0 32px 32px 32px}.pan[hidden]{display:none}}
+/* a darker purple, so the shop roof shows against the purple card */
+#p-v svg [fill="#7B5EA7"]{fill:#5A3F87}
+/* the house's smoke drifts sideways here, so it stays off the text above */
+#pans .m-smoke circle{animation-name:smoke-low}
+@keyframes smoke-low{0%{transform:scale(.5);opacity:0}12%{opacity:.95}100%{transform:translate(36px,-3px) scale(1.5);opacity:0}}
+/* the picture is the main thing in the card; the name is not repeated, because it is on the logo button beside it */
+.pan svg{--e:clamp(20px,3vw,40px);width:calc(100% + var(--e));margin-right:calc(-1*var(--e))}
+@media(max-width:700px){.pan svg{width:100%;margin-right:0}}
+@media(min-width:701px){.pan .in{grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);gap:0 8px}}
+@media(min-width:1101px){.vh h1{font-size:42px}#p-v h2{font-size:clamp(28px,2.45vw,35px)}#p-v ul{gap:5px 7px;margin-bottom:16px}#p-v li{padding-block:2px}#p-v .tx{padding-bottom:18px}.pk button{font-size:21px}.pan h3,.pan .btn{font-size:19px}#pans{min-height:600px}}
 @media(min-width:901px) and (max-width:1100px){.vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}.vh h1{font-size:clamp(44px,5.2vw,72px);margin:0;white-space:nowrap}.vh .lede{margin:0;max-width:none;font-size:var(--t6);border-left:4px solid var(--gold);padding-left:24px}.pk-hint{margin:20px 0 10px}}
 
 /* contact: the form is a postcard to PraVed, with the six businesses below */
@@ -394,16 +402,15 @@ document.getElementById('pans').innerHTML=V.map((v,i)=>`
   <div class="tp">
    <div class="hd">
    <div class="meta"><span class="pill ${v.st==='Open now'?'purple':v.st==='Coming next'?'next':''}">${v.st}</span>${v.where?`<span class="pill">${v.where}</span>`:''}<span class="pill">${v.kind}</span></div>
-   <h2>${nameOf(v)}</h2></div>
-   <div class="tag">${v.tag}</div>
+   <h2>${v.tag}</h2></div>
    <p>${v.d}</p>
   </div>
   <div class="tx">
    <h3>${v.vz?'What we plan to add later':'What we plan to offer'}</h3>
    <ul>${v.plan.map(x=>`<li>${x}</li>`).join('')}</ul>
-   <a class="btn" href="${v.vz?'https://vedzo.praved.co.in/':v.url+'/'}">${v.vz?'Shop Vedzo':'Visit '+nameOf(v)} <span aria-hidden="true">→</span></a>
+   <a class="btn" href="${v.vz?'https://vedzo.praved.co.in/':v.url+'/'}">${v.vz?'Shop now':'Visit the page'} <span aria-hidden="true">→</span></a>
   </div>
-  ${shops[i].replace('-40 40 280 140','-34 46 268 134').replace('M18 180V70M182 180V70','M18 176V70M182 176V70')}
+  ${shops[i].replace('-40 40 280 140',({r:'-3 50 206 130',e:'14 50 190 130',d:'2 48 196 132'})[v.k]||'5 50 190 130').replace('M18 180V70M182 180V70','M18 176V70M182 176V70')}
  </div></article>`).join('');
 const tabs=[...document.querySelectorAll('#pk button')];
 function pick(k){
