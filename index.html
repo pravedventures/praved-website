@@ -97,7 +97,13 @@ main>section[data-view].on{display:block}
 .steps{flex:1 1 340px;list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .steps li{display:flex;gap:16px;align-items:center;background:var(--teal);color:var(--cream);border-radius:20px;padding:18px 22px;font-size:18px}
 .steps b{font-family:var(--head);font-size:28px}
-.hello{background:var(--teal);color:var(--cream)}.hello .lede{color:#d6e1de}
+/* say hello: each card opens the contact form with its topic already chosen */
+.hi{padding:0 max(4vw,16px) clamp(48px,6vw,84px);background:var(--cream)}.hi h2{margin:0}.hi .lede{margin:10px 0 26px}
+.rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.rs a{background:var(--b);color:var(--on);text-decoration:none;border-radius:28px;padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;align-items:flex-start}
+.rs h3{font-size:clamp(24px,2.5vw,32px);margin:0 0 8px}.rs p{margin:0 0 22px;color:inherit;font-size:18px}
+.rs .go{margin-top:auto;background:var(--cream);color:var(--teal);font-weight:800;border-radius:99px;padding:11px 20px}
+@media(max-width:760px){.rs{grid-template-columns:minmax(0,1fr)}}
 
 /* about: a note from the founders, with a card for each of them */
 .pg{width:min(1240px,100% - 2*max(4vw,16px));margin:0 auto;padding-block:clamp(48px,7vw,96px)}
@@ -245,13 +251,14 @@ footer .legal{grid-column:1/-1;border-top:1px solid #245c68;padding-top:16px;fon
   </div>
  </div>
 
- <div class="band center hello">
+ <div class="hi">
   <div class="wrap">
    <h2>Say hello</h2>
-   <p class="lede">A question, a partnership or an idea? We'd love to hear from you.</p>
-   <div class="row" style="justify-content:center;margin-top:28px">
-    <a class="btn gold" href="mailto:info@praved.co.in">info@praved.co.in</a>
-    <a class="btn white" href="#contact">Send a message</a>
+   <p class="lede">What would you like to talk about?</p>
+   <div class="rs">
+    <a href="#contact" data-int="Partnership" style="--b:#B04C34;--on:#fff"><h3>Work with us</h3><p>Partner with PraVed, or supply products and services.</p><span class="go">Write to us <b aria-hidden="true">→</b></span></a>
+    <a href="#contact" data-int="A space or property to offer" style="--b:#3F6296;--on:#fff"><h3>Offer a space</h3><p>A shop, a building or some land that could suit one of our businesses.</p><span class="go">Write to us <b aria-hidden="true">→</b></span></a>
+    <a href="#contact" data-int="Something else" style="--b:#2F7048;--on:#fff"><h3>Ask us anything</h3><p>A question, an idea or just a hello.</p><span class="go">Write to us <b aria-hidden="true">→</b></span></a>
    </div>
   </div>
  </div>
@@ -462,6 +469,7 @@ f.addEventListener('submit',e=>{
  $('out').scrollIntoView({behavior:'smooth',block:'nearest'});
  if(!PHONE)location.href=$('go-mail').href;
 });
+document.querySelectorAll('[data-int]').forEach(e=>e.addEventListener('click',()=>{$('f-int').value=e.dataset.int;$('f-int').dispatchEvent(new Event('change'))}));
 $('f-int').addEventListener('change',()=>$('out').classList.remove('on'));
 $('copy').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(text);$('copied').textContent='Copied. Paste it into an email to info@praved.co.in.'}
