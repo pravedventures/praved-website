@@ -178,31 +178,14 @@ main>section[data-view].on{display:block}
 @media(min-width:1101px){.vx{display:grid;grid-template-columns:312px minmax(0,1fr);align-items:stretch}.vl{display:flex;flex-direction:column;height:100%}.vh h1{font-size:46px;margin:0 0 4px}.vh .lede{display:none}.pk-hint{margin:0 0 12px;font-size:19px;white-space:nowrap}.pk{grid-template-columns:1fr;gap:8px;flex:1;scroll-margin-top:240px}.pk button{flex-direction:row;border-radius:18px 0 0 18px;padding:7px 12px;gap:14px;font-size:var(--t8);text-align:left;justify-content:flex-start}.pk .lg{width:66px;flex:none}#pans{display:grid;min-height:630px}.pan{border-radius:0 32px 32px 32px}.pan[hidden]{display:none}}
 @media(min-width:901px) and (max-width:1100px){.vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}.vh h1{font-size:clamp(44px,5.2vw,72px);margin:0;white-space:nowrap}.vh .lede{margin:0;max-width:none;font-size:var(--t6);border-left:4px solid var(--gold);padding-left:24px}.pk-hint{margin:20px 0 10px}}
 
-/* contact */
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+/* contact: the form is a postcard to PraVed, with the six businesses below */
 form{background:var(--teal);color:var(--cream);border-radius:32px;padding:clamp(20px,3vw,36px);margin-top:28px;box-shadow:var(--shadow)}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media(max-width:560px){.grid2{grid-template-columns:minmax(0,1fr)}}
 label{display:block;font-weight:700;font-size:var(--t3);margin-bottom:14px}
 .grid2{margin-bottom:14px}.grid2 label{margin-bottom:0}
-.contact .top,.biz{grid-column:1/-1}
-.contact{padding-top:clamp(24px,3vw,44px)}
-@media(min-width:901px){.contact .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}.contact .top h1{font-size:clamp(44px,4.8vw,68px);margin:0}.contact .top .lede{margin:0;max-width:none;border-left:4px solid var(--gold);padding-left:24px}}
-.contact form{margin-top:0}.contact .direct{margin-top:0}
-.biz h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 4px}.biz p{margin:0 0 16px;color:var(--soft)}
-.biz ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.biz a{height:100%;background:var(--teal);color:var(--cream);border-radius:22px;padding:16px 8px;text-align:center;text-decoration:none}
-.biz a:hover{transform:translateY(-2px)}
 .go{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--gold);color:var(--teal);font-weight:800;font-size:var(--t3);line-height:1.2;border-radius:999px;padding:10px 18px}
-.biz a{display:flex;flex-direction:column;align-items:center}.biz b{margin-bottom:2px}.biz .go{margin-top:auto;padding:8px 14px;font-size:var(--t2)}.biz small{margin-bottom:12px}
-.direct a:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
-.direct .go{grid-column:2;grid-row:1/3;padding:8px 14px;font-size:var(--t2)}.direct .c-mail .go{background:var(--teal);color:var(--cream)}
 a:hover .go{text-decoration:underline}
-.biz .bl{display:block;width:72px;height:72px;margin:0 auto 10px;border-radius:50%;background-size:cover;background-position:center}
-.biz b{display:block;font-size:var(--t4);line-height:1.25}.biz small{display:block;margin-top:2px;color:#c9d6d4;font-size:var(--t2)}
-@media(max-width:860px){.biz ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:460px){.biz ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 input,select,textarea{display:block;width:100%;margin-top:6px;font:var(--t4) Nunito,sans-serif;color:var(--ink);background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px}
 input:focus,select:focus,textarea:focus{border-color:var(--v);outline:none}
 textarea{min-height:120px;resize:vertical}
@@ -211,12 +194,14 @@ textarea{min-height:120px;resize:vertical}
 #out{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
 #out.on{display:block}
 #out pre{white-space:pre-wrap;font:var(--t2)/1.5 Nunito,sans-serif;background:var(--bg);border-radius:14px;padding:14px;margin:0 0 14px;border:1px solid var(--line)}
-.direct{display:grid;gap:12px;margin-top:8px}
-.direct a,.direct div{display:block;background:var(--teal);color:var(--cream);border-radius:22px;padding:18px 20px;text-decoration:none}
-.direct a:hover{transform:translateY(-2px)}
-.direct small{display:block;color:#c9d6d4;font-size:var(--t2)}
-.direct b{font-size:var(--t6);overflow-wrap:anywhere}
-.direct .c-mail{background:var(--gold);color:var(--teal)}.direct .c-mail small{color:var(--teal)}
+.contact{width:min(1240px,100% - 2*max(4vw,16px));margin:0 auto;padding-block:clamp(26px,3vw,40px) clamp(20px,3vw,40px)}.contact h1{margin:0;font-size:clamp(36px,4.6vw,62px);line-height:1.05}.contact h2{margin:0;font-size:clamp(24px,2.3vw,32px)}.contact label{margin-top:0}.contact .grid2{gap:14px 16px;margin:14px 0}.contact textarea{min-height:96px;height:96px}.contact .sd{display:flex;gap:18px;align-items:center;margin-top:16px}.contact .sd .btn{flex:none}.contact .hint{margin:0;line-height:1.45}
+.bz{list-style:none;margin:0;padding:0;display:grid;gap:12px}.bz a{display:flex;color:var(--on);background:var(--b);border-radius:22px;text-decoration:none;height:100%;box-sizing:border-box}.bz .bl{flex:none;border-radius:50%;background-color:var(--teal);background-size:100% 100%;background-position:50% 50%;background-repeat:no-repeat;box-shadow:0 0 0 3px var(--cream)}.bz b{display:block;font-size:var(--t6);line-height:1.2}.bz small{display:block;font-size:var(--t3);margin-top:3px;color:inherit;opacity:1}.bz .go{background:#FBF3E3;color:#0F3D47}.ab{margin:clamp(28px,3.4vw,48px) 0 18px}.ab p{font-size:var(--t5);margin-top:4px}
+.bz{grid-template-columns:repeat(6,minmax(0,1fr))}.bz a{flex-direction:column;align-items:center;text-align:center;padding:20px 10px 18px;gap:12px}.bz .bl{width:74px;height:74px}.bz .go{margin-top:auto}
+@media(max-width:1000px){.bz{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.bz{grid-template-columns:1fr 1fr}.bz b{white-space:normal}.contact .sd{flex-direction:column;align-items:stretch;gap:12px}}
+.card{background:#FBF3E3;border-radius:18px;padding:clamp(20px,2vw,28px) clamp(20px,2.6vw,38px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:0;box-shadow:0 10px 30px #0F3D4722;border:10px solid;border-image:repeating-linear-gradient(135deg,#B04C34 0 22px,#FBF3E3 22px 34px,#3F6296 34px 56px,#FBF3E3 56px 68px) 10}.card form{margin:0;box-shadow:none;background:none;color:var(--ink);padding:0 clamp(20px,3vw,44px) 0 0;border-radius:0}.card form .hint{color:var(--soft)}.card .btn.gold{background:var(--teal);color:var(--cream)}.card h1{margin-bottom:12px;font-size:clamp(34px,3.8vw,54px)}.card .to{border-left:2px solid #CDB98F;padding-left:clamp(20px,3vw,44px);display:flex;flex-direction:column}.card .st{align-self:flex-end;width:138px;padding:10px;background:#0F3D47;outline:7px dotted #FBF3E3;outline-offset:-4px;box-sizing:border-box}.card .st i{display:block;width:100%;aspect-ratio:1;border-radius:0}.card .ad{margin:auto 0;font-size:var(--t5)}.card .ad span{display:block;border-bottom:2px solid #CDB98F;padding:9px 0 7px;line-height:1.35}.card .ad span:first-child{font:600 clamp(22px,2vw,28px) var(--head)}.card .di a{font-weight:800;color:inherit;font-size:var(--t7)}.card .di a:not([hidden])+a:not([hidden]){margin-left:18px}
+@media(max-width:900px){.card{grid-template-columns:minmax(0,1fr)}.card form{padding:0}.card .to{border-left:0;border-top:2px solid #CDB98F;padding:20px 0 0;margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:14px}.card .st{width:92px;padding:7px;grid-area:1/2;align-self:start}.card .ad{grid-area:1/1;margin:0}.card .di{grid-column:1/3}}
+.contact .ab p{margin-bottom:0}.card .ad span{word-spacing:.1em}.card input:focus,.card select:focus,.card textarea:focus{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}.card .btn.ghost{border-color:var(--teal);color:var(--teal)}.card .err{color:#A3321B;margin:12px 0 0}.bz a{transition:transform .2s}.bz a:hover{transform:translateY(-2px)}
 
 /* footer */
 footer{background:var(--teal);color:#d6e1de}footer ul{list-style:none;margin:0;padding:0}footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--gold)}
@@ -311,19 +296,10 @@ footer{padding:24px 0 22px;border-top:10px solid #2F7048}.f1{display:flex;align-
 
 <!-- CONTACT -->
 <section data-view="contact">
- <div class="contact band">
-  <div class="wrap">
-   <div class="top">
-    <h1>Get in touch with PraVed</h1>
-    <p class="lede">Partnerships, supplies, spaces to offer, or anything about PraVed as a whole. Send us a message and we will get back to you.</p>
-   </div>
-   <div class="biz" role="group" aria-labelledby="biz-h">
-    <h2 id="biz-h">Asking about one of our businesses?</h2>
-    <p>Tap a business to open its own page.</p>
-    <ul><li><a href="pick-and-go/#ask"><span class="bl lg-p" aria-hidden="true"></span><b>Pick &amp; Go</b><small>Get a machine</small><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li><li><a href="rally-turf/#ask"><span class="bl lg-r" aria-hidden="true"></span><b>Rally Turf</b><small>Play and events</small><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li><li><a href="a-nest/#ask"><span class="bl lg-a" aria-hidden="true"></span><b>A Nest</b><small>Homes and stays</small><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li><li><a href="https://vedzo.praved.co.in/"><span class="bl lg-vz" aria-hidden="true"></span><b>Vedzo</b><small>Gifts and orders</small><span class="go">Shop now <span aria-hidden="true">→</span></span></a></li><li><a href="the-eatery/#ask"><span class="bl lg-e" aria-hidden="true"></span><b>The Eatery</b><small>Food and catering</small><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li><li><a href="diner-on-wheels/#ask"><span class="bl lg-d" aria-hidden="true"></span><b>Diner on Wheels</b><small>Book a stop</small><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li></ul>
-   </div>
-   <div>
-    <form id="enq" novalidate>
+ <div class="contact">
+  <div class="card">
+   <form id="enq" novalidate>
+     <h1>Write to us</h1>
      <label for="f-int">What is it about?<select id="f-int" name="interest"><option>Partnership</option><option>Supplying products or services</option><option>A space or property to offer</option><option>Press or media</option><option>Something else</option></select></label>
      <div class="grid2">
       <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
@@ -332,10 +308,8 @@ footer{padding:24px 0 22px;border-top:10px solid #2F7048}.f1{display:flex;align-
       <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
      </div>
      <label for="f-msg">Your message<textarea id="f-msg" name="msg" placeholder="Tell us a little more"></textarea></label>
-     <p class="hint">Add a phone number or an email so we can reply.</p>
      <div class="err" id="err" role="alert"></div>
-     <button class="btn gold" type="submit">Write the email</button>
-     <p class="hint" style="margin:12px 0 0">This opens your email app with the message filled in. Nothing is sent until you press send.</p>
+     <div class="sd"><button class="btn gold" type="submit">Write the email</button><p class="hint">Add a phone or email so we can reply. Your email app opens with the message filled in, and you press send.</p></div>
      <div id="out" aria-live="polite">
       <p><strong>Your message is ready.</strong> If your email app did not open, copy the text and send it to info@praved.co.in.</p>
       <pre id="msg"></pre>
@@ -346,16 +320,22 @@ footer{padding:24px 0 22px;border-top:10px solid #2F7048}.f1{display:flex;align-
       </div>
       <p class="hint" id="copied" style="margin-top:10px"></p>
      </div>
-    </form>
+   </form>
+   <div class="to">
+    <div class="st" aria-hidden="true"><i class="lg lg-v"></i></div>
+    <div class="ad"><span>PraVed Ventures Private Limited</span><span>Door No. 1297/2, Ground Floor (Shop), Ward No. 29</span><span>Kizhuthally, Thazhe Chovva P.O., Elayavoor</span><span>Kannur, Kerala – 670018</span></div>
+    <div class="di"><a href="mailto:info@praved.co.in">info@praved.co.in <span aria-hidden="true">→</span></a><a id="ph-card" href="#" hidden><b class="ph-txt"></b></a></div>
    </div>
-   <aside class="direct">
-    <a id="ph-card" href="#" hidden><small>Phone and WhatsApp</small><b class="ph-txt"></b></a>
-    <a class="c-mail" href="mailto:info@praved.co.in"><small>Email</small><b>info@praved.co.in</b><span class="go">Write <span aria-hidden="true">→</span></span></a>
-    <a href="https://www.instagram.com/praved_ventures/"><small>Instagram</small><b>@praved_ventures</b><span class="go">Open <span aria-hidden="true">→</span></span></a>
-    <a href="https://www.youtube.com/@pravedventures"><small>YouTube</small><b>@pravedventures</b><span class="go">Open <span aria-hidden="true">→</span></span></a>
-    <div><small>Registered office</small><b>PraVed Ventures Private Limited</b><br>Door No. 1297/2, Ground Floor (Shop), Ward No. 29, Kizhuthally, Thazhe Chovva P.O., Elayavoor, Kannur, Kerala – 670018</div>
-   </aside>
   </div>
+  <div class="ab"><h2 id="biz-h">Asking about one of our businesses?</h2><p>Tap it to open its own page.</p></div>
+  <ul class="bz" aria-labelledby="biz-h">
+    <li><a href="pick-and-go/#ask" style="--b:#B04C34;--on:#fff"><span class="bl lg-p" aria-hidden="true"></span><span class="bt"><b>Pick &amp; Go</b><small>Get a machine</small></span><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li>
+    <li><a href="rally-turf/#ask" style="--b:#2F7048;--on:#fff"><span class="bl lg-r" aria-hidden="true"></span><span class="bt"><b>Rally Turf</b><small>Play and events</small></span><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li>
+    <li><a href="a-nest/#ask" style="--b:#3F6296;--on:#fff"><span class="bl lg-a" aria-hidden="true"></span><span class="bt"><b>A Nest</b><small>Homes and stays</small></span><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li>
+    <li><a href="https://vedzo.praved.co.in/" style="--b:#7B5EA7;--on:#fff"><span class="bl lg-vz" aria-hidden="true"></span><span class="bt"><b>Vedzo</b><small>Gifts and orders</small></span><span class="go">Shop now <span aria-hidden="true">→</span></span></a></li>
+    <li><a href="the-eatery/#ask" style="--b:#855338;--on:#fff"><span class="bl lg-e" aria-hidden="true"></span><span class="bt"><b>The Eatery</b><small>Food and catering</small></span><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li>
+    <li><a href="diner-on-wheels/#ask" style="--b:#D4A017;--on:#0F3D47"><span class="bl lg-d" aria-hidden="true"></span><span class="bt"><b>Diner on Wheels</b><small>Book a stop</small></span><span class="go">Ask us <span aria-hidden="true">→</span></span></a></li>
+   </ul>
  </div>
 </section>
 </main>
