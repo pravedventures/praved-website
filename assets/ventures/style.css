@@ -46,6 +46,9 @@ header .btn{min-height:48px;padding:0 20px;font-size:var(--t4)}
 /* the shop from the home page street, standing on the ground and moving */
 .hero{padding-bottom:12px;background:linear-gradient(var(--hero) calc(100% - 12px),#3D8B5A 0)}
 .live svg{pointer-events:none;display:block;width:100%;max-width:600px;margin:0 auto;overflow:visible;background:radial-gradient(circle farthest-side at 50% 100%,#FBE8C6 99.6%,transparent)}
+/* the shop fills its side of the banner, so no empty space is left above it */
+.hero .live svg{background:radial-gradient(ellipse farthest-side at 50% 100%,#FBE8C6 99.6%,transparent)}
+@media(min-width:901px){.hero .w{padding-top:26px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.hero .txt{padding-bottom:26px}.hero .live svg{max-width:none}.hero h1{font-size:clamp(38px,4.9vw,66px)}}
 
 .trust{background:var(--deep);color:var(--cream)}
 .trust ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;list-style:none;margin:0 auto;padding-block:26px}
@@ -114,7 +117,7 @@ footer .wm b{color:var(--cream)}
  .hero .txt{padding-bottom:0}
  .trust ul,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .family .w{grid-template-columns:minmax(0,1fr);justify-items:start}
- .hero .w{gap:52px}.live svg{max-width:460px}
+ .hero .w{gap:24px;padding-top:26px}.hero .live{clip-path:inset(-18px -60px -40px)}.live svg{max-width:460px}
 }
 @media(max-width:800px){
  .card{grid-template-columns:minmax(0,1fr)}form{padding-right:0}

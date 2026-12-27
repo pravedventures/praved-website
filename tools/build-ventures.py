@@ -135,7 +135,7 @@ def page(s):
   <p>{e(S['lede'])}</p>
   <div class="row"><a class="btn cta" href="#ask">{e(S['btn'])}</a><a class="btn ghost" href="#offer">See what we plan</a></div>
  </div>
- <div class="live"><svg viewBox="-40 40 280 140" aria-hidden="true">{SHOPS[S['k']]}</svg></div>
+ <div class="live"><svg viewBox="-18 38 236 142" aria-hidden="true">{SHOPS[S['k']]}</svg></div>
 </div></div>
 
 <div class="trust"><ul class="w">{''.join(f'<li><b>{e(a)}</b>{e(b)}</li>' for a,b in S['trust'])}</ul></div>
