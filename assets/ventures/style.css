@@ -40,10 +40,9 @@ header .btn{min-height:48px;padding:0 20px;font-size:16px}
 .hero h1{font-size:clamp(38px,4.7vw,60px);line-height:1.02;margin-bottom:18px}
 .hero .txt>p:not(.pill){font-size:clamp(18px,1.8vw,21px);max-width:38ch;margin:0 0 28px}
 .hero .row{display:flex;flex-wrap:wrap;gap:12px}
-.shelf{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:clamp(8px,1.4vw,18px);align-items:end}
-.shelf div{display:flex;align-items:flex-end;background:var(--photo);border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:3/4}
-.shelf .mid{border:solid var(--cta);border-width:6px 6px 0}
-.shelf svg{width:92%;margin:0 auto}
+/* the shop from the home page street, standing on the ground and moving */
+.hero{padding-bottom:12px;background:linear-gradient(var(--hero) calc(100% - 12px),#3D8B5A 0)}
+.live svg{pointer-events:none;display:block;width:100%;max-width:600px;margin:0 auto;overflow:visible;background:radial-gradient(circle farthest-side at 50% 100%,#FBE8C6 99.6%,transparent)}
 
 .trust{background:var(--deep);color:var(--cream)}
 .trust ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;list-style:none;margin:0 auto;padding-block:26px}
@@ -85,13 +84,17 @@ form .err{color:#a3261c;font-weight:700}form .err:empty{display:none}
 .family h3{font-size:26px}
 .family p{margin:0;color:var(--mute)}
 
-footer{background:var(--teal);color:#d6e1de;padding-block:44px 30px;font-size:15px}
-footer .w{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:28px}
-footer h4{color:var(--cream);font:600 17px var(--head);margin:0 0 10px}
+.ground{background:var(--cream);padding-top:clamp(24px,4vw,48px)}
+.ground img{width:100%;height:auto}
+footer{background:var(--teal);color:#d6e1de;padding:24px 0 22px;border-top:10px solid #2F7048}
+footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--gold)}
 footer ul{list-style:none;margin:0;padding:0}
-footer a{color:inherit;text-decoration:none}footer li a{display:inline-block;padding:5px 0}footer a:hover{color:var(--gold)}
-footer .badge{width:92px;height:92px}
-footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.18);padding-top:18px;font-size:14px}
+footer .wm b{color:var(--cream)}
+.f1{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px 28px}
+.fn{display:flex;flex-wrap:wrap;gap:4px 22px}.fn a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.sc{display:flex;flex-wrap:wrap;gap:10px}.sc a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border-radius:99px;background:#1B505C;color:var(--cream);font-weight:700}.sc a:hover{background:var(--gold);color:var(--teal)}
+.sc svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 24px;border-top:1px solid #245c68;margin-top:22px;padding-top:14px;font-size:14px}
 
 @media(max-width:900px){
  header .w{flex-wrap:wrap;padding-block:10px 8px;min-height:0}
@@ -102,7 +105,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.18);paddin
  .hero .txt{padding-bottom:0}
  .trust ul,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .family .w{grid-template-columns:minmax(0,1fr);justify-items:start}
- footer .w{grid-template-columns:1fr 1fr}
+ .hero .w{gap:52px}.live svg{max-width:460px}
 }
 @media(max-width:560px){
  body{font-size:16px}
