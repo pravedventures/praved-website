@@ -188,8 +188,8 @@ main>section[data-view].on{display:block}
 @keyframes smoke-low{0%{transform:scale(.5);opacity:0}12%{opacity:.95}100%{transform:translate(36px,-3px) scale(1.5);opacity:0}}
 /* the picture is the main thing in the card; the name is not repeated, because it is on the logo button beside it */
 .pan svg{--e:clamp(20px,3vw,40px);width:calc(100% + var(--e));margin-right:calc(-1*var(--e))}
-@media(max-width:700px){.pan svg{width:calc(100% + 2*var(--e));margin-left:calc(-1*var(--e))}}
-@media(min-width:701px){.pan .in{grid-template-columns:minmax(0,272px) minmax(0,1fr);gap:0 8px}}
+@media(max-width:700px){.pan svg{width:100%;margin-right:0}}
+@media(min-width:701px){.pan .in{grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);gap:0 8px}}
 @media(min-width:1101px){.vh h1{font-size:42px}#p-v h2{font-size:clamp(28px,2.45vw,35px)}#p-v ul{gap:5px 7px;margin-bottom:16px}#p-v li{padding-block:2px}#p-v .tx{padding-bottom:18px}.pk button{font-size:21px}.pan h3,.pan .btn{font-size:19px}#pans{min-height:600px}}
 @media(min-width:901px) and (max-width:1100px){.vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}.vh h1{font-size:clamp(44px,5.2vw,72px);margin:0;white-space:nowrap}.vh .lede{margin:0;max-width:none;font-size:var(--t6);border-left:4px solid var(--gold);padding-left:24px}.pk-hint{margin:20px 0 10px}}
 
