@@ -173,7 +173,7 @@ def page(s):
 
 <section class="family"><div class="w">
  <a href="../"><img src="{A}praved-dark.svg" alt="PraVed Ventures"></a>
- <div><h3>{n} is the {S['k'].upper()} in PraVed</h3><p>{n} is one of six businesses from PraVed Ventures. One name. Many worlds.</p></div>
+ <div><h3>{n} is the {S['k'].upper()} in PraVed</h3><p>{n} is one of six businesses from PraVed Ventures.</p></div>
  <a class="btn ghost" href="../#ventures">See all six businesses</a>
 </div></section>
 </main>
@@ -185,7 +185,7 @@ def page(s):
   <ul class="fn"><li><a href="#offer">What we plan</a></li><li><a href="#how">How it works</a></li><li><a href="#ask">Contact</a></li></ul>
   <ul class="sc"><li><a href="mailto:info@praved.co.in">{icon('m')}info@praved.co.in</a></li><li><a href="https://www.instagram.com/praved_ventures/">{icon('i')}Instagram</a></li><li><a href="https://www.youtube.com/@pravedventures">{icon('y')}YouTube</a></li></ul>
  </div>
- <div class="fl"><span>© 2026 PraVed Ventures · {n} is a brand of PraVed Ventures.</span><span>One name. Many worlds.</span></div>
+ <div class="fl"><span>© 2026 PraVed Ventures</span><span>{e(S['tag'])}</span></div>
 </div></footer>
 <script src="{A}enquiry.js?v={VER}"></script>
 </body>
