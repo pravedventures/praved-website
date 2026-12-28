@@ -263,7 +263,7 @@ if len(sys.argv) > 1:
         write(os.path.join(d, '.nojekyll'), '')
         write(os.path.join(d, 'robots.txt'), f'User-agent: *\nAllow: /\nSitemap: https://{host}/sitemap.xml\n')
         write(os.path.join(d, 'sitemap.xml'), f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://{host}/</loc></url>\n</urlset>\n')
-        write(os.path.join(d, 'README.md'), f"# {s['name']} by PraVed\n\nThe website at https://{host}\n\nThese files are written by `tools/build-ventures.py` in the `praved-website` repository. Change the text there, build again, and copy the result here.\n")
+        write(os.path.join(d, 'README.md'), f"# {s['name']} by PraVed\n\nThe website at https://{host}\n\nThese files are written by `tools/build-ventures.py` in the `praved-website` repository. Change the text there, build again, and copy the result here.\n\nThe address comes from the `CNAME` file and a CNAME record at GoDaddy. Enforce HTTPS is set in Settings, Pages.\n")
         for n in ('style.css', 'moving.css', 'street.svg', 'enquiry.js', 'praved-light.svg', 'praved-dark.svg', f"logo-{s['k']}.webp"):
             os.makedirs(os.path.join(d, 'assets'), exist_ok=True)
             shutil.copy(os.path.join(ROOT, 'assets/ventures', n), os.path.join(d, 'assets', n))
