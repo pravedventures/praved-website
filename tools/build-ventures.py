@@ -24,8 +24,12 @@ with open(os.path.join(ROOT, 'assets/ventures/moving.css'), 'w', encoding='utf-8
 # All six in one picture, moving, for the top of the footer. The extra space above is for the chimney smoke. The Vedzo shop uses a copy (img/street.svg).
 with open(os.path.join(ROOT, 'assets/ventures/street.svg'), 'w', encoding='utf-8') as f:
     f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -44 1644 178"><style>' + MOVE.strip().replace('.live ', '') + '</style>' + ''.join(f'<g transform="translate({i*284+12} -46)">{x}</g>' for i, x in enumerate(SHOPS.values())) + '</svg>\n')
-ICONS = {'m': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>', 'i': '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/>', 'y': '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.3 9.3l4.6 2.7-4.6 2.7z" fill="currentColor"/>'}
+ICONS = {'p': '<path d="M6.5 3.5h3l1.5 4-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>', 'm': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>', 'i': '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/>', 'y': '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.3 9.3l4.6 2.7-4.6 2.7z" fill="currentColor"/>'}
 def icon(k): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>'
+
+# Company phone number, the same for every business: digits with country code
+PHONE = '919035444964'
+PHONE_TEXT = f'+{PHONE[:2]} {PHONE[2:7]} {PHONE[7:]}'
 
 SITES = [
 dict(slug='pick-and-go', mail='pickandgo@praved.co.in', k='p', name='Pick & Go', tag='Tap. Pick. Go.', status='Coming next, in Bengaluru',
@@ -175,7 +179,7 @@ def page(s, own=False):
  </form>
  <div class="to">
   <div class="st" aria-hidden="true"><img src="{A}logo-{S['k']}.webp" alt="" width="320" height="320"></div>
-  <div class="ad"><b>{n}</b><span>by PraVed Ventures</span><a href="mailto:{S['mail']}">{S['mail']} <span aria-hidden="true">→</span></a></div>
+  <div class="ad"><b>{n}</b><span>by PraVed Ventures</span><a href="mailto:{S['mail']}">{S['mail']} <span aria-hidden="true">→</span></a><a href="tel:+{PHONE}">{PHONE_TEXT} <span aria-hidden="true">→</span></a></div>
   <div class="live"><svg viewBox="-40 40 280 140" aria-hidden="true">{SHOPS[S['k']]}</svg></div>
  </div>
 </div></div></section>
@@ -192,7 +196,7 @@ def page(s, own=False):
  <div class="f1">
   <a class="logo" href="#main" aria-label="{full}"><img src="{A}logo-{S['k']}.webp" alt="" width="320" height="320"><span class="wm"><b>{n}</b><small>BY PRAVED</small></span></a>
   <ul class="fn"><li><a href="#offer">What we plan</a></li><li><a href="#how">How it works</a></li><li><a href="#ask">Contact</a></li></ul>
-  <ul class="sc"><li><a href="mailto:{S['mail']}">{icon('m')}{S['mail']}</a></li><li><a href="https://www.instagram.com/praved_ventures/">{icon('i')}Instagram</a></li><li><a href="https://www.youtube.com/@pravedventures">{icon('y')}YouTube</a></li></ul>
+  <ul class="sc"><li><a href="tel:+{PHONE}">{icon('p')}{PHONE_TEXT}</a></li><li><a href="mailto:{S['mail']}">{icon('m')}{S['mail']}</a></li><li><a href="https://www.instagram.com/praved_ventures/">{icon('i')}Instagram</a></li><li><a href="https://www.youtube.com/@pravedventures">{icon('y')}YouTube</a></li></ul>
  </div>
  <div class="fl"><span>© 2026 PraVed Ventures</span><span>{e(S['tag'])}</span></div>
 </div></footer>
@@ -263,7 +267,7 @@ if len(sys.argv) > 1:
         write(os.path.join(d, '.nojekyll'), '')
         write(os.path.join(d, 'robots.txt'), f'User-agent: *\nAllow: /\nSitemap: https://{host}/sitemap.xml\n')
         write(os.path.join(d, 'sitemap.xml'), f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://{host}/</loc></url>\n</urlset>\n')
-        write(os.path.join(d, 'README.md'), f"# {s['name']} by PraVed\n\nThe website at https://{host}\n\nThese files are written by `tools/build-ventures.py` in the `praved-website` repository. Change the text there, build again, and copy the result here.\n")
+        write(os.path.join(d, 'README.md'), f"# {s['name']} by PraVed\n\nThe website at https://{host}\n\nThese files are written by `tools/build-ventures.py` in the `praved-website` repository. Change the text there, build again, and copy the result here.\n\nThe address comes from the `CNAME` file and a CNAME record at GoDaddy. Enforce HTTPS is set in Settings, Pages.\n")
         for n in ('style.css', 'moving.css', 'street.svg', 'enquiry.js', 'praved-light.svg', 'praved-dark.svg', f"logo-{s['k']}.webp"):
             os.makedirs(os.path.join(d, 'assets'), exist_ok=True)
             shutil.copy(os.path.join(ROOT, 'assets/ventures', n), os.path.join(d, 'assets', n))
