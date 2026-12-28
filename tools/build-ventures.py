@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Builds the five venture pages (pick-and-go/, rally-turf/, a-nest/, the-eatery/, diner-on-wheels/).
-Edit the text below, then run:  python3 tools/build-ventures.py"""
-import hashlib, html, os, sys
+Edit the text below, then run:  python3 tools/build-ventures.py
+
+Each business also has its own website, in its own repository: pickandgo, rallyturf, anest, eatery and
+diner (.praved.co.in). To build those five, give a folder that holds the five repositories:
+    python3 tools/build-ventures.py /path/to/folder
+A business listed in MOVED lives at its own address, and its old folder here only leads there."""
+import hashlib, html, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from art import svg
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -85,11 +90,15 @@ def version():
 
 VER = version()
 
-def page(s):
+# Businesses whose own address is open (slugs). Their folder on praved.co.in then only leads to it.
+MOVED = ['pick-and-go', 'rally-turf', 'a-nest', 'the-eatery', 'diner-on-wheels']
+sub = lambda s: s['mail'].split('@')[0]
+
+def page(s, own=False):
     n, S = e(s['name']), s
     full = n + ' by PraVed'
-    url = f"https://praved.co.in/{S['slug']}/"
-    A = '../assets/ventures/'
+    url = f"https://{sub(s)}.praved.co.in/" if own else f"https://praved.co.in/{S['slug']}/"
+    A, UP = ('assets/', 'https://praved.co.in/') if own else ('../assets/ventures/', '../')
     # Always in the order of the letters in PraVed
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -118,7 +127,7 @@ def page(s):
 <body style="--v:{S['v']};--hero:{S['hero']};--deep:{S['deep']};--tint:{S['tint']};--soft:{S['soft']};--on:{S['on']};--cta:{S['cta']};--on-cta:{S['oncta']}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="fam-bar"><div class="w">
- <a href="../"><img src="{A}praved-light.svg" alt="">A PraVed Ventures brand · Visit praved.co.in</a>
+ <a href="{UP}"><img src="{A}praved-light.svg" alt="">A PraVed Ventures brand · Visit praved.co.in</a>
  <span>{e(S['tag'])}</span>
 </div></div>
 <header><div class="w">
@@ -172,9 +181,9 @@ def page(s):
 </div></div></section>
 
 <section class="family"><div class="w">
- <a href="../"><img src="{A}praved-dark.svg" alt="PraVed Ventures"></a>
+ <a href="{UP}"><img src="{A}praved-dark.svg" alt="PraVed Ventures"></a>
  <div><h3>{n} is the {S['k'].upper()} in PraVed</h3><p>{n} is one of six businesses from PraVed Ventures.</p></div>
- <a class="btn ghost" href="../#ventures">See all six businesses</a>
+ <a class="btn ghost" href="{UP}#ventures">See all six businesses</a>
 </div></section>
 </main>
 
@@ -192,7 +201,71 @@ def page(s):
 </html>
 '''
 
+def moved(s):
+    u, n = f"{sub(s)}.praved.co.in", e(s['name'])
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{n} by PraVed has moved</title>
+<link rel="canonical" href="https://{u}/">
+<meta http-equiv="refresh" content="0; url=https://{u}/">
+<script>location.replace('https://{u}/'+location.search+location.hash)</script>
+</head>
+<body><p>{n} is now at <a href="https://{u}/">{u}</a>.</p></body>
+</html>
+'''
+
+def lost(s):
+    n = e(s['name'])
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found · {n} by PraVed</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F3D47">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#0F3D47;color:#F4EBDD;font:18px/1.6 Nunito,system-ui,sans-serif;text-align:center}}
+main{{padding:32px 20px;max-width:560px}}img{{height:120px;width:auto}}
+h1{{font:600 clamp(34px,8vw,52px)/1.1 Fredoka,Nunito,sans-serif;margin:28px 0 12px}}
+div{{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}}
+a{{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:999px;font-weight:700;text-decoration:none;color:#F4EBDD;border:2px solid}}
+a:first-child{{background:#E0A458;border-color:#E0A458;color:#0F3D47}}
+</style>
+</head>
+<body><main>
+<img src="/assets/logo-{s['k']}.webp" alt="{n} by PraVed">
+<h1>We can't find that page</h1>
+<p>The link may be old or typed wrongly. Try one of these instead.</p>
+<div><a href="/">Go to {n}</a><a href="https://praved.co.in/#ventures">See all six businesses</a></div>
+</main></body>
+</html>
+'''
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f: f.write(text)
+
 for s in SITES:
-    d = os.path.join(ROOT, s['slug']); os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f: f.write(page(s))
+    write(os.path.join(ROOT, s['slug'], 'index.html'), moved(s) if s['slug'] in MOVED else page(s))
     print('built', s['slug'])
+
+if len(sys.argv) > 1:
+    for s in SITES:
+        d, host = os.path.join(sys.argv[1], sub(s)), sub(s) + '.praved.co.in'
+        write(os.path.join(d, 'index.html'), page(s, own=True))
+        write(os.path.join(d, '404.html'), lost(s))
+        write(os.path.join(d, 'CNAME'), host + '\n')
+        write(os.path.join(d, '.nojekyll'), '')
+        write(os.path.join(d, 'robots.txt'), f'User-agent: *\nAllow: /\nSitemap: https://{host}/sitemap.xml\n')
+        write(os.path.join(d, 'sitemap.xml'), f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://{host}/</loc></url>\n</urlset>\n')
+        write(os.path.join(d, 'README.md'), f"# {s['name']} by PraVed\n\nThe website at https://{host}\n\nThese files are written by `tools/build-ventures.py` in the `praved-website` repository. Change the text there, build again, and copy the result here.\n")
+        for n in ('style.css', 'moving.css', 'street.svg', 'enquiry.js', 'praved-light.svg', 'praved-dark.svg', f"logo-{s['k']}.webp"):
+            os.makedirs(os.path.join(d, 'assets'), exist_ok=True)
+            shutil.copy(os.path.join(ROOT, 'assets/ventures', n), os.path.join(d, 'assets', n))
+        shutil.copy(os.path.join(ROOT, s['slug'], 'share.jpg'), os.path.join(d, 'share.jpg'))
+        print('built', host)
