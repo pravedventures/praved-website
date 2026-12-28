@@ -340,13 +340,13 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main{
      </div>
      <label for="f-msg">Your message<textarea id="f-msg" name="msg" placeholder="Tell us a little more"></textarea></label>
      <div class="err" id="err" role="alert"></div>
-     <div class="sd"><button class="btn gold" type="submit">Write the email</button><p class="hint">Add a phone or email so we can reply. Your email app opens with the message filled in, and you press send.</p></div>
+     <div class="sd"><button class="btn gold" type="submit">Write the message</button><p class="hint">Add a phone or email so we can reply. Next, choose WhatsApp or email. The message is filled in, and you press send.</p></div>
      <div id="out" aria-live="polite">
-      <p><strong>Your message is ready.</strong> If your email app did not open, copy the text and send it to info@praved.co.in.</p>
+      <p><strong>Your message is ready.</strong> Send it on WhatsApp or by email, or copy the text and send it to info@praved.co.in.</p>
       <pre id="msg"></pre>
       <div class="row">
        <a class="btn wa" id="go-wa" href="#" hidden>Send on WhatsApp</a>
-       <a class="btn gold" id="go-mail" href="mailto:info@praved.co.in">Open email again</a>
+       <a class="btn gold" id="go-mail" href="mailto:info@praved.co.in">Send by email</a>
        <button class="btn ghost" type="button" id="copy">Copy text</button>
       </div>
       <p class="hint" id="copied" style="margin-top:10px"></p>
@@ -460,8 +460,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 
 const $=id=>document.getElementById(id);
 // Official phone number, digits with country code. Empty = hidden everywhere.
-// WHATSAPP: set to true once WhatsApp works on this number. It adds the "Send on WhatsApp" button to the form.
-const PHONE='919035444964',WHATSAPP=false;
+// WHATSAPP: true = WhatsApp works on this number and the form shows a "Send on WhatsApp" button.
+const PHONE='919035444964',WHATSAPP=true;
 if(PHONE){
  const nice='+'+PHONE.slice(0,2)+' '+PHONE.slice(2,7)+' '+PHONE.slice(7);
  document.querySelectorAll('.ph-txt').forEach(e=>e.textContent=nice);
