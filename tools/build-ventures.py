@@ -24,7 +24,9 @@ with open(os.path.join(ROOT, 'assets/ventures/moving.css'), 'w', encoding='utf-8
 # All six in one picture, moving, for the top of the footer. The extra space above is for the chimney smoke. The Vedzo shop uses a copy (img/street.svg).
 with open(os.path.join(ROOT, 'assets/ventures/street.svg'), 'w', encoding='utf-8') as f:
     f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -44 1644 178"><style>' + MOVE.strip().replace('.live ', '') + '</style>' + ''.join(f'<g transform="translate({i*284+12} -46)">{x}</g>' for i, x in enumerate(SHOPS.values())) + '</svg>\n')
-ICONS = {'m': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>', 'i': '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/>', 'y': '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.3 9.3l4.6 2.7-4.6 2.7z" fill="currentColor"/>'}
+# The company number, shown on all five sites
+PHONE, PHONE_TEXT = '+919035444964', '+91 90354 44964'
+ICONS = {'t': '<path d="M6.5 3.5h3l1.5 4-2 1.6a12 12 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>', 'm': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>', 'i': '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/>', 'y': '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.3 9.3l4.6 2.7-4.6 2.7z" fill="currentColor"/>'}
 def icon(k): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>'
 
 SITES = [
@@ -175,7 +177,7 @@ def page(s, own=False):
  </form>
  <div class="to">
   <div class="st" aria-hidden="true"><img src="{A}logo-{S['k']}.webp" alt="" width="320" height="320"></div>
-  <div class="ad"><b>{n}</b><span>by PraVed Ventures</span><a href="mailto:{S['mail']}">{S['mail']} <span aria-hidden="true">→</span></a></div>
+  <div class="ad"><b>{n}</b><span>by PraVed Ventures</span><a href="mailto:{S['mail']}">{S['mail']} <span aria-hidden="true">→</span></a><a href="tel:{PHONE}">{PHONE_TEXT}</a></div>
   <div class="live"><svg viewBox="-40 40 280 140" aria-hidden="true">{SHOPS[S['k']]}</svg></div>
  </div>
 </div></div></section>
@@ -192,7 +194,7 @@ def page(s, own=False):
  <div class="f1">
   <a class="logo" href="#main" aria-label="{full}"><img src="{A}logo-{S['k']}.webp" alt="" width="320" height="320"><span class="wm"><b>{n}</b><small>BY PRAVED</small></span></a>
   <ul class="fn"><li><a href="#offer">What we plan</a></li><li><a href="#how">How it works</a></li><li><a href="#ask">Contact</a></li></ul>
-  <ul class="sc"><li><a href="mailto:{S['mail']}">{icon('m')}{S['mail']}</a></li><li><a href="https://www.instagram.com/praved_ventures/">{icon('i')}Instagram</a></li><li><a href="https://www.youtube.com/@pravedventures">{icon('y')}YouTube</a></li></ul>
+  <ul class="sc"><li><a href="tel:{PHONE}">{icon('t')}{PHONE_TEXT}</a></li><li><a href="mailto:{S['mail']}">{icon('m')}{S['mail']}</a></li><li><a href="https://www.instagram.com/praved_ventures/">{icon('i')}Instagram</a></li><li><a href="https://www.youtube.com/@pravedventures">{icon('y')}YouTube</a></li></ul>
  </div>
  <div class="fl"><span>© 2026 PraVed Ventures</span><span>{e(S['tag'])}</span></div>
 </div></footer>
