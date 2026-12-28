@@ -91,7 +91,7 @@ def version():
 VER = version()
 
 # Businesses whose own address is open (slugs). Their folder on praved.co.in then only leads to it.
-MOVED = []
+MOVED = ['pick-and-go', 'rally-turf', 'a-nest', 'the-eatery', 'diner-on-wheels']
 sub = lambda s: s['mail'].split('@')[0]
 
 def page(s, own=False):
